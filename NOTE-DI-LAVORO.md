@@ -609,6 +609,18 @@ scansione con `orto-mario.html?foto&mat4=…&riquadro=…` (stesso riquadro dell
 campiture gialle (da demolire) sono indicative: possono essere armadi rilevati come ingombri.
 Da fare: render nuovi (il progetto è cambiato), rilievo sovrapposto anche nel visore 3D, piante quotate.
 
+**Progetto Gruppo Raggi** (4 dicembre 2026) → `/area-gr26`, codice **`raggi26`** (in `ACCESSI` c'è anche
+`raggi 26` con lo spazio: il controllo toglie gli spazi solo ai lati, così funzionano tutti e due). Due tipologie di appartamento, destra e
+sinistra. Pagina: copertina sul soggiorno destra, modello 3D in pagina con il passaggio destra/sinistra nel pannello
+(`3d/?c=destra|sinistra`, `&top` dall'alto), piante arredate con PDF A3 1:50 in `scarica/`, tour 360 (`3d/tour.html`,
+19 panorami 4096 px: prefisso `d-` destra, `s-` sinistra; `?p=d-sog&yaw=…`), 15 render in `render/` (7 destra, 8 sinistra).
+Il materiale di partenza non è nel repo: sta in `C:\Users\PC\Tour360_Raggi` (modelli SketchUp, OBJ, scene Blender,
+script). Lì `sito/area-gr26/` è la copia di lavoro: si rigenera con gli script di `Tour360_Raggi\script`
+(`glb_sito.py` per i GLB con Blender 5.2, meshopt + WebP, 7 e 6,5 MB; `immagini_sito.ps1`, `crea_area.js`,
+`tavole_pdf.js`, `piante_sito.rb`, `sito_tour.js`; vedi il `LEGGIMI.md` di quella cartella) e poi si ricopia qui.
+Render fatti con Gemini sui modelli SketchUp (originali 1264×848 in `Tour360_Raggi\render\destra` e `\sinistra`);
+tessili e oggetti sono indicativi.
+
 Codice pubblico di esempio: **`visio`** → `/esempio` (Villa Ferrara), suggerito
 in chiaro nel menu stesso.
 

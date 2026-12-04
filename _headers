@@ -34,6 +34,10 @@
 /area-mr26/*
   X-Robots-Tag: noindex, nofollow
 
+# Area cliente Gruppo Raggi: modelli 3D, piante, render e tour fuori dai motori di ricerca
+/area-gr26/*
+  X-Robots-Tag: noindex, nofollow
+
 # Demo per pizzerie (/pizza/): fuori dai motori di ricerca; i font non cambiano mai
 /pizza/*
   X-Robots-Tag: noindex, nofollow
