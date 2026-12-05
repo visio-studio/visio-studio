@@ -650,6 +650,35 @@ Secondo giro del 5/12, dopo le modifiche del cliente ai modelli (bagni, parete T
 - Visore nella pagina (`3d/?emb`): la rotella fa scorrere la pagina. Lo zoom è con Ctrl + rotella, col pizzico o coi
   tasti + e −. Il visore di `area-mr26` probabilmente ha lo stesso problema della rotella.
 
+Terzo giro del 5/12, sulle osservazioni del cliente a tour e render:
+- Tour, specchi: i `Glacier_Glow` si spianano isola per isola. Prima due specchi su muri diversi finivano su un unico
+  piano medio, inclinato di 10-30 cm.
+- Tour, superfici a filo: anche qui si staccano di 2 mm con `sovrapposte.stacca`, come nel GLB.
+- Tour, normali: dopo l'unione si ricalcolano, smussate fino a 35°. Quelle importate da SketchUp facevano onde sul
+  pannello in gres dietro lo specchio del secondo bagno destra e una macchia chiara sul soffitto del soggiorno sinistra.
+  Esposizione −1,1 (era −0,85).
+- Tour, porte a filo rivestite (un pannello `Riv_*` davanti all'anta): hanno le fughe scure di 4 mm.
+- Modello destra, bagno padronale (`Bagno_1`), con `script\bagno1_destra.rb` e `.ps1`:
+  - mobile lavabo nuovo, sospeso, in noce 114×48 cm con due cassetti e gola nera;
+  - top in pietra grigia di 3 cm e lavabo d'appoggio tondo, copia di quello del secondo bagno;
+  - miscelatore a parete alzato di 14 cm;
+  - specchio 110×80 da 1,15 a 1,95 m; prima partiva da terra;
+  - la ceramica rosa (`Materiale17`) diventa `Ceramica_Rosso_Bordeaux` su tutte le pareti del bagno; il materiale rosa
+    resta sul rubinetto del secondo bagno.
+- `modelli\tour_destra.skp` era aperto nello SketchUp del cliente e bloccato:
+  - la versione modificata è `modelli\tour_destra_bagno1_5dic.skp`;
+  - la pipeline la usa con `aggiorna.ps1 -casa destra -modello <file>` (stessa opzione in `viste_extra.ps1`);
+  - l'originale è in `modelli\copia_5dic_prima_bagno1`;
+  - prima di modificare ancora la destra bisogna aprire il file modificato, o ricopiarlo su `tour_destra.skp`.
+- Render nuovi:
+  - cucina sinistra (pranzo verso soggiorno), con la cornice in ceramica chiara come il top: fascia sopra i pensili e
+    fianchi accanto al forno;
+  - padronale sinistra da una vista nuova verso la finestra, con le fasce a specchio a sinistra. Una seconda finestra
+    inventata da Gemini dietro il vetro della doccia è stata coperta a mano;
+  - secondo bagno destra con soffione, miscelatore con doccetta, accessori sul lavabo e cassetti visibili;
+  - padronale destra rifatto sul modello modificato.
+- `viste_extra.rb`: senza `eye` usa la camera della scena.
+
 Codice pubblico di esempio: **`visio`** → `/esempio` (Villa Ferrara), suggerito
 in chiaro nel menu stesso.
 
