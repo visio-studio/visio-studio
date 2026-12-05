@@ -69,7 +69,7 @@ const cv=$('c');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preser
 r.outputColorSpace=THREE.SRGBColorSpace;
 const sc=new THREE.Scene();sc.background=new THREE.Color(0x121212);
 sc.add(new THREE.HemisphereLight(0xffffff,0x6a6258,1.9));const sole=new THREE.DirectionalLight(0xfff4e6,1.4);sole.position.set(6,12,8);sc.add(sole);
-const cam=new THREE.PerspectiveCamera(45,1,0.05,300);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.62;
+const cam=new THREE.PerspectiveCamera(45,1,0.1,300);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.62;
 const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),99);
 let dirty=true;const kick=()=>dirty=true;ctl.addEventListener('change',kick);
 function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick();}addEventListener('resize',size);size();

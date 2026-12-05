@@ -612,14 +612,24 @@ Da fare: render nuovi (il progetto è cambiato), rilievo sovrapposto anche nel v
 **Progetto Gruppo Raggi** (4 dicembre 2026) → `/area-gr26`, codice **`raggi26`** (in `ACCESSI` c'è anche
 `raggi 26` con lo spazio: il controllo toglie gli spazi solo ai lati, così funzionano tutti e due). Due tipologie di appartamento, destra e
 sinistra. Pagina: copertina sul soggiorno destra, modello 3D in pagina con il passaggio destra/sinistra nel pannello
-(`3d/?c=destra|sinistra`, `&top` dall'alto), piante arredate con PDF A3 1:50 in `scarica/`, tour 360 (`3d/tour.html`,
-19 panorami 4096 px: prefisso `d-` destra, `s-` sinistra; `?p=d-sog&yaw=…`), 15 render in `render/` (7 destra, 8 sinistra).
+(`3d/?c=destra|sinistra`, `&top` dall'alto), planimetrie in `scarica/`: PDF A3 1:50 arredate e senza arredi e DWG
+in millimetri con layer separati. Il tour 360 (`3d/tour.html`) ha 19 panorami 4096 px (prefisso `d-` destra, `s-`
+sinistra; `?p=d-sog&yaw=…`) e una mappa della casa con la posizione e la direzione dello sguardo (`mappe.json`,
+`mappa-<casa>.jpg`). In `render/` ci sono 15 render: 7 destra, 8 sinistra.
 Il materiale di partenza non è nel repo: sta in `C:\Users\PC\Tour360_Raggi` (modelli SketchUp, OBJ, scene Blender,
-script). Lì `sito/area-gr26/` è la copia di lavoro: si rigenera con gli script di `Tour360_Raggi\script`
-(`glb_sito.py` per i GLB con Blender 5.2, meshopt + WebP, 7 e 6,5 MB; `immagini_sito.ps1`, `crea_area.js`,
-`tavole_pdf.js`, `piante_sito.rb`, `sito_tour.js`; vedi il `LEGGIMI.md` di quella cartella) e poi si ricopia qui.
-Render fatti con Gemini sui modelli SketchUp (originali 1264×848 in `Tour360_Raggi\render\destra` e `\sinistra`);
-tessili e oggetti sono indicativi.
+script). Lì `sito/area-gr26/` è la copia di lavoro e si ricopia qui. Dopo una modifica del modello si rigenera tutto con
+`script\aggiorna.ps1 -casa <destra|sinistra>`, che ha anche le opzioni `-senzaPanorami`, `-soloPanorami` e `-soloPiante`.
+Gli script, descritti nel `LEGGIMI.md` di quella cartella:
+- `glb_sito.py`: i GLB, con Blender 5.2, meshopt + WebP, 8,4 e 7,5 MB;
+- `immagini_sito.ps1` e `crea_area.js`;
+- `tavole_pdf.js`, `piante_sito.rb`, `dwg.rb`;
+- `sito_tour.js` e `tour_blender.py`.
+
+Il 5/12/2026 render, panorami, 3D, piante e DWG sono stati rifatti sui modelli nuovi, più colorati: blu, grigi, legno.
+I render Gemini sono fedeli ai colori dei modelli, in stile minimal e moderno con luci LED; gli originali 1264×848 sono
+in `Tour360_Raggi\render\<casa>`, quelli del modello precedente in `render\<casa>\modello_precedente`. I panorami
+usano i colori veri del modello: conversione sRGB → lineare e colori dei gruppi portati sulle facce. Tessili e oggetti
+sono indicativi.
 
 Codice pubblico di esempio: **`visio`** → `/esempio` (Villa Ferrara), suggerito
 in chiaro nel menu stesso.

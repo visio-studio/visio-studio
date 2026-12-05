@@ -32,9 +32,38 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 #hint{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:7px 12px;font-size:12px;color:#ddd;white-space:nowrap;transition:opacity .6s;pointer-events:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:20px;background:var(--bg);transition:opacity .5s}
 #load b{display:block;font:300 28px/1.2 'Cormorant Garamond',serif;color:#fff;margin-bottom:8px}
-#spin{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));background:var(--panel);border:1px solid var(--line);padding:7px 11px;font-size:12px;color:#ddd}
+#spin{position:fixed;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));background:var(--panel);border:1px solid var(--line);padding:7px 11px;font-size:12px;color:#ddd}
 .et{position:fixed;left:0;top:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(10,10,10,.72);border:1px solid rgba(201,169,110,.6);padding:4px 8px;white-space:nowrap;pointer-events:none;transition:opacity .2s}
 @media (max-width:640px){.tit h1{font-size:19px}.nota{display:none}#hint{font-size:11px}.et{font-size:10px}}
+/* mappa della casa: piccola in alto a destra (dove sei e verso dove guardi), grande a tutto schermo con tutti i punti cliccabili */
+#mappa{position:relative;flex:none;width:228px;background:var(--panel);border:1px solid var(--line);padding:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#mappa .mt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+#mappa .mt b{font-weight:400;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mappa .mt button{font:inherit;font-size:12px;line-height:1;padding:6px 9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none}
+#mappa .mt button:hover{border-color:var(--accent);color:var(--accent)}
+#mappa .mtipi{display:none;gap:4px;margin-left:auto}
+.mp{position:relative;background:#fff;line-height:0}
+.mp img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+#mpunti{position:absolute;inset:0}
+.mp .pt{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;line-height:1.2}
+.mp .pt i{display:block;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #7a5f30;box-shadow:0 0 0 1.5px rgba(255,255,255,.85);transition:transform .15s}
+.mp .pt:hover i,.mp .pt:focus-visible i{transform:scale(1.35)}
+.mp .pt.qui i{background:var(--accent);border-color:#1a1a1a;width:12px;height:12px}
+.mp .pt span{display:none}
+.mp .cono{position:absolute;left:0;top:0;width:70px;height:70px;margin:-35px 0 0 -35px;pointer-events:none;overflow:visible}
+#mappa.grande{position:fixed;inset:0;z-index:20;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(8,8,8,.95);border:0}
+#mappa.grande .mt{width:min(92vw,980px)}
+#mappa.grande .mt b{font-size:11px}
+#mappa.grande .mtipi{display:flex}
+#mappa.grande .mtipi button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#mappa.grande .mp{width:fit-content}
+#mappa.grande .mp img{width:auto;max-width:min(92vw,980px);max-height:calc(100vh - 110px);max-height:calc(100svh - 110px)}
+#mappa.grande .pt{width:30px;height:30px;margin:-15px 0 0 -15px}
+#mappa.grande .pt i{width:13px;height:13px}
+#mappa.grande .pt.qui i{width:16px;height:16px}
+#mappa.grande .pt span{display:block;position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:-4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#1a1a1a;background:rgba(255,255,255,.88);padding:2px 5px;white-space:nowrap;pointer-events:none}
+#mappa.grande .cono{width:120px;height:120px;margin:-60px 0 0 -60px}
+@media (max-width:640px){#mappa.grande .mt button{padding:9px 11px}#mappa{width:124px;padding:6px}#mappa .mt{margin-bottom:5px}#mappa .mt b{font-size:8.5px;letter-spacing:1.5px}#mappa .mt button{padding:5px 7px}#mappa.grande .pt span{font-size:9px}}
 </style>
 </head>
 <body>
@@ -44,6 +73,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   <div class="tit"><a class="back" href="../">← Torna al progetto</a>
     <p id="tipo">Tour 360 · progetto</p><h1 id="dove">Soggiorno</h1>
     <div class="nota">Render del modello di progetto, lo stesso dei render: forme, arredi e materiali del progetto, luce simulata. Tessili e oggetti sono indicativi.</div></div>
+  <nav id="mappa" aria-label="Mappa della casa" hidden>
+    <div class="mt"><b id="mtit">Mappa</b>
+      <div class="mtipi" role="group" aria-label="Tipologia mostrata sulla mappa"><button type="button" data-c="destra" aria-pressed="false">Destra</button><button type="button" data-c="sinistra" aria-pressed="false">Sinistra</button></div>
+      <button type="button" id="mgr" aria-expanded="false" aria-label="Ingrandisci la mappa" title="Ingrandisci la mappa">&#10530;</button></div>
+    <div class="mp"><img id="mimg" alt="" draggable="false"><svg class="cono" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="cg"><stop offset="0" stop-color="#C9A96E" stop-opacity=".85"/><stop offset="1" stop-color="#C9A96E" stop-opacity="0"/></radialGradient></defs><path d="M0 0 L-24 -44 A50 50 0 0 1 24 -44 Z" fill="url(#cg)"/></svg><div id="mpunti"></div></div>
+  </nav>
 </div>
 <div id="spin" hidden>Carico…</div>
 <div id="etichette"></div>
@@ -93,13 +128,36 @@ const box=$('stanze');let pp='';
 for(const q of PUNTI){const gr=q.p==='destra'?'Tipologia destra':'Tipologia sinistra';if(gr!==pp){const s=document.createElement('span');s.textContent=gr;box.append(s);pp=gr;}
  const b=document.createElement('button');b.type='button';b.textContent=q.n;b.dataset.id=q.id;b.setAttribute('aria-pressed','false');b.onclick=()=>vai(q,true);box.append(b);}
 let yaw=Math.PI/2,pitch=-0.08,cur=null,fade=null;
-function vista(){cam.rotation.set(pitch,yaw,0);kick();}
+function vista(){cam.rotation.set(pitch,yaw,0);kick();mCono();}
+// mappa: pianta arredata di ogni tipologia (mappe.json dà l'inquadratura in mm). yaw è anche la direzione di vista sulla pianta,
+// in radianti da +X verso +Y del modello: sullo schermo +Y è in alto, quindi il cono ruota di 90° - yaw
+const MAPPE=await fetch('tour/mappe.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const mp=$('mappa'),cono=mp.querySelector('.cono');let mCasa=null;
+function mPos(q){const M=MAPPE[q.p];return [(q.x*1000-(M.cx-M.w/2))/M.w*100,(M.cy+M.h/2+q.z*1000)/M.h*100];}
+function mDisegna(casa){if(!MAPPE||!MAPPE[casa])return;mCasa=casa;$('mimg').src='tour/'+MAPPE[casa].img;$('mimg').alt='Pianta arredata della tipologia '+casa;
+ $('mtit').textContent='Tipologia '+casa;const pb=$('mpunti');pb.textContent='';
+ for(const q of PUNTI.filter(p=>p.p===casa)){const [l,t]=mPos(q);const b=document.createElement('button');b.type='button';b.className='pt';
+  b.style.left=l+'%';b.style.top=t+'%';b.dataset.id=q.id;b.title=q.n;b.setAttribute('aria-label','Vai a: '+q.n);
+  const s=document.createElement('span');s.textContent=q.n;b.append(document.createElement('i'),s);
+  b.onclick=()=>{if(mp.classList.contains('grande'))mGrande(false);vai(q,true);};pb.append(b);}
+ mp.querySelectorAll('.mtipi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===casa));mQui();}
+function mQui(){if(!cur)return;mp.querySelectorAll('.pt').forEach(b=>{const s=b.dataset.id===cur.id;b.classList.toggle('qui',s);s?b.setAttribute('aria-current','location'):b.removeAttribute('aria-current');});mCono();}
+function mCono(){if(!MAPPE||!cur||mCasa!==cur.p){cono.style.display='none';return;}const [l,t]=mPos(cur);cono.style.display='';
+ cono.style.left=l+'%';cono.style.top=t+'%';cono.style.transform=`rotate(${90-yaw*180/Math.PI}deg)`;}
+function mGrande(si){mp.classList.toggle('grande',si);$('mgr').setAttribute('aria-expanded',si);$('mgr').innerHTML=si?'&#215;':'&#10530;';
+ $('mgr').setAttribute('aria-label',si?'Chiudi la mappa':'Ingrandisci la mappa');$('mgr').title=$('mgr').getAttribute('aria-label');
+ if(!si&&cur&&mCasa!==cur.p)mDisegna(cur.p);(si?(mp.querySelector('.pt.qui')||$('mgr')):$('mgr')).focus();}
+if(MAPPE){mp.hidden=false;$('mgr').onclick=()=>mGrande(!mp.classList.contains('grande'));
+ mp.querySelectorAll('.mtipi button').forEach(b=>b.onclick=()=>mDisegna(b.dataset.c));
+ mp.addEventListener('click',e=>{if(e.target===mp&&mp.classList.contains('grande'))mGrande(false);});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&mp.classList.contains('grande'))mGrande(false);});}
 async function vai(q,daElenco){if(cur&&cur.id===q.id)return;
  $('spin').hidden=false;let t;try{t=await tex(q.id);}catch(e){$('spin').textContent='Panorama non disponibile';return;}$('spin').hidden=true;
  // camminando si arriva guardando nella direzione del passo; dall'elenco si arriva verso il punto scelto dal progetto
  let nuovoYaw=Math.PI/2;
  if(cur&&!daElenco&&cur.p===q.p){const d=dirModello(q,q.x-cur.x,q.z-cur.z);if(d.length()>0.1)nuovoYaw=Math.atan2(-d.x,-d.z);}
  const prec=cur;cur=q;$('dove').textContent=q.n;$('tipo').textContent='Tour 360 · tipologia '+q.p;
+ if(MAPPE){if(mCasa!==q.p)mDisegna(q.p);else mQui();}
  box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===q.id));
  const bt=box.querySelector(`[data-id="${q.id}"]`);if(bt)bt.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
  const dietro=sfere[1-davanti],avanti=sfere[davanti];dietro.material.map=t;dietro.material.needsUpdate=true;

@@ -139,6 +139,22 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 .pdue .ptit { margin-top:48px; }
 .pdue .pfig { margin-top:0; }
 @media(max-width:900px){ .pdue,.vgrid.v2 { grid-template-columns:1fr; } }
+.tdls { display:flex;flex-wrap:wrap;column-gap:28px;row-gap:0; }
+/* visualizzatore a schermo intero di render e piante: frecce, dito, tastiera, Indietro del telefono */
+#lb { position:fixed;inset:0;z-index:300;background:rgba(8,8,8,.985);display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom; }
+#lb[hidden] { display:none; }
+#lb figure { margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%; }
+#lb img { max-width:min(94vw,1800px);max-height:calc(100vh - 140px);max-height:calc(100svh - 140px);width:auto;height:auto;object-fit:contain;background:#111;user-select:none;-webkit-user-drag:none; }
+#lb.pianta img { background:#fff; }
+#lb figcaption { font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.8);text-align:center;padding:0 70px; }
+#lb figcaption b { color:var(--gold);font-weight:400;letter-spacing:2.5px;text-transform:uppercase;font-size:9px;margin-right:10px; }
+#lb button { position:absolute;background:rgba(20,20,20,.7);border:.5px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:48px;height:48px;font:300 22px/1 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .25s,color .25s; }
+#lb button:hover { border-color:var(--gold);color:var(--gold); }
+#lb .x { top:18px;right:18px; }
+#lb .p { left:18px;top:50%;transform:translateY(-50%); }
+#lb .n { right:18px;top:50%;transform:translateY(-50%); }
+#lb .c { position:absolute;top:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.55);pointer-events:none; }
+@media(max-width:640px){ #lb .p,#lb .n { top:auto;bottom:16px;transform:none; } #lb img { max-height:calc(100svh - 190px); } #lb figcaption { padding:0 16px; } }
 </style>
 </head>
 <body>
@@ -161,7 +177,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 <main>
 
 <header id="hero">
-  <img src="render/destra-soggiorno.jpg" alt="Render del soggiorno della tipologia destra: divano in bouclé, parete a listelli di rovere con la TV e, in fondo, il pranzo e la cucina sotto il controsoffitto con le luci LED">
+  <img src="render/destra-soggiorno.jpg" alt="Render del soggiorno della tipologia destra: divano chiaro, parete TV color salvia tra listelli di legno scuro e, in fondo, il pranzo con le sedie blu-grigio e la cucina sotto il controsoffitto con le luci LED">
   <div class="hero-in">
     <p class="k">Proposta di progetto</p>
     <h1 class="serif">Progetto Gruppo Raggi</h1>
@@ -196,17 +212,17 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Planimetrie</p>
     <h2 class="st">Le due tipologie <em>viste dall'alto</em>.</h2>
-    <p class="sd">Le piante arredate ricavate dai modelli, tagliate a 1,20 m dal pavimento: muri in sezione scuri, pavimenti, arredi e sanitari come nei render. Si scaricano in PDF su foglio A3, in scala 1:50 con la scala grafica. Misure e spessori si confermano sul progetto esecutivo.</p>
+    <p class="sd">Le piante arredate ricavate dai modelli, tagliate a 1,20 m dal pavimento: muri in sezione scuri, pavimenti, arredi e sanitari come nei render. Si scaricano in PDF su foglio A3, arredate e senza arredi, in scala 1:50 con la scala grafica, e in DWG per il CAD: in scala reale, in millimetri, con muri in sezione, architettura e arredi su layer separati. Misure e spessori si confermano sul progetto esecutivo.</p>
     <div class="pdue">
       <div>
         <h3 class="ptit">Tipologia <em>destra</em></h3>
         <figure class="pfig"><a href="img/pianta-destra.jpg"><img src="img/pianta-destra.jpg" alt="Pianta arredata della tipologia destra: soggiorno con pranzo e cucina, ingresso, disimpegno, camera matrimoniale, camera singola, due bagni e il terrazzo" loading="lazy"></a></figure>
-        <a class="tdl" href="scarica/Gruppo_Raggi_pianta_tipologia_destra.pdf" download>Scarica la pianta (PDF, 1,0 MB)</a>
+        <div class="tdls"><a class="tdl" href="scarica/Gruppo_Raggi_pianta_arredata_tipologia_destra.pdf" download>Pianta arredata (PDF, 1,3 MB)</a><a class="tdl" href="scarica/Gruppo_Raggi_pianta_senza_arredi_tipologia_destra.pdf" download>Pianta senza arredi (PDF, 1,0 MB)</a><a class="tdl" href="scarica/Gruppo_Raggi_tipologia_destra.dwg" download>Pianta per CAD (DWG, 0,8 MB)</a></div>
       </div>
       <div>
         <h3 class="ptit">Tipologia <em>sinistra</em></h3>
         <figure class="pfig"><a href="img/pianta-sinistra.jpg"><img src="img/pianta-sinistra.jpg" alt="Pianta arredata della tipologia sinistra: soggiorno con pranzo e cucina, ingresso, disimpegno, camera matrimoniale, camera nord, camera studio, due bagni e il terrazzo" loading="lazy"></a></figure>
-        <a class="tdl" href="scarica/Gruppo_Raggi_pianta_tipologia_sinistra.pdf" download>Scarica la pianta (PDF, 0,9 MB)</a>
+        <div class="tdls"><a class="tdl" href="scarica/Gruppo_Raggi_pianta_arredata_tipologia_sinistra.pdf" download>Pianta arredata (PDF, 1,1 MB)</a><a class="tdl" href="scarica/Gruppo_Raggi_pianta_senza_arredi_tipologia_sinistra.pdf" download>Pianta senza arredi (PDF, 0,9 MB)</a><a class="tdl" href="scarica/Gruppo_Raggi_tipologia_sinistra.dwg" download>Pianta per CAD (DWG, 0,8 MB)</a></div>
       </div>
     </div>
   </div>
@@ -216,11 +232,11 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Tour 360</p>
     <h2 class="st">Dentro le due case, <em>stanza per stanza</em>.</h2>
-    <p class="sd">Un panorama a 360° per stanza, renderizzato dagli stessi modelli dei render con la luce calda del pomeriggio. Si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra. Nove punti nella tipologia destra e dieci nella sinistra, terrazzi compresi. Tessili e oggetti sono indicativi.</p>
+    <p class="sd">Un panorama a 360° per stanza, renderizzato dagli stessi modelli dei render, con i loro colori, la luce del pomeriggio e le luci LED accese. Si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra; la mappa della casa, in alto a destra, mostra dove sei e verso dove guardi e porta direttamente in ogni stanza. Nove punti nella tipologia destra e dieci nella sinistra, terrazzi compresi. Tessili e oggetti sono indicativi.</p>
     <div class="tgrid">
-      <a href="3d/tour.html?p=d-sog"><img src="img/tour-d-sog.jpg" alt="Tour 360, tipologia destra: dal soggiorno verso il tavolo da pranzo in rovere e la cucina" loading="lazy"><div class="play"><b>Entra nel tour 360</b></div></a>
+      <a href="3d/tour.html?p=d-sog"><img src="img/tour-d-sog.jpg" alt="Tour 360, tipologia destra: dal soggiorno verso il pranzo e la cucina" loading="lazy"><div class="play"><b>Entra nel tour 360</b></div></a>
       <a href="3d/tour.html?p=s-sog&amp;yaw=160"><img src="img/tour-s-sog.jpg" alt="Tour 360, tipologia sinistra: il soggiorno verso la zona pranzo" loading="lazy"><span>Sinistra · soggiorno</span></a>
-      <a href="3d/tour.html?p=s-cam"><img src="img/tour-s-cam.jpg" alt="Tour 360, tipologia sinistra: la camera matrimoniale con la testata imbottita e le luci LED a parete" loading="lazy"><span>Sinistra · camera</span></a>
+      <a href="3d/tour.html?p=s-cam"><img src="img/tour-s-cam.jpg" alt="Tour 360, tipologia sinistra: la camera matrimoniale con le luci LED" loading="lazy"><span>Sinistra · camera</span></a>
     </div>
   </div>
 </section>
@@ -229,7 +245,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Render</p>
     <h2 class="st">Le case, <em>stanza per stanza</em>.</h2>
-    <p class="sd">Le immagini del progetto nello stile scelto: toni beige e sabbia, travertino, rovere, bouclé e luci LED nascoste. Forme, arredi e materiali corrispondono ai modelli 3D; tessili, quadri e oggetti sono indicativi. Toccate un'immagine per vederla grande.</p>
+    <p class="sd">Le immagini del progetto, rifatte sui modelli aggiornati: stile minimal e moderno, con i colori dei modelli 3D (blu, grigi, legno e toni chiari) e le luci LED accese. Forme, arredi e colori corrispondono ai modelli; tessili, quadri e oggetti sono indicativi. Toccate un'immagine per vederla grande.</p>
 
     <h3 class="vtit">Tipologia <em>destra</em></h3>
     <div class="rcol">
@@ -286,6 +302,39 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
  if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting||e.boundingClientRect.top<0))avvia();},{rootMargin:'300px 0px'});io.observe(box);}
  addEventListener('scroll',vicino,{passive:true});
  box.querySelector('.m3cta a').addEventListener('click',e=>{if(innerWidth>640){e.preventDefault();avvia();}});})();
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Immagine a schermo intero" hidden>
+  <p class="c" aria-live="polite"></p>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="p" aria-label="Immagine precedente">&#8592;</button>
+  <button type="button" class="n" aria-label="Immagine successiva">&#8594;</button>
+  <button type="button" class="x" aria-label="Chiudi">&#215;</button>
+</div>
+<script>
+// Render e piante si aprono qui sopra la pagina invece che come file a sé: si sfogliano con le frecce, col dito o
+// con la tastiera; Esc, la ×, un tocco sul fondo o il tasto Indietro del telefono chiudono e riportano dov'eri.
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cnt=lb.querySelector('.c');
+ const gruppi=[[...document.querySelectorAll('#render .rcol figure a')],[...document.querySelectorAll('#pianta .pfig a')]];
+ let g=null,i=0,da=null,storia=false;
+ function voce(a){const f=a.closest('figure'),sez=a.closest('.rcol'),t=sez?sez.previousElementSibling:a.closest('div').querySelector('.ptit');
+  const tipo=t?t.textContent.trim():'';const did=f.querySelector('figcaption');return {src:a.getAttribute('href'),alt:a.querySelector('img').alt,tipo,testo:did?did.textContent:''};}
+ function mostra(k){i=(k+g.length)%g.length;const v=voce(g[i]);im.style.opacity=0;im.onload=()=>{im.style.opacity=1;};im.src=v.src;im.alt=v.alt;
+  cap.innerHTML='';if(v.tipo){const b=document.createElement('b');b.textContent=v.tipo;cap.append(b);}cap.append(v.testo);
+  cnt.textContent=(i+1)+' / '+g.length;lb.querySelectorAll('.p,.n').forEach(b=>b.hidden=g.length<2);
+  [1,-1].forEach(d=>{const n=new Image();n.src=g[(i+d+g.length)%g.length].getAttribute('href');});}
+ function apri(gr,k,a){g=gr;da=a;lb.classList.toggle('pianta',gr===gruppi[1]);lb.hidden=false;document.documentElement.style.overflow='hidden';mostra(k);
+  lb.querySelector('.x').focus();if(!storia){history.pushState({lb:1},'');storia=true;}}
+ function chiudi(daStoria){if(lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';im.removeAttribute('src');
+  if(da)da.focus({preventScroll:true});if(storia){storia=false;if(!daStoria)history.back();}}
+ gruppi.forEach(gr=>gr.forEach((a,k)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();apri(gr,k,a);})));
+ lb.querySelector('.p').onclick=()=>mostra(i-1);lb.querySelector('.n').onclick=()=>mostra(i+1);lb.querySelector('.x').onclick=()=>chiudi(false);
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')chiudi(false);});
+ addEventListener('popstate',()=>{if(!lb.hidden)chiudi(true);else storia=false;});
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')chiudi(false);else if(e.key==='ArrowLeft')mostra(i-1);else if(e.key==='ArrowRight')mostra(i+1);
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden])')];const p=f.indexOf(document.activeElement);e.preventDefault();f[(p+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+ let x0=null,y0=0;lb.addEventListener('touchstart',e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}else x0=null;},{passive:true});
+ lb.addEventListener('touchend',e=>{if(x0===null||(visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)mostra(i+(dx<0?1:-1));},{passive:true});})();
 </script>
 </body>
 </html>
