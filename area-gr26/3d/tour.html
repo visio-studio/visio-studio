@@ -28,6 +28,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 .stanze span{flex:none;align-self:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:0 4px 0 8px}
 .stanze button{flex:none;font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .stanze button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* le due case sono separate: il selettore in testa all'elenco cambia casa, l'elenco mostra solo le stanze di quella in cui sei */
+.stanze .case{flex:none;display:flex;border:1px solid var(--accent);margin-right:4px;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stanze .case button{border:0;background:transparent;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;padding:9px 12px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.stanze .case button[aria-pressed="false"]:hover{color:var(--accent)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #hint{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:7px 12px;font-size:12px;color:#ddd;white-space:nowrap;transition:opacity .6s;pointer-events:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:20px;background:var(--bg);transition:opacity .5s}
@@ -70,7 +74,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <main>
 <canvas id="c" tabindex="0" aria-label="Tour a 360 gradi del progetto: trascina per guardarti intorno"></canvas>
 <div class="top">
-  <div class="tit"><a class="back" href="../">← Torna al progetto</a>
+  <div class="tit"><a class="back" href="../#tour">← Torna al progetto</a>
     <p id="tipo">Tour 360 · progetto</p><h1 id="dove">Soggiorno</h1>
     <div class="nota">Render del modello di progetto, lo stesso dei render: forme, arredi e materiali del progetto, luce simulata. Tessili e oggetti sono indicativi.</div></div>
   <nav id="mappa" aria-label="Mappa della casa" hidden>
@@ -123,10 +127,16 @@ function anelliPer(q){anelli.clear();etBox.textContent='';etich=[];
   const c=new THREE.Mesh(gD,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthTest:false}));a.renderOrder=c.renderOrder=5;
   g.add(c,a);g.userData.q=t;anelli.add(g);
   const e=document.createElement('div');e.className='et';e.textContent=t.n;etBox.append(e);etich.push([e,g]);}}
-// stanze
-const box=$('stanze');let pp='';
-for(const q of PUNTI){const gr=q.p==='destra'?'Tipologia destra':'Tipologia sinistra';if(gr!==pp){const s=document.createElement('span');s.textContent=gr;box.append(s);pp=gr;}
- const b=document.createElement('button');b.type='button';b.textContent=q.n;b.dataset.id=q.id;b.setAttribute('aria-pressed','false');b.onclick=()=>vai(q,true);box.append(b);}
+// stanze: l'elenco mostra solo la casa in cui sei; il selettore in testa porta all'altra casa (dal soggiorno)
+const box=$('stanze');const CASE=[...new Set(PUNTI.map(q=>q.p))];let stCasa=null;
+const primo=casa=>PUNTI.find(q=>q.p===casa&&/-sog$/.test(q.id))||PUNTI.find(q=>q.p===casa);
+function stanzeDi(casa){if(stCasa===casa)return;stCasa=casa;box.textContent='';
+ if(CASE.length>1){const g=document.createElement('div');g.className='case';g.setAttribute('role','group');g.setAttribute('aria-label','Casa');
+  for(const c of CASE){const b=document.createElement('button');b.type='button';b.textContent=c;b.title='Tour della tipologia '+c;b.setAttribute('aria-pressed',c===casa);
+   b.onclick=()=>{if(!cur||cur.p!==c)vai(primo(c),true);};g.append(b);}box.append(g);}
+ for(const q of PUNTI.filter(p=>p.p===casa)){const b=document.createElement('button');b.type='button';b.textContent=q.n;b.dataset.id=q.id;
+  b.setAttribute('aria-pressed','false');b.onclick=()=>vai(q,true);box.append(b);}
+ box.scrollLeft=0;}
 let yaw=Math.PI/2,pitch=-0.08,cur=null,fade=null;
 function vista(){cam.rotation.set(pitch,yaw,0);kick();mCono();}
 // mappa: pianta arredata di ogni tipologia (mappe.json dà l'inquadratura in mm). yaw è anche la direzione di vista sulla pianta,
@@ -157,8 +167,10 @@ async function vai(q,daElenco){if(cur&&cur.id===q.id)return;
  let nuovoYaw=Math.PI/2;
  if(cur&&!daElenco&&cur.p===q.p){const d=dirModello(q,q.x-cur.x,q.z-cur.z);if(d.length()>0.1)nuovoYaw=Math.atan2(-d.x,-d.z);}
  const prec=cur;cur=q;$('dove').textContent=q.n;$('tipo').textContent='Tour 360 · tipologia '+q.p;
+ // l'indirizzo segue la stanza: ricaricando o condividendo il link si resta nella stessa casa e stanza
+ const u=new URL(location.href);u.searchParams.set('p',q.id);u.searchParams.delete('casa');if(prec)u.searchParams.delete('yaw');history.replaceState(null,'',u);
  if(MAPPE){if(mCasa!==q.p)mDisegna(q.p);else mQui();}
- box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===q.id));
+ stanzeDi(q.p);box.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===q.id));
  const bt=box.querySelector(`[data-id="${q.id}"]`);if(bt)bt.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
  const dietro=sfere[1-davanti],avanti=sfere[davanti];dietro.material.map=t;dietro.material.needsUpdate=true;
  if(!prec){avanti.material.map=t;avanti.material.needsUpdate=true;yaw=nuovoYaw;pitch=-0.08;anelliPer(q);vista();for(const id of VIS[q.id]||[])tex(id);return;}
@@ -187,7 +199,7 @@ const v=new THREE.Vector3();
  if(dirty){r.render(sc,cam);dirty=false;
   for(const [e,g] of etich){g.getWorldPosition(v);v.y+=0.25;v.project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1&&anelli.visible;
    e.style.opacity=vis?1:0;if(vis)e.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`;}}})(0);
-const p0=PUNTI.find(q=>q.id===qs.get('p'))||PUNTI[0];await vai(p0,true);
+const p0=PUNTI.find(q=>q.id===qs.get('p'))||(CASE.includes(qs.get('casa'))&&primo(qs.get('casa')))||PUNTI[0];await vai(p0,true);
 if(qs.get('yaw')){yaw=Math.PI/2+THREE.MathUtils.degToRad(+qs.get('yaw'));vista();}
 if(qs.has('nui'))for(const e of document.querySelectorAll('.top,.stanze,#hint,#etichette'))e.hidden=true;
 $('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);window.PRONTO=true;

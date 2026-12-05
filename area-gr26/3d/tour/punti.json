@@ -176,25 +176,25 @@
   "esterno": false
  },
  {
-  "id": "s-b1",
-  "n": "Bagno padronale",
-  "p": "sinistra",
-  "x": 8.62,
-  "z": -7.71,
-  "y": 0,
-  "tx": 8.62,
-  "tz": -8.71,
-  "esterno": false
- },
- {
   "id": "s-b2",
-  "n": "Secondo bagno",
+  "n": "Bagno padronale",
   "p": "sinistra",
   "x": 6.47,
   "z": -4.86,
   "y": 0,
   "tx": 6.47,
   "tz": -5.86,
+  "esterno": false
+ },
+ {
+  "id": "s-b1",
+  "n": "Secondo bagno",
+  "p": "sinistra",
+  "x": 8.62,
+  "z": -7.71,
+  "y": 0,
+  "tx": 8.62,
+  "tz": -8.71,
   "esterno": false
  },
  {

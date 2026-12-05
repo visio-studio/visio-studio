@@ -140,6 +140,19 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 .pdue .pfig { margin-top:0; }
 @media(max-width:900px){ .pdue,.vgrid.v2 { grid-template-columns:1fr; } }
 .tdls { display:flex;flex-wrap:wrap;column-gap:28px;row-gap:0; }
+/* tour 360: un blocco per casa, anteprima che apre il tour e link diretti alle stanze */
+.tdue { display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start; }
+.tdue .vtit { margin:48px 0 16px; }
+.tprev { position:relative;display:block;overflow:hidden;aspect-ratio:16/10; }
+.tprev img { width:100%;height:100%;object-fit:cover;transition:transform .6s ease; }
+.tprev:hover img { transform:scale(1.03); }
+.tprev .play { position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent,rgba(10,10,10,.35)); }
+.tprev .play b { font-weight:400;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);background:rgba(10,10,10,.82);border:.5px solid var(--gold);padding:14px 24px; }
+.tsn { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin:18px 0 10px; }
+.tstanze { display:flex;flex-wrap:wrap;gap:6px; }
+.tstanze a { font-size:12px;color:#fff;text-decoration:none;border:.5px solid rgba(255,255,255,.28);padding:8px 12px;transition:border-color .25s,color .25s; }
+.tstanze a:hover { border-color:var(--gold);color:var(--gold); }
+@media(max-width:900px){ .tdue { grid-template-columns:1fr;gap:0; } }
 /* visualizzatore a schermo intero di render e piante: frecce, dito, tastiera, Indietro del telefono */
 #lb { position:fixed;inset:0;z-index:300;background:rgba(8,8,8,.985);display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom; }
 #lb[hidden] { display:none; }
@@ -177,7 +190,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 <main>
 
 <header id="hero">
-  <img src="render/destra-soggiorno.jpg" alt="Render del soggiorno della tipologia destra: divano chiaro, parete TV color salvia tra listelli di legno scuro e, in fondo, il pranzo con le sedie blu-grigio e la cucina sotto il controsoffitto con le luci LED">
+  <img src="render/destra-soggiorno.jpg" alt="Render del soggiorno della tipologia destra: divano chiaro, parete TV blu-grigio tra listelli di legno scuro e, in fondo, il pranzo con le sedie blu-grigio e la cucina sotto il controsoffitto con le luci LED">
   <div class="hero-in">
     <p class="k">Proposta di progetto</p>
     <h1 class="serif">Progetto Gruppo Raggi</h1>
@@ -196,7 +209,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
     <img src="img/modello-destra.jpg" alt="Il modello 3D della tipologia destra visto in prospettiva, tagliato sotto i controsoffitti: soggiorno, pranzo, camere e bagni arredati" loading="lazy">
     <div class="m3cta">
       <a class="btn" href="3d/">Apri il modello 3D</a>
-      <p>Il modello si carica qui quando arrivi a questa sezione (circa 7 MB).</p>
+      <p>Il modello si carica qui quando arrivi a questa sezione (circa 12 MB).</p>
     </div>
   </div>
   <div class="wrap">
@@ -232,11 +245,20 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Tour 360</p>
     <h2 class="st">Dentro le due case, <em>stanza per stanza</em>.</h2>
-    <p class="sd">Un panorama a 360° per stanza, renderizzato dagli stessi modelli dei render, con i loro colori, la luce del pomeriggio e le luci LED accese. Si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra; la mappa della casa, in alto a destra, mostra dove sei e verso dove guardi e porta direttamente in ogni stanza. Nove punti nella tipologia destra e dieci nella sinistra, terrazzi compresi. Tessili e oggetti sono indicativi.</p>
-    <div class="tgrid">
-      <a href="3d/tour.html?p=d-sog"><img src="img/tour-d-sog.jpg" alt="Tour 360, tipologia destra: dal soggiorno verso il pranzo e la cucina" loading="lazy"><div class="play"><b>Entra nel tour 360</b></div></a>
-      <a href="3d/tour.html?p=s-sog&amp;yaw=160"><img src="img/tour-s-sog.jpg" alt="Tour 360, tipologia sinistra: il soggiorno verso la zona pranzo" loading="lazy"><span>Sinistra · soggiorno</span></a>
-      <a href="3d/tour.html?p=s-cam"><img src="img/tour-s-cam.jpg" alt="Tour 360, tipologia sinistra: la camera matrimoniale con le luci LED" loading="lazy"><span>Sinistra · camera</span></a>
+    <p class="sd">Un tour per ciascuna casa: un panorama a 360° per stanza, renderizzato dagli stessi modelli dei render, con i loro colori, la luce del pomeriggio e le luci LED accese. Si entra dal soggiorno o direttamente nella stanza che interessa; dentro si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra. La mappa in alto a destra mostra dove sei e verso dove guardi; il selettore in basso porta all'altra casa. Tessili e oggetti sono indicativi.</p>
+    <div class="tdue">
+      <div class="tcasa">
+        <h3 class="vtit">Tipologia <em>destra</em></h3>
+        <a class="tprev" href="3d/tour.html?p=d-sog"><img src="img/tour-d-sog.jpg" alt="Tour 360, tipologia destra: dal soggiorno verso il pranzo e la cucina" loading="lazy"><div class="play"><b>Entra nel tour · destra</b></div></a>
+        <p class="tsn">9 punti di vista · vai direttamente a:</p>
+        <nav class="tstanze" aria-label="Stanze del tour della tipologia destra"><a href="3d/tour.html?p=d-sog">Soggiorno</a><a href="3d/tour.html?p=d-pra">Pranzo e cucina</a><a href="3d/tour.html?p=d-ing">Ingresso</a><a href="3d/tour.html?p=d-dis">Disimpegno</a><a href="3d/tour.html?p=d-cam">Camera matrimoniale</a><a href="3d/tour.html?p=d-cs">Camera singola</a><a href="3d/tour.html?p=d-b1">Bagno padronale</a><a href="3d/tour.html?p=d-b2">Secondo bagno</a><a href="3d/tour.html?p=d-ter">Terrazzo</a></nav>
+      </div>
+      <div class="tcasa">
+        <h3 class="vtit">Tipologia <em>sinistra</em></h3>
+        <a class="tprev" href="3d/tour.html?p=s-sog&amp;yaw=160"><img src="img/tour-s-sog.jpg" alt="Tour 360, tipologia sinistra: il soggiorno verso la zona pranzo" loading="lazy"><div class="play"><b>Entra nel tour · sinistra</b></div></a>
+        <p class="tsn">10 punti di vista · vai direttamente a:</p>
+        <nav class="tstanze" aria-label="Stanze del tour della tipologia sinistra"><a href="3d/tour.html?p=s-sog">Soggiorno</a><a href="3d/tour.html?p=s-pra">Pranzo e cucina</a><a href="3d/tour.html?p=s-ing">Ingresso</a><a href="3d/tour.html?p=s-dis">Disimpegno</a><a href="3d/tour.html?p=s-cam">Camera matrimoniale</a><a href="3d/tour.html?p=s-cn">Camera nord</a><a href="3d/tour.html?p=s-stu">Camera studio</a><a href="3d/tour.html?p=s-b2">Bagno padronale</a><a href="3d/tour.html?p=s-b1">Secondo bagno</a><a href="3d/tour.html?p=s-ter">Terrazzo</a></nav>
+      </div>
     </div>
   </div>
 </section>
@@ -250,24 +272,29 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
     <h3 class="vtit">Tipologia <em>destra</em></h3>
     <div class="rcol">
       <figure><a href="render/destra-soggiorno.jpg"><img src="render/destra-soggiorno.jpg" alt="Render della tipologia destra: il soggiorno" loading="lazy"></a><figcaption>Il soggiorno</figcaption></figure>
-      <figure><a href="render/destra-soggiorno-tv.jpg"><img src="render/destra-soggiorno-tv.jpg" alt="Render della tipologia destra: il soggiorno, verso la parete tv" loading="lazy"></a><figcaption>Il soggiorno, verso la parete TV</figcaption></figure>
+      <figure><a href="render/destra-soggiorno-tv.jpg"><img src="render/destra-soggiorno-tv.jpg" alt="Render della tipologia destra: dal pranzo verso il soggiorno e la parete tv" loading="lazy"></a><figcaption>Dal pranzo verso il soggiorno e la parete TV</figcaption></figure>
+      <figure><a href="render/destra-ingresso.jpg"><img src="render/destra-ingresso.jpg" alt="Render della tipologia destra: l'ingresso, verso il pranzo e la zona notte" loading="lazy"></a><figcaption>L'ingresso, verso il pranzo e la zona notte</figcaption></figure>
       <figure><a href="render/destra-cucina-pranzo.jpg"><img src="render/destra-cucina-pranzo.jpg" alt="Render della tipologia destra: cucina e pranzo" loading="lazy"></a><figcaption>Cucina e pranzo</figcaption></figure>
       <figure><a href="render/destra-camera.jpg"><img src="render/destra-camera.jpg" alt="Render della tipologia destra: la camera matrimoniale" loading="lazy"></a><figcaption>La camera matrimoniale</figcaption></figure>
       <figure><a href="render/destra-camera-singola.jpg"><img src="render/destra-camera-singola.jpg" alt="Render della tipologia destra: la camera singola" loading="lazy"></a><figcaption>La camera singola</figcaption></figure>
-      <figure><a href="render/destra-bagno-1.jpg"><img src="render/destra-bagno-1.jpg" alt="Render della tipologia destra: il bagno padronale" loading="lazy"></a><figcaption>Il bagno padronale</figcaption></figure>
+      <figure><a href="render/destra-bagno-1.jpg"><img src="render/destra-bagno-1.jpg" alt="Render della tipologia destra: il bagno padronale, lo specchio dietro il lavabo" loading="lazy"></a><figcaption>Il bagno padronale, lo specchio dietro il lavabo</figcaption></figure>
       <figure><a href="render/destra-bagno-2.jpg"><img src="render/destra-bagno-2.jpg" alt="Render della tipologia destra: il secondo bagno" loading="lazy"></a><figcaption>Il secondo bagno</figcaption></figure>
+      <figure><a href="render/destra-terrazzo.jpg"><img src="render/destra-terrazzo.jpg" alt="Render della tipologia destra: il terrazzo" loading="lazy"></a><figcaption>Il terrazzo</figcaption></figure>
     </div>
 
     <h3 class="vtit">Tipologia <em>sinistra</em></h3>
     <div class="rcol">
       <figure><a href="render/sinistra-soggiorno.jpg"><img src="render/sinistra-soggiorno.jpg" alt="Render della tipologia sinistra: il soggiorno" loading="lazy"></a><figcaption>Il soggiorno</figcaption></figure>
       <figure><a href="render/sinistra-soggiorno-pranzo.jpg"><img src="render/sinistra-soggiorno-pranzo.jpg" alt="Render della tipologia sinistra: il soggiorno, verso il pranzo" loading="lazy"></a><figcaption>Il soggiorno, verso il pranzo</figcaption></figure>
+      <figure><a href="render/sinistra-pranzo-soggiorno.jpg"><img src="render/sinistra-pranzo-soggiorno.jpg" alt="Render della tipologia sinistra: dal pranzo verso il soggiorno" loading="lazy"></a><figcaption>Dal pranzo verso il soggiorno</figcaption></figure>
       <figure><a href="render/sinistra-cucina-pranzo.jpg"><img src="render/sinistra-cucina-pranzo.jpg" alt="Render della tipologia sinistra: cucina e pranzo" loading="lazy"></a><figcaption>Cucina e pranzo</figcaption></figure>
       <figure><a href="render/sinistra-camera.jpg"><img src="render/sinistra-camera.jpg" alt="Render della tipologia sinistra: la camera matrimoniale" loading="lazy"></a><figcaption>La camera matrimoniale</figcaption></figure>
       <figure><a href="render/sinistra-camera-nord.jpg"><img src="render/sinistra-camera-nord.jpg" alt="Render della tipologia sinistra: la camera nord" loading="lazy"></a><figcaption>La camera nord</figcaption></figure>
       <figure><a href="render/sinistra-camera-studio.jpg"><img src="render/sinistra-camera-studio.jpg" alt="Render della tipologia sinistra: la camera studio" loading="lazy"></a><figcaption>La camera studio</figcaption></figure>
-      <figure><a href="render/sinistra-bagno-1.jpg"><img src="render/sinistra-bagno-1.jpg" alt="Render della tipologia sinistra: il bagno padronale" loading="lazy"></a><figcaption>Il bagno padronale</figcaption></figure>
-      <figure><a href="render/sinistra-bagno-2.jpg"><img src="render/sinistra-bagno-2.jpg" alt="Render della tipologia sinistra: il secondo bagno" loading="lazy"></a><figcaption>Il secondo bagno</figcaption></figure>
+      <figure><a href="render/sinistra-bagno-lavabo.jpg"><img src="render/sinistra-bagno-lavabo.jpg" alt="Render della tipologia sinistra: il bagno padronale, il lavabo con le fasce a specchio" loading="lazy"></a><figcaption>Il bagno padronale, il lavabo con le fasce a specchio</figcaption></figure>
+      <figure><a href="render/sinistra-bagno-2.jpg"><img src="render/sinistra-bagno-2.jpg" alt="Render della tipologia sinistra: il bagno padronale" loading="lazy"></a><figcaption>Il bagno padronale</figcaption></figure>
+      <figure><a href="render/sinistra-bagno-1.jpg"><img src="render/sinistra-bagno-1.jpg" alt="Render della tipologia sinistra: il secondo bagno" loading="lazy"></a><figcaption>Il secondo bagno</figcaption></figure>
+      <figure><a href="render/sinistra-terrazzo.jpg"><img src="render/sinistra-terrazzo.jpg" alt="Render della tipologia sinistra: il terrazzo" loading="lazy"></a><figcaption>Il terrazzo</figcaption></figure>
     </div>
   </div>
 </section>

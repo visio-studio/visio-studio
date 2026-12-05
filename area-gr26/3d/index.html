@@ -32,6 +32,12 @@ a.back{color:var(--accent);text-decoration:none;font-size:12px}
 #tg{display:none;flex:none;margin-top:2px}
 .panel.chiuso .pb{display:none}
 .emb #tg{display:inline-block}
+#zoom{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+#zoom button{width:40px;height:40px;padding:0;font-size:20px;line-height:1;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#zoom button:hover{border-color:var(--accent);color:var(--accent)}
+#zh{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:rgba(10,10,10,.45);opacity:0;transition:opacity .25s}
+#zh.si{opacity:1}
+#zh span{background:var(--panel);border:1px solid var(--accent);color:var(--ink);padding:12px 18px;font-size:13px;text-align:center;max-width:80%}
 @media (max-width:640px){.panel{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:auto;max-height:50%;padding:10px 12px}#tg{display:inline-block}h1{font-size:20px;margin:0}.sub{display:none}#info{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}#info>div{font-size:12px;padding:6px 10px}}
 </style>
 </head>
@@ -50,6 +56,8 @@ a.back{color:var(--accent);text-decoration:none;font-size:12px}
   <div class="grp"><span>Taglio in altezza: <b id="cutv">tutto</b></span><input id="cut" type="range" min="0.6" max="4" step="0.05" value="4" aria-label="Altezza del taglio orizzontale"></div>
   </div>
 </div>
+<div id="zoom"><button type="button" id="zin" aria-label="Avvicina" title="Avvicina">+</button><button type="button" id="zout" aria-label="Allontana" title="Allontana">&minus;</button></div>
+<div id="zh" aria-hidden="true"><span>Per ingrandire il modello: Ctrl + rotella, oppure i tasti + e −</span></div>
 <div id="info"><div id="msg">Caricamento del modello…</div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
@@ -59,7 +67,8 @@ import {GLTFLoader} from './lib/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from './lib/libs/meshopt_decoder.module.js';
 const $=id=>document.getElementById(id);
 const qs=new URLSearchParams(location.search);const TOUCH=matchMedia('(pointer:coarse)').matches;
-const HINT=TOUCH?'Un dito per ruotare · due dita per zoom e spostamento':'Trascina per ruotare · rotella per lo zoom · tasto destro per spostare';
+const EMB=qs.has('emb');
+const HINT=TOUCH?'Un dito per ruotare · due dita per zoom e spostamento':EMB?'Trascina per ruotare · Ctrl + rotella per lo zoom · tasto destro per spostare':'Trascina per ruotare · rotella per lo zoom · tasto destro per spostare';
 const NOMI={destra:'Tipologia destra',sinistra:'Tipologia sinistra'},MB={destra:7,sinistra:6.5};
 const SOTTO=2.3;// «Senza soffitto»: taglio sotto controsoffitti e gole luminose
 if(qs.has('emb')){document.documentElement.classList.add('emb');const b=document.querySelector('.back');b.textContent='Apri a schermo intero ↗';b.href=location.pathname;b.target='_top';}
@@ -72,6 +81,12 @@ sc.add(new THREE.HemisphereLight(0xffffff,0x6a6258,1.9));const sole=new THREE.Di
 const cam=new THREE.PerspectiveCamera(45,1,0.1,300);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.62;
 const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),99);
 let dirty=true;const kick=()=>dirty=true;ctl.addEventListener('change',kick);
+// dentro la pagina del progetto la rotella deve far scorrere la pagina, non ingrandire il modello: senza Ctrl (o ⌘)
+// l'evento non arriva ai controlli e passa alla pagina; Ctrl + rotella e il pizzico sul trackpad (che arriva con ctrlKey) fanno lo zoom
+if(EMB){let zt=0;addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.stopImmediatePropagation();
+ if(!TOUCH){$('zh').classList.add('si');clearTimeout(zt);zt=setTimeout(()=>$('zh').classList.remove('si'),1400);}},{capture:true,passive:true});}
+function zoom(f){const v=cam.position.clone().sub(ctl.target);v.setLength(THREE.MathUtils.clamp(v.length()*f,0.5,120));cam.position.copy(ctl.target).add(v);ctl.update();kick();}
+$('zin').onclick=()=>zoom(0.8);$('zout').onclick=()=>zoom(1.25);
 function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick();}addEventListener('resize',size);size();
 // GLB esportati da Blender (meshopt + WebP) con normali e facce singole a doppia faccia
 const CACHE={};let cur=null,M=null,top=false;
@@ -107,7 +122,7 @@ $('vT').onclick=()=>{top=true;$('vT').setAttribute('aria-pressed',true);$('v3').
 await mostra(qs.get('c')==='sinistra'?'sinistra':'destra');
 if(qs.has('top'))$('vT').click();
 // per le anteprime: ?nui nasconde i pannelli, ?cut=2.2 taglia
-if(qs.has('nui'))for(const e of document.querySelectorAll('.panel,#info'))e.hidden=true;
+if(qs.has('nui'))for(const e of document.querySelectorAll('.panel,#info,#zoom'))e.hidden=true;
 if(qs.get('cut')){$('cut').value=qs.get('cut');taglia();}
 window.PRONTO=true;
 </script>

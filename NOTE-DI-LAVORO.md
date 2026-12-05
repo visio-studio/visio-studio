@@ -615,12 +615,12 @@ sinistra. Pagina: copertina sul soggiorno destra, modello 3D in pagina con il pa
 (`3d/?c=destra|sinistra`, `&top` dall'alto), planimetrie in `scarica/`: PDF A3 1:50 arredate e senza arredi e DWG
 in millimetri con layer separati. Il tour 360 (`3d/tour.html`) ha 19 panorami 4096 px (prefisso `d-` destra, `s-`
 sinistra; `?p=d-sog&yaw=…`) e una mappa della casa con la posizione e la direzione dello sguardo (`mappe.json`,
-`mappa-<casa>.jpg`). In `render/` ci sono 15 render: 7 destra, 8 sinistra.
+`mappa-<casa>.jpg`). In `render/` ci sono 20 render: 9 destra, 11 sinistra.
 Il materiale di partenza non è nel repo: sta in `C:\Users\PC\Tour360_Raggi` (modelli SketchUp, OBJ, scene Blender,
 script). Lì `sito/area-gr26/` è la copia di lavoro e si ricopia qui. Dopo una modifica del modello si rigenera tutto con
 `script\aggiorna.ps1 -casa <destra|sinistra>`, che ha anche le opzioni `-senzaPanorami`, `-soloPanorami` e `-soloPiante`.
 Gli script, descritti nel `LEGGIMI.md` di quella cartella:
-- `glb_sito.py`: i GLB, con Blender 5.2, meshopt + WebP, 8,4 e 7,5 MB;
+- `glb_sito.py`: i GLB, con Blender 5.2, meshopt + WebP, 12,5 e 11,4 MB;
 - `immagini_sito.ps1` e `crea_area.js`;
 - `tavole_pdf.js`, `piante_sito.rb`, `dwg.rb`;
 - `sito_tour.js` e `tour_blender.py`.
@@ -630,6 +630,25 @@ I render Gemini sono fedeli ai colori dei modelli, in stile minimal e moderno co
 in `Tour360_Raggi\render\<casa>`, quelli del modello precedente in `render\<casa>\modello_precedente`. I panorami
 usano i colori veri del modello: conversione sRGB → lineare e colori dei gruppi portati sulle facce. Tessili e oggetti
 sono indicativi.
+Secondo giro del 5/12, dopo le modifiche del cliente ai modelli (bagni, parete TV e tavolini dei due soggiorni):
+- 3D, panorami, piante e DWG rifatti per le due case con `aggiorna.ps1`.
+- Le fasce e i pannelli `Glacier_Glow` dietro i lavabi sono specchi: specchi veri nei panorami, grigio argento nel 3D.
+- Render Gemini nuovi: i due soggiorni, il bagno padronale destra con lo specchio, il lavabo del padronale sinistra;
+  in più ingresso e terrazzo destra, pranzo verso soggiorno e terrazzo sinistra (tavolo, sedie e listelli in
+  noce scuro, come nel modello: Gemini tende a schiarirli). I superati sono in
+  `render\<casa>\modello_4dic`.
+- Nella sinistra il bagno padronale è `Bagno_2`, accanto alla camera matrimoniale; prima tour e didascalie lo
+  chiamavano «secondo bagno».
+- Tour diviso per casa. Nella pagina ci sono due blocchi, ognuno con anteprima e link alle stanze. In `tour.html`
+  l'elenco mostra solo le stanze della casa in cui sei, il selettore Destra/Sinistra porta all'altra e l'indirizzo
+  segue la stanza; `?casa=sinistra` entra dal soggiorno di quella casa.
+- 3D: i materiali che sfarfallavano ruotando venivano dalla quantizzazione meshopt a 12 bit con esponente comune.
+  A 9 m dall'origine le coordinate finivano su una griglia di 4 mm e lo stacco di 2 mm fra le superfici a filo
+  spariva. Ora le posizioni sono a 16 bit con un esponente per asse (a 14 bit, oltre gli 8 m dall'origine, la sinistra
+  sfarfallava ancora in due muri); i GLB sono più pesanti. Nel tour è sparita anche una riga chiara verticale dietro le
+  spalle: le versioni web dei panorami sfumavano la prima colonna.
+- Visore nella pagina (`3d/?emb`): la rotella fa scorrere la pagina. Lo zoom è con Ctrl + rotella, col pizzico o coi
+  tasti + e −. Il visore di `area-mr26` probabilmente ha lo stesso problema della rotella.
 
 Codice pubblico di esempio: **`visio`** → `/esempio` (Villa Ferrara), suggerito
 in chiaro nel menu stesso.
