@@ -4,7 +4,8 @@
   "Aule",
   "Uffici",
   "Reception e ingresso",
-  "Corridoio"
+  "Corridoio",
+  "Bagni"
  ],
  "render": [
   {
@@ -326,6 +327,46 @@
    "nuovo": false,
    "w": 1441,
    "h": 736
+  },
+  {
+   "id": "bagni-antibagno",
+   "ambiente": "Bagni",
+   "titolo": "Antibagno · dal modello",
+   "desc": "L'antibagno dall'ingresso: porte dei tre bagni a sinistra, piano con tre lavabi e specchio in fondo a destra",
+   "tipo": "modello",
+   "nuovo": true,
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "bagni-lavabi",
+   "ambiente": "Bagni",
+   "titolo": "Lavabi · dal modello",
+   "desc": "Piano con tre lavabi da appoggio e specchio, lontano dall'ingresso",
+   "tipo": "modello",
+   "nuovo": true,
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "bagni-disabili",
+   "ambiente": "Bagni",
+   "titolo": "Bagno disabili · dal modello",
+   "desc": "WC sospeso e lavabo accessibile su mensola a 80 cm",
+   "tipo": "modello",
+   "nuovo": true,
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "bagni-uomini",
+   "ambiente": "Bagni",
+   "titolo": "WC uomini · dal modello",
+   "desc": "WC sospeso e orinatoio",
+   "tipo": "modello",
+   "nuovo": true,
+   "w": 1920,
+   "h": 1080
   }
  ]
 }

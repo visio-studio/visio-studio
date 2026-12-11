@@ -1,6 +1,6 @@
 {
- "revisione": "Revisione dell'11 novembre 2026",
- "mq": 674,
+ "revisione": "Revisione dell'11 dicembre 2026",
+ "mq": 676,
  "categorie": [
   {
    "cod": "A",
@@ -18,7 +18,7 @@
      "cod": "A.02",
      "desc": "Pulizia finale di cantiere",
      "um": "m²",
-     "qta": 674.3,
+     "qta": 675.8,
      "incl": 1,
      "nota": ""
     },
@@ -64,7 +64,7 @@
      "cod": "B.04",
      "desc": "Rimozione controsoffitti e impianti in vista esistenti",
      "um": "m²",
-     "qta": 674.3,
+     "qta": 675.8,
      "incl": 1,
      "nota": "Stato da verificare in sito"
     },
@@ -94,7 +94,7 @@
      "cod": "C.01",
      "desc": "Tramezzo in cartongesso a doppia lastra con isolamento acustico",
      "um": "m²",
-     "qta": 105.8,
+     "qta": 133.3,
      "incl": 1,
      "nota": "Sono muri nuovi: gli uffici oggi non esistono"
     },
@@ -172,7 +172,7 @@
      "cod": "D.05",
      "desc": "Pavimento in gres, WC e servizi",
      "um": "m²",
-     "qta": 52.7,
+     "qta": 54.2,
      "incl": 1,
      "nota": ""
     },
@@ -188,7 +188,7 @@
      "cod": "D.07",
      "desc": "Battiscopa in gres o alluminio",
      "um": "m",
-     "qta": 547.83,
+     "qta": 548.73,
      "incl": 1,
      "nota": ""
     },
@@ -204,7 +204,7 @@
      "cod": "D.09",
      "desc": "Rivestimento pareti WC",
      "um": "m²",
-     "qta": 34.0,
+     "qta": 68.17200000000001,
      "incl": 1,
      "nota": ""
     }
@@ -272,7 +272,7 @@
      "cod": "F.01",
      "desc": "Controsoffitto in cartongesso su orditura metallica, piano",
      "um": "m²",
-     "qta": 264.0,
+     "qta": 265.18,
      "incl": 1,
      "nota": ""
     },
@@ -318,7 +318,7 @@
      "cod": "G.01",
      "desc": "Tinteggiatura pareti, due mani lavabile opaca, rasatura compresa",
      "um": "m²",
-     "qta": 1365.924,
+     "qta": 1368.444,
      "incl": 1,
      "nota": ""
     },
@@ -326,7 +326,7 @@
      "cod": "G.02",
      "desc": "Tinteggiatura controsoffitti",
      "um": "m²",
-     "qta": 664.9330000000001,
+     "qta": 666.113,
      "incl": 1,
      "nota": ""
     },
@@ -388,7 +388,7 @@
      "cod": "H.02",
      "desc": "Distribuzione principale, canalizzazioni e linee",
      "um": "m²",
-     "qta": 674.3,
+     "qta": 675.8,
      "incl": 1,
      "nota": ""
     },
@@ -396,7 +396,7 @@
      "cod": "H.03",
      "desc": "Punto presa",
      "um": "n",
-     "qta": 154.0,
+     "qta": 156.0,
      "incl": 1,
      "nota": ""
     },
@@ -412,7 +412,7 @@
      "cod": "H.05",
      "desc": "Comando luci e zona di accensione",
      "um": "n",
-     "qta": 44.0,
+     "qta": 47.0,
      "incl": 1,
      "nota": ""
     },
@@ -442,7 +442,7 @@
      "cod": "I.01",
      "desc": "Faretto LED da incasso D90 3000K, fornitura e posa",
      "um": "n",
-     "qta": 230.0,
+     "qta": 226.0,
      "incl": 1,
      "nota": ""
     },
@@ -466,7 +466,7 @@
      "cod": "I.04",
      "desc": "Lampada di emergenza autonoma",
      "um": "n",
-     "qta": 46.0,
+     "qta": 49.0,
      "incl": 1,
      "nota": ""
     },
@@ -488,7 +488,7 @@
      "cod": "L.01",
      "desc": "Climatizzazione a pompa di calore VRF con unità canalizzate",
      "um": "m²",
-     "qta": 674.3,
+     "qta": 675.8,
      "incl": 1,
      "nota": "Dimensionare col termotecnico"
     },
@@ -496,15 +496,15 @@
      "cod": "L.02",
      "desc": "Ventilazione meccanica e ricambio aria",
      "um": "m²",
-     "qta": 674.3,
+     "qta": 675.8,
      "incl": 1,
      "nota": "Necessaria per le aule"
     },
     {
      "cod": "L.03",
-     "desc": "Impianto idrico sanitario e scarichi WC, sanitari compresi",
+     "desc": "Adeguamento impianto idrico sanitario e sanitari del WC esistente a -1,30",
      "um": "n",
-     "qta": 2.0,
+     "qta": 1.0,
      "incl": 1,
      "nota": ""
     },
@@ -833,6 +833,164 @@
      "nota": "Escluso: di solito a carico del cliente"
     }
    ]
+  },
+  {
+   "cod": "O",
+   "nome": "Blocco bagni a quota 0,00",
+   "voci": [
+    {
+     "cod": "O.01",
+     "desc": "Demolizione di tramezzi in muratura del vecchio WC e del Locale 17, compreso carico del materiale",
+     "um": "m²",
+     "qta": 20,
+     "incl": 1,
+     "nota": "Muri 030, 033, 035 e monconi interni, h 3,05 m"
+    },
+    {
+     "cod": "O.02",
+     "desc": "Rimozione di sanitari, rivestimenti, tubazioni e porte del vecchio WC",
+     "um": "corpo",
+     "qta": 1,
+     "incl": 1,
+     "nota": ""
+    },
+    {
+     "cod": "O.03",
+     "desc": "Impermeabilizzazione a guaina liquida sotto pavimento e rivestimento, con risvolti",
+     "um": "m²",
+     "qta": 20.38,
+     "incl": 1,
+     "nota": ""
+    },
+    {
+     "cod": "O.04",
+     "desc": "Vaso WC sospeso in ceramica con cassetta a incasso, placca di comando e sedile",
+     "um": "n",
+     "qta": 2,
+     "incl": 1,
+     "nota": "WC uomini e WC donne"
+    },
+    {
+     "cod": "O.05",
+     "desc": "Vaso WC sospeso per disabili, altezza 50 cm, con cassetta a incasso, comando agevolato e sedile aperto",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": "Bagno disabili"
+    },
+    {
+     "cod": "O.06",
+     "desc": "Ausili per il bagno disabili: maniglione ribaltabile, maniglione fisso, specchio reclinabile e campanello di allarme",
+     "um": "corpo",
+     "qta": 1,
+     "incl": 1,
+     "nota": ""
+    },
+    {
+     "cod": "O.07",
+     "desc": "Lavabo accessibile su mensola sospesa a 80 cm, con miscelatore a leva lunga",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": "Bagno disabili"
+    },
+    {
+     "cod": "O.08",
+     "desc": "Orinatoio sospeso in ceramica con sifone e comando di scarico",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": "WC uomini"
+    },
+    {
+     "cod": "O.09",
+     "desc": "Piano lavabi antibagno 230 x 48 cm, spessore 4 cm, su staffe a scomparsa",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": ""
+    },
+    {
+     "cod": "O.10",
+     "desc": "Lavabo da appoggio in ceramica bianca con miscelatore",
+     "um": "n",
+     "qta": 3,
+     "incl": 1,
+     "nota": "Antibagno"
+    },
+    {
+     "cod": "O.11",
+     "desc": "Specchio a parete 230 x 90 cm, filo lucido",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": "Antibagno"
+    },
+    {
+     "cod": "O.12",
+     "desc": "Punto di adduzione acqua calda e fredda e di scarico, collegato alle colonne esistenti",
+     "um": "n",
+     "qta": 8,
+     "incl": 1,
+     "nota": "3 WC, orinatoio, 4 lavabi"
+    },
+    {
+     "cod": "O.13",
+     "desc": "Scaldacqua elettrico 30 litri",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": ""
+    },
+    {
+     "cod": "O.14",
+     "desc": "Aspirazione forzata dei bagni ciechi: estrattore con timer, canalizzazione fino all'esterno",
+     "um": "n",
+     "qta": 4,
+     "incl": 1,
+     "nota": "Bagni senza finestre"
+    },
+    {
+     "cod": "O.15",
+     "desc": "Porta tamburata laccata bianca 80 x 210 cm con serratura libero/occupato",
+     "um": "n",
+     "qta": 2,
+     "incl": 1,
+     "nota": "WC uomini e WC donne"
+    },
+    {
+     "cod": "O.16",
+     "desc": "Porta tamburata laccata bianca 90 x 210 cm per bagno disabili, con maniglione e serratura apribile dall'esterno",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": ""
+    },
+    {
+     "cod": "O.17",
+     "desc": "Porta tamburata laccata bianca 90 x 210 cm, ingresso antibagno",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": ""
+    },
+    {
+     "cod": "O.18",
+     "desc": "Accessori: portarotolo, scopino, dispenser sapone, asciugamani e cestino",
+     "um": "n",
+     "qta": 4,
+     "incl": 1,
+     "nota": "Uno per locale"
+    },
+    {
+     "cod": "O.19",
+     "desc": "Segnaletica dei bagni con pittogrammi",
+     "um": "corpo",
+     "qta": 1,
+     "incl": 1,
+     "nota": ""
+    }
+   ]
   }
  ],
  "stato": "Dal rilievo 3D risultano muri perimetrali, pilastri, blocco servizi e facciate con le vetrine esterne, che restano. Aule e uffici oggi non esistono: quasi tutte le partizioni interne sono nuove.",
@@ -842,11 +1000,12 @@
   "Gres di grande formato, pilastri laccati e marmo verde",
   "Controsoffitti con velette, gole LED e anello in reception",
   "Laboratorio di formazione nella zona 17,17 x 4,90 m, con controsoffitto semplice",
+  "Nuovo blocco bagni a quota 0,00: bagno disabili, WC uomini, WC donne e antibagno con tre lavabi",
   "Impianti elettrici, luci, clima, aria e sicurezza",
   "Arredi di reception, aule, uffici e laboratorio"
  ],
  "basi": [
-  "Planimetria EPT Rev01, rilievo 3D e modello di progetto.",
+  "Rilievo 3D con scansione Polycam e modello di progetto.",
   "Quantità ricavate dal modello 3D e dalla planimetria.",
   "Impianti stimati a parametro, da dimensionare con i progettisti.",
   "Materiali mostrati nelle immagini, da scegliere insieme."
