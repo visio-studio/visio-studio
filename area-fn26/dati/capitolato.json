@@ -450,7 +450,7 @@
      "cod": "I.02",
      "desc": "Strip LED 3000K in gola con profilo e alimentatori",
      "um": "m",
-     "qta": 297.30769230769226,
+     "qta": 328.0,
      "incl": 1,
      "nota": ""
     },
@@ -864,14 +864,22 @@
     },
     {
      "cod": "O.04",
-     "desc": "Vaso WC sospeso in ceramica con cassetta a incasso, placca di comando e sedile",
+     "desc": "Controparete tecnica h 1,20 m in cartongesso idrorepellente su telaio per WC sospeso, con ripiano e gola LED",
+     "um": "n",
+     "qta": 3,
+     "incl": 1,
+     "nota": "Rivestita come le pareti"
+    },
+    {
+     "cod": "O.05",
+     "desc": "Vaso WC sospeso in ceramica con cassetta a incasso, placca di comando nera e sedile rallentato",
      "um": "n",
      "qta": 2,
      "incl": 1,
      "nota": "WC uomini e WC donne"
     },
     {
-     "cod": "O.05",
+     "cod": "O.06",
      "desc": "Vaso WC sospeso per disabili, altezza 50 cm, con cassetta a incasso, comando agevolato e sedile aperto",
      "um": "n",
      "qta": 1,
@@ -879,7 +887,7 @@
      "nota": "Bagno disabili"
     },
     {
-     "cod": "O.06",
+     "cod": "O.07",
      "desc": "Ausili per il bagno disabili: maniglione ribaltabile, maniglione fisso, specchio reclinabile e campanello di allarme",
      "um": "corpo",
      "qta": 1,
@@ -887,7 +895,7 @@
      "nota": ""
     },
     {
-     "cod": "O.07",
+     "cod": "O.08",
      "desc": "Lavabo accessibile su mensola sospesa a 80 cm, con miscelatore a leva lunga",
      "um": "n",
      "qta": 1,
@@ -895,15 +903,23 @@
      "nota": "Bagno disabili"
     },
     {
-     "cod": "O.08",
-     "desc": "Orinatoio sospeso in ceramica con sifone e comando di scarico",
+     "cod": "O.09",
+     "desc": "Orinatoio sospeso in ceramica con sifone e comando di scarico a sensore",
      "um": "n",
      "qta": 1,
      "incl": 1,
      "nota": "WC uomini"
     },
     {
-     "cod": "O.09",
+     "cod": "O.10",
+     "desc": "Separatore orinatoio in vetro satinato 45 x 120 cm",
+     "um": "n",
+     "qta": 1,
+     "incl": 1,
+     "nota": "WC uomini"
+    },
+    {
+     "cod": "O.11",
      "desc": "Piano lavabi antibagno 230 x 48 cm, spessore 4 cm, su staffe a scomparsa",
      "um": "n",
      "qta": 1,
@@ -911,23 +927,31 @@
      "nota": ""
     },
     {
-     "cod": "O.10",
-     "desc": "Lavabo da appoggio in ceramica bianca con miscelatore",
+     "cod": "O.12",
+     "desc": "Lavabo da appoggio in ceramica bianca con miscelatore a parete",
      "um": "n",
      "qta": 3,
      "incl": 1,
      "nota": "Antibagno"
     },
     {
-     "cod": "O.11",
-     "desc": "Specchio a parete 230 x 90 cm, filo lucido",
+     "cod": "O.13",
+     "desc": "Specchio retroilluminato 220 x 80 cm con LED perimetrale 3000K e alimentatore",
      "um": "n",
      "qta": 1,
      "incl": 1,
      "nota": "Antibagno"
     },
     {
-     "cod": "O.12",
+     "cod": "O.14",
+     "desc": "Gola LED sotto il piano lavabi, profilo in alluminio e alimentatore",
+     "um": "m",
+     "qta": 2.3,
+     "incl": 1,
+     "nota": "Antibagno"
+    },
+    {
+     "cod": "O.15",
      "desc": "Punto di adduzione acqua calda e fredda e di scarico, collegato alle colonne esistenti",
      "um": "n",
      "qta": 8,
@@ -935,7 +959,7 @@
      "nota": "3 WC, orinatoio, 4 lavabi"
     },
     {
-     "cod": "O.13",
+     "cod": "O.16",
      "desc": "Scaldacqua elettrico 30 litri",
      "um": "n",
      "qta": 1,
@@ -943,7 +967,7 @@
      "nota": ""
     },
     {
-     "cod": "O.14",
+     "cod": "O.17",
      "desc": "Aspirazione forzata dei bagni ciechi: estrattore con timer, canalizzazione fino all'esterno",
      "um": "n",
      "qta": 4,
@@ -951,7 +975,7 @@
      "nota": "Bagni senza finestre"
     },
     {
-     "cod": "O.15",
+     "cod": "O.18",
      "desc": "Porta tamburata laccata bianca 80 x 210 cm con serratura libero/occupato",
      "um": "n",
      "qta": 2,
@@ -959,7 +983,7 @@
      "nota": "WC uomini e WC donne"
     },
     {
-     "cod": "O.16",
+     "cod": "O.19",
      "desc": "Porta tamburata laccata bianca 90 x 210 cm per bagno disabili, con maniglione e serratura apribile dall'esterno",
      "um": "n",
      "qta": 1,
@@ -967,7 +991,7 @@
      "nota": ""
     },
     {
-     "cod": "O.17",
+     "cod": "O.20",
      "desc": "Porta tamburata laccata bianca 90 x 210 cm, ingresso antibagno",
      "um": "n",
      "qta": 1,
@@ -975,7 +999,7 @@
      "nota": ""
     },
     {
-     "cod": "O.18",
+     "cod": "O.21",
      "desc": "Accessori: portarotolo, scopino, dispenser sapone, asciugamani e cestino",
      "um": "n",
      "qta": 4,
@@ -983,7 +1007,7 @@
      "nota": "Uno per locale"
     },
     {
-     "cod": "O.19",
+     "cod": "O.22",
      "desc": "Segnaletica dei bagni con pittogrammi",
      "um": "corpo",
      "qta": 1,

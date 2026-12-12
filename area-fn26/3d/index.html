@@ -156,7 +156,7 @@ function materiale(m) {
     luciMat.push(mt);
     return mt;
   }
-  if (/Specchio/i.test(n)) { o.metalness = 1; o.roughness = 0.05; }
+  if (/Specchio/i.test(n)) { o.metalness = 0.55; o.roughness = 0.1; }  // senza riflessi reali uno specchio metallico pieno sembra uno schermo nero
   if (/Materiale5|Materiale87|marmo|Pavimento|Materiale3$/i.test(n)) o.roughness = 0.32;
   if (/Profilo|Obsidian|casters|CP_C|ALUM/i.test(n)) { o.roughness = 0.42; o.metalness = 0.35; }
   if (a < 1) { o.transparent = true; o.opacity = Math.max(a, 0.16); o.depthWrite = false; o.roughness = 0.08; }
