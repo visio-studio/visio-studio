@@ -679,6 +679,23 @@ Terzo giro del 5/12, sulle osservazioni del cliente a tour e render:
   - padronale destra rifatto sul modello modificato.
 - `viste_extra.rb`: senza `eye` usa la camera della scena.
 
+### `area-rc26` — Reception dell'atrio (12 dicembre 2026)
+
+Codice **`reception26`** → `/area-rc26`, con `noindex` in `_headers`. È un progetto per un falegname: bancone
+curvo cannettato, ante del sottoscala, listelli oscuranti sul parapetto della scala.
+- I sorgenti non sono nel repo: modello, tavole (`tavole.html` → PDF A3 da Chrome headless), DXF e render
+  sono stati fatti nella sessione di Claude del 9-12/12. Nel sito c'è solo il risultato: pagina, `3d/` col GLB,
+  `img/`, `render/`, `scarica/` (PDF 9 tavole, DXF 1:1 in mm, SKP).
+- `.gitattributes` ha `*.dxf binary`, così git non tocca i fine riga del DXF.
+- Rev. 02 (12/12): ante laccate bianco opaco e 14 listelli in rovere 4 × 8 cm sulla faccia esterna del
+  parapetto, ogni 16 cm, testa al soffitto e base inclinata sfalsata (tav. 06).
+- Render: Gemini sui fotoinserimenti del modello nelle foto del rilievo. Gemini disegna la scala aperta, con
+  i listelli appesi di lato: la nota sotto i render lo dice. Nella vista dal lato vetrata aveva aggiunto un
+  mobile basso nel passaggio del personale, tolto con un secondo prompt.
+- Nelle foto del rilievo c'è una persona: nei render è stata tolta, le foto originali non vanno pubblicate.
+- Gli apostrofi nei testi che finiscono dentro stringhe JS a apice singolo (per esempio il `title` dell'iframe
+  del visore) vanno scritti tipografici (’), altrimenti lo script della pagina si rompe.
+
 Codice pubblico di esempio: **`visio`** → `/esempio` (Villa Ferrara), suggerito
 in chiaro nel menu stesso.
 

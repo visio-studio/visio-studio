@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Modello 3D — Reception dell'atrio · VISIO Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/font/visio.css">
+<style>
+/* Reception dell'atrio: il modello dell'atrio ricostruito dal rilievo, con bancone, ante del sottoscala e listelli oscuranti */
+:root{--bg:#0A0A0A;--panel:rgba(14,14,14,.86);--ink:#fff;--muted:#8a8a8a;--accent:#C9A96E;--on-accent:#0A0A0A;--line:rgba(255,255,255,.12);--sans:'Inter',sans-serif;color-scheme:dark}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow:hidden}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+.panel{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:280px;max-height:calc(100% - 110px);overflow:auto;background:var(--panel);border:1px solid var(--line);padding:14px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.k{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+h1{font:300 26px/1.1 'Cormorant Garamond',serif;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 4px}
+.grp{margin:12px 0 0}.grp>span{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+#info{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));pointer-events:none;display:flex}
+#info>div{background:var(--panel);border:1px solid var(--line);padding:8px 12px;font-size:12.5px;max-width:100%}
+a.back{color:var(--accent);text-decoration:none;font-size:12px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#tg{display:none;flex:none;margin-top:2px}
+.panel.chiuso .pb{display:none}
+.emb #tg{display:inline-block}
+#zoom{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+#zoom button{width:40px;height:40px;padding:0;font-size:20px;line-height:1;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#zoom button:hover{border-color:var(--accent);color:var(--accent)}
+#zh{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:rgba(10,10,10,.45);opacity:0;transition:opacity .25s}
+#zh.si{opacity:1}
+#zh span{background:var(--panel);border:1px solid var(--accent);color:var(--ink);padding:12px 18px;font-size:13px;text-align:center;max-width:80%}
+@media (max-width:640px){.panel{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:auto;max-height:50%;padding:10px 12px}#tg{display:inline-block}h1{font-size:20px;margin:0}.sub{display:none}#info{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}#info>div{font-size:12px;padding:6px 10px}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="c" tabindex="0" aria-label="Modello 3D navigabile dell'atrio con il bancone reception, le ante del sottoscala e i listelli"></canvas>
+<div class="panel" id="pn">
+  <div class="ph"><div><a class="back" href="../">← Torna al progetto</a>
+  <p class="k">Reception dell'atrio · 3D</p>
+  <h1>Bancone, ante e listelli</h1></div><button id="tg" aria-expanded="true" aria-controls="pb">Viste</button></div>
+  <div class="pb" id="pb">
+  <p class="sub">L'atrio ricostruito dal rilievo laser, con il bancone reception, le ante del sottoscala e i listelli sul parapetto: lo stesso modello delle tavole. Le misure fanno fede sulle tavole quotate.</p>
+  <div class="grp"><span>Mostra</span><div class="seg"><button id="mTutto" aria-pressed="true">Tutto l'atrio</button><button id="mNuovo" aria-pressed="false">Solo l'arredo nuovo</button></div></div>
+  <div class="grp"><span>Soffitto</span><div class="seg"><button id="pT" aria-pressed="false">Senza soffitto</button><button id="pTutto" aria-pressed="true">Con soffitto</button></div></div>
+  <div class="grp"><span>Vista</span><div class="seg"><button id="v3" aria-pressed="true">Dall'ingresso</button><button id="vO" aria-pressed="false">Lato operatore</button><button id="vT" aria-pressed="false">Dall'alto</button></div></div>
+  <div class="grp"><span>Taglio in altezza: <b id="cutv">tutto</b></span><input id="cut" type="range" min="0.3" max="4" step="0.05" value="4" aria-label="Altezza del taglio orizzontale"></div>
+  </div>
+</div>
+<div id="zoom"><button type="button" id="zin" aria-label="Avvicina" title="Avvicina">+</button><button type="button" id="zout" aria-label="Allontana" title="Allontana">&minus;</button></div>
+<div id="zh" aria-hidden="true"><span>Per ingrandire il modello: Ctrl + rotella, oppure i tasti + e −</span></div>
+<div id="info"><div id="msg">Caricamento del modello…</div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './lib/OrbitControls.js';
+import {GLTFLoader} from './lib/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);const TOUCH=matchMedia('(pointer:coarse)').matches;
+const EMB=qs.has('emb');
+const HINT=TOUCH?'Un dito per ruotare · due dita per zoom e spostamento':EMB?'Trascina per ruotare · Ctrl + rotella per lo zoom · tasto destro per spostare':'Trascina per ruotare · rotella per lo zoom · tasto destro per spostare';
+const SOTTO=2.45;// «Senza soffitto»: sopra le ante (2,36 m), sotto soffitto e pianerottolo
+const NUOVO=['Reception','Pavimento'];// «Solo l'arredo nuovo»: il gruppo del progetto e il pavimento
+if(EMB){document.documentElement.classList.add('emb');const b=document.querySelector('.back');b.textContent='Apri a schermo intero ↗';b.href=location.pathname;b.target='_top';}
+const pn=$('pn'),tg=$('tg');const chiudi=c=>{pn.classList.toggle('chiuso',c);tg.setAttribute('aria-expanded',!c);tg.textContent=c?'Viste':'Chiudi';};
+tg.onclick=()=>chiudi(!pn.classList.contains('chiuso'));chiudi(innerWidth<=640);
+const cv=$('c');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:qs.has('nui')});r.setPixelRatio(Math.min(devicePixelRatio,2));r.localClippingEnabled=true;
+r.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x121212);
+sc.add(new THREE.HemisphereLight(0xffffff,0x6a6258,1.9));const sole=new THREE.DirectionalLight(0xfff4e6,1.4);sole.position.set(6,12,8);sc.add(sole);
+const cam=new THREE.PerspectiveCamera(45,1,0.05,300);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.62;
+const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),99);
+let dirty=true;const kick=()=>dirty=true;ctl.addEventListener('change',kick);
+// dentro la pagina del progetto la rotella fa scorrere la pagina; Ctrl + rotella (o il pizzico) fa lo zoom
+if(EMB){let zt=0;addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.stopImmediatePropagation();
+ if(!TOUCH){$('zh').classList.add('si');clearTimeout(zt);zt=setTimeout(()=>$('zh').classList.remove('si'),1400);}},{capture:true,passive:true});}
+function zoom(f){const v=cam.position.clone().sub(ctl.target);v.setLength(THREE.MathUtils.clamp(v.length()*f,0.3,60));cam.position.copy(ctl.target).add(v);ctl.update();kick();}
+$('zin').onclick=()=>zoom(0.8);$('zout').onclick=()=>zoom(1.25);
+function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick();}addEventListener('resize',size);size();
+// GLB esportato dal modello dell'atrio (coordinate in metri: x verso destra, y in alto, z verso l'ingresso)
+let root=null,O=null,H=3;
+const VISTE={// [camera, bersaglio] in coordinate del modello
+ ingresso:[[1.6,2.1,3.4],[-1.0,0.75,-1.4]],
+ operatore:[[-1.0,2.05,2.6],[-1.55,0.6,-2.0]],
+};
+function vista(n){[['v3','ingresso'],['vO','operatore'],['vT','alto']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',k===n));
+ if(n==='alto'){if(+$('cut').value>SOTTO){$('cut').value=SOTTO;taglia();}
+  const t=Math.tan(cam.fov*Math.PI/360),a=cam.aspect,sx=O.max.x-O.min.x,sz=O.max.z-O.min.z,cx=(O.max.x+O.min.x)/2,cz=(O.max.z+O.min.z)/2;
+  // dall'alto come nella pianta delle tavole: la scala in alto, l'atrio in basso
+  const d=Math.max(sx/2,sz/2/a)/t*1.08+SOTTO;ctl.target.set(cx,0,cz);cam.position.set(cx+0.001,d,cz);}
+ else{const [p,q]=VISTE[n];cam.position.set(...p);ctl.target.set(...q);}
+ ctl.update();kick();}
+function taglia(){const v=+$('cut').value,tutto=v>=H-0.01;clip.constant=tutto?99:v;$('cutv').textContent=tutto?'tutto':v.toFixed(2).replace('.',',')+' m';
+ $('pT').setAttribute('aria-pressed',!tutto&&Math.abs(v-SOTTO)<0.01);$('pTutto').setAttribute('aria-pressed',tutto);kick();}
+function mostra(nuovo){$('mTutto').setAttribute('aria-pressed',!nuovo);$('mNuovo').setAttribute('aria-pressed',nuovo);
+ root.children.forEach(g=>{g.visible=!nuovo||NUOVO.includes(g.name);});kick();}
+try{
+ const g=await new GLTFLoader().loadAsync('atrio.glb');const s=g.scene;
+ s.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(mt=>{mt.clippingPlanes=[clip];mt.side=THREE.DoubleSide;if(mt.metalness>0.5)mt.metalness=0.5;});});
+ sc.add(s);root=(s.getObjectByName('Reception')||s.children[0]).parent;// il gruppo che contiene Pareti, Scala, Reception…
+ const bb=new THREE.Box3().setFromObject(s);O=bb;H=bb.max.y;$('cut').max=Math.ceil(H*20)/20;$('cut').value=$('cut').max;taglia();
+ vista(qs.has('top')?'alto':qs.has('op')?'operatore':'ingresso');$('msg').textContent=HINT;
+}catch(e){console.error(e);$('msg').textContent='Modello non disponibile';}
+$('cut').oninput=taglia;
+$('pT').onclick=()=>{$('cut').value=SOTTO;taglia();};
+$('pTutto').onclick=()=>{$('cut').value=$('cut').max;taglia();};
+$('mTutto').onclick=()=>mostra(false);$('mNuovo').onclick=()=>mostra(true);
+$('v3').onclick=()=>vista('ingresso');$('vO').onclick=()=>vista('operatore');$('vT').onclick=()=>vista('alto');
+(function loop(){requestAnimationFrame(loop);if(ctl.update())dirty=true;if(dirty){r.render(sc,cam);dirty=false;}})();
+// per le anteprime: ?nui nasconde i pannelli, ?cut=2.4 taglia, ?nuovo mostra solo l'arredo nuovo
+if(qs.has('nui'))for(const e of document.querySelectorAll('.panel,#info,#zoom'))e.hidden=true;
+if(qs.get('cut')){$('cut').value=qs.get('cut');taglia();}
+if(qs.has('nuovo')&&root)mostra(true);
+if(qs.has('debug'))window.DBG={root,cam,ctl,sc};
+window.PRONTO=true;
+</script>
+</main>
+</body>
+</html>

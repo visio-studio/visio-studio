@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Reception dell'atrio — Bancone, ante e listelli · VISIO Studio</title>
+<meta name="description" content="Reception dell'atrio: tavole per il falegname, pianta DXF 1:1, modello 3D SketchUp e render del bancone, delle ante del sottoscala e dei listelli oscuranti.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/font/visio.css">
+<style>
+:root { --gold:#C9A96E; --dark:#0A0A0A; --dark2:#0F0F0F; --dark3:#141414; --light:#FAFAF8; --text:#1A1A1A; --border:#E0DDD8; }
+* { margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased; }
+html { scroll-behavior:smooth;overflow-x:clip;max-width:100%; }
+body { background:var(--dark);color:#fff;font-family:'Inter',sans-serif;font-weight:300;overflow-x:clip; }
+a { color:inherit;text-decoration:none; }
+.serif { font-family:'Cormorant Garamond',serif; }
+img { display:block;max-width:100%; }
+a:focus-visible,button:focus-visible,input:focus-visible+span { outline:2px solid var(--gold);outline-offset:3px; }
+
+/* navbar */
+#pnav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:.5px solid rgba(255,255,255,.07); }
+#pnav .pn-name { font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:4px; }
+#pnav .pn-by { display:flex;align-items:center;gap:11px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .3s; }
+#pnav .pn-by:hover { color:rgba(255,255,255,.85); }
+#pnav .nl-logo { height:20px;width:auto;display:block; }
+#pnav .nl-logo > * { fill:none;stroke:rgba(255,255,255,.6);stroke-width:8;stroke-linejoin:round;transition:stroke .3s; }
+#pnav .pn-by:hover .nl-logo > * { stroke:var(--gold); }
+
+/* copertina */
+#hero { position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center; }
+#hero img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+#hero::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.25) 45%,rgba(10,10,10,.85)); }
+.hero-in { position:relative;z-index:2;padding:0 24px; }
+.hero-in p.k { font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px; }
+.hero-in h1 { font-family:'Cormorant Garamond',serif;font-size:clamp(42px,8vw,86px);font-weight:300;line-height:1.02;letter-spacing:2px; }
+.hero-in p.s { font-size:12px;color:rgba(255,255,255,.75);margin-top:16px;letter-spacing:1px; }
+.hero-scroll { position:absolute;bottom:34px;left:0;right:0;z-index:2;text-align:center;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55); }
+
+/* sezioni */
+section { padding:96px 40px; }
+.wrap { max-width:1060px;margin:0 auto; }
+.slab { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
+h2.st { font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.4vw,46px);font-weight:300;line-height:1.1;margin-bottom:18px; }
+h2.st em { font-style:italic;color:var(--gold); }
+p.sd { font-size:13px;color:rgba(255,255,255,.62);line-height:1.95;max-width:600px; }
+.chiara { background:var(--light);color:var(--text); }
+.chiara .slab,.chiara h2.st em { color:#7a5f30; }
+.chiara p.sd { color:#5f5f5f; }
+
+
+/* rilievo 3D */
+#rilievo { background:var(--dark);padding-bottom:0; }
+#m3box { position:relative;margin-top:44px;height:min(720px,78vh);height:min(720px,78svh);overflow:hidden;border-top:.5px solid rgba(255,255,255,.08);background:#121212; }
+#m3box > img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+#m3f { position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#121212; }
+#m3tap { position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22%;background:transparent;border:0;cursor:pointer;font:inherit; }
+#m3tap span { font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);background:rgba(10,10,10,.82);border:.5px solid var(--gold);padding:13px 22px; }
+#m3fine { position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;z-index:2;font:inherit;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(10,10,10,.85);border:.5px solid var(--gold);padding:10px 14px;cursor:pointer; }
+.m3cta { position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(10,10,10,.1),rgba(10,10,10,.6)); }
+.m3cta p { font-size:11px;color:rgba(255,255,255,.8);text-align:center;padding:0 20px; }
+.m3bar { margin-top:18px;font-size:11px;color:rgba(255,255,255,.55);line-height:1.8; }
+.m3bar a { color:var(--gold); }
+.vgrid { display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:28px;padding-bottom:96px; }
+.vgrid img { width:100%;aspect-ratio:4/3;object-fit:cover;background:#121212; }
+figcaption { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);padding:10px 0 4px;line-height:1.6; }
+.chiara figcaption { color:#5f5f5f; }
+
+/* tour 360 */
+#tour { background:var(--dark2); }
+.tgrid { display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;margin-top:40px; }
+.tgrid a { position:relative;display:block;overflow:hidden; }
+.tgrid a:first-child { grid-row:1/3; }
+.tgrid img { width:100%;height:100%;object-fit:cover;transition:transform .6s ease; }
+.tgrid a:hover img { transform:scale(1.03); }
+.tgrid span { position:absolute;left:0;bottom:0;background:rgba(10,10,10,.8);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:9px 12px; }
+.tgrid .play { position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent,rgba(10,10,10,.35)); }
+.tgrid .play b { font-weight:400;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);background:rgba(10,10,10,.82);border:.5px solid var(--gold);padding:14px 24px; }
+
+/* pianta arredata */
+.pfig { margin-top:40px;background:#fff;border:1px solid var(--border);padding:18px; }
+.pfig img { width:100%;height:auto; }
+.tdl { display:inline-block;margin-top:22px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#7a5f30;border-bottom:1px solid #7a5f30;padding-bottom:3px; }
+.ptit { font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin:72px 0 12px; }
+.ptit em { font-style:italic;color:#7a5f30; }
+.pgrid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px; }
+.pgrid a { display:block;background:#fff;border:1px solid var(--border);padding:10px; }
+.pgrid img { width:100%;aspect-ratio:4/3;object-fit:contain; }
+
+/* oggi e domani */
+.pair { display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:40px; }
+.pair img { width:100%;aspect-ratio:4/3;object-fit:cover;background:#121212; }
+
+/* render: colonne che rispettano il formato di ogni immagine */
+#render { background:var(--dark2); }
+.vtit { font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin:64px 0 18px; }
+.vtit em { font-style:italic;color:var(--gold); }
+.rcol { columns:3 260px;column-gap:3px; }
+.rcol.r2 { columns:2 300px; }
+.rcol figure { break-inside:avoid;margin-bottom:12px; }
+.rcol img { width:100%;height:auto;background:#121212;transition:opacity .3s; }
+.rcol a:hover img { opacity:.88; }
+
+/* confronto ante scure / chiare */
+#ba { position:relative;margin:28px auto 0;overflow:hidden;aspect-ratio:1/1;max-width:680px; }
+#ba img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+#ba-top { position:absolute;inset:0; }
+#ba-line { position:absolute;top:0;bottom:0;width:2px;background:var(--gold);transform:translateX(-1px);pointer-events:none; }
+#ba-r { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0; }
+.ba-l,.ba-r { position:absolute;top:14px;font-size:9px;letter-spacing:3px;text-transform:uppercase;background:rgba(10,10,10,.7);padding:7px 12px;pointer-events:none; }
+.ba-l { left:14px; } .ba-r { right:14px;color:var(--gold); }
+.cnote { font-size:12px;color:rgba(255,255,255,.55);line-height:1.8;margin:14px auto 0;max-width:680px; }
+
+/* chiusura */
+#fine { background:var(--dark2);text-align:center;border-top:.5px solid rgba(255,255,255,.08); }
+#fine h2 { font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,42px);font-weight:300;margin-bottom:14px; }
+#fine h2 em { font-style:italic;color:var(--gold); }
+#fine p { font-size:12px;color:rgba(255,255,255,.62);line-height:1.9;max-width:460px;margin:0 auto 28px; }
+.btn { display:inline-block;border:.5px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:15px 34px;transition:background .3s,color .3s;background:rgba(10,10,10,.6); }
+.btn:hover { background:var(--gold);color:var(--dark); }
+footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.55); }
+
+@media(max-width:900px){
+  section { padding:64px 20px; }
+  #pnav { padding:14px 20px; }
+  .vgrid,.pair,.pgrid { grid-template-columns:1fr; }
+  .tgrid { grid-template-columns:1fr 1fr;grid-template-rows:auto; } .tgrid a:first-child { grid-column:1/-1;grid-row:auto; } .tgrid img { aspect-ratio:16/10; }
+  .vgrid { padding-bottom:64px; }
+  footer { padding:20px;justify-content:center;text-align:center; }
+}
+</style>
+<style>
+/* Reception dell'atrio: copertina con tre render affiancati (sono verticali), tavole e dati per il falegname */
+#hero .tri { position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px; }
+#hero .tri img { position:static;width:100%;height:100%;object-fit:cover; }
+@media(max-width:700px){ #hero .tri { grid-template-columns:1fr; } #hero .tri img:nth-child(n+2) { display:none; } }
+.tdls { display:flex;flex-wrap:wrap;column-gap:28px;row-gap:0; }
+.pgrid figure { margin:0; }
+.pgrid img { aspect-ratio:1.414/1; }
+.pgrid figcaption { padding-top:8px; }
+.dati { display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:44px; }
+.dati div { background:#fff;border:1px solid var(--border);padding:18px 16px; }
+.dati b { display:block;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--text);line-height:1.1; }
+.dati span { display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6f6f6f;margin-top:8px;line-height:1.6; }
+.verif { margin-top:56px;max-width:780px; }
+.verif ol { margin:18px 0 0 18px; }
+.verif li { font-size:13px;color:#4f4f4f;line-height:1.85;margin-bottom:10px; }
+.verif li b { font-weight:500;color:var(--text); }
+@media(max-width:900px){ .dati { grid-template-columns:1fr 1fr; } }
+/* visualizzatore a schermo intero di render e piante: frecce, dito, tastiera, Indietro del telefono */
+#lb { position:fixed;inset:0;z-index:300;background:rgba(8,8,8,.985);display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom; }
+#lb[hidden] { display:none; }
+#lb figure { margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%; }
+#lb img { max-width:min(94vw,1800px);max-height:calc(100vh - 140px);max-height:calc(100svh - 140px);width:auto;height:auto;object-fit:contain;background:#111;user-select:none;-webkit-user-drag:none; }
+#lb.pianta img { background:#fff; }
+#lb figcaption { font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.8);text-align:center;padding:0 70px; }
+#lb figcaption b { color:var(--gold);font-weight:400;letter-spacing:2.5px;text-transform:uppercase;font-size:9px;margin-right:10px; }
+#lb button { position:absolute;background:rgba(20,20,20,.7);border:.5px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:48px;height:48px;font:300 22px/1 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .25s,color .25s; }
+#lb button:hover { border-color:var(--gold);color:var(--gold); }
+#lb .x { top:18px;right:18px; }
+#lb .p { left:18px;top:50%;transform:translateY(-50%); }
+#lb .n { right:18px;top:50%;transform:translateY(-50%); }
+#lb .c { position:absolute;top:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.55);pointer-events:none; }
+@media(max-width:640px){ #lb .p,#lb .n { top:auto;bottom:16px;transform:none; } #lb img { max-height:calc(100svh - 190px); } #lb figcaption { padding:0 16px; } }
+</style>
+</head>
+<body>
+<nav id="pnav">
+  <span class="pn-name serif">RECEPTION ATRIO</span>
+  <a href="/" class="pn-by" aria-label="a cura di VISIO Studio — vai al sito">a cura di
+    <svg class="nl-logo" viewBox="262 177 366 188" xmlns="http://www.w3.org/2000/svg" aria-label="VISIO">
+      <polygon points="330.86 351.03 309.45 351.03 273.78 187.16 302.65 188.05 336.67 345.49 330.86 351.03"/>
+      <polygon points="372.84 310.98 372.84 187.16 344.16 187.16 344.16 338.34 372.84 310.98"/>
+      <polygon points="351.46 351.13 372.84 351.4 372.84 330.72 351.46 351.13"/>
+      <polyline points="415.49 215.83 415.49 215.83 415.49 269.8 386.12 298.03 386.12 187.16 467.94 187.16 467.94 215.83 415.49 215.83"/>
+      <polyline points="438.57 322.36 438.57 268.19 467.94 240.04 467.94 351.03 386.12 351.03 386.12 322.36 438.57 322.36"/>
+      <polygon points="502.59 187.16 484.77 187.16 484.77 204.16 502.59 187.16"/>
+      <polygon points="513.44 196.54 513.44 351.4 484.77 351.03 484.77 223.9 513.44 196.54"/>
+      <polyline points="562.86 215.83 562.86 215.83 562.86 302.72 533.49 330.39 533.49 187.16 615.31 187.16 586.57 215.83 562.86 215.83"/>
+      <polyline points="585.94 323.99 585.94 323.99 585.94 237.33 615.31 209.54 615.31 352.66 533.49 352.66 562.29 323.99 585.94 323.99"/>
+    </svg></a>
+</nav>
+
+<main>
+
+<header id="hero">
+  <div class="tri">
+    <img src="render/ingresso-arredato.jpg" alt="Render dall'ingresso: il bancone reception con il fronte cannettato in rovere e il piano bianco, dietro le ante bianche del sottoscala e i listelli in rovere sul parapetto">
+    <img src="render/frontale.jpg" alt="Render frontale del bancone, con la curva verso la scala, la luce sotto il piano di cortesia e i listelli fino al soffitto">
+    <img src="render/lato-vetrata.jpg" alt="Render dal lato della vetrata: il bancone e la postazione di lavoro">
+  </div>
+  <div class="hero-in">
+    <p class="k">Arredo su misura · tavole per il falegname</p>
+    <h1 class="serif">Reception dell'atrio</h1>
+    <p class="s">Bancone reception, ante del sottoscala e listelli oscuranti: tavole quotate, pianta 1:1, modello 3D e render</p>
+  </div>
+  <p class="hero-scroll">Scorri per vedere il progetto ↓</p>
+</header>
+
+<section id="tavole" class="chiara">
+  <div class="wrap">
+    <p class="slab">Tavole per il falegname</p>
+    <h2 class="st">Bancone, ante e listelli, <em>quotati</em>.</h2>
+    <p class="sd">Nove tavole A3: pianta, prospetti, sezione con il particolare del bancone, sviluppo del fronte cannettato, ante del sottoscala con le misure di ciascuna, i quattordici listelli oscuranti sul parapetto con le misure di ognuno, distinta dei componenti e sagome dei piani. Le misure in centimetri vengono dal rilievo laser dell'atrio, con una tolleranza di ±2 cm. Per il taglio dei piani curvi, delle teste delle ante e delle basi inclinate dei listelli c'è la pianta in DXF, in scala 1:1 e in millimetri, con i layer separati.</p>
+    <div class="tdls">
+      <a class="tdl" href="scarica/Reception_atrio_tavole_falegname.pdf" download>Tavole (PDF A3, 9 tavole, 2,5 MB)</a>
+      <a class="tdl" href="scarica/Reception_atrio_pianta_e_sagome_1-1_mm.dxf" download>Pianta e sagome 1:1 (DXF in mm, 27 KB)</a>
+      <a class="tdl" href="scarica/Reception_atrio_modello_SketchUp.skp" download>Modello SketchUp (SKP, 1,4 MB)</a>
+      <a class="tdl" href="3d/atrio.glb" download="Reception_atrio_modello.glb">Modello 3D (GLB, 0,9 MB)</a>
+    </div>
+    <div class="pgrid">
+      <figure><a href="img/tavola-01.jpg"><img src="img/tavola-01.jpg" alt="Tavola 01: pianta generale dell'atrio con il bancone, le ante e i listelli, vista 3D e dati principali" loading="lazy"></a><figcaption>Tav. 01 · Inquadramento 1:50</figcaption></figure>
+      <figure><a href="img/tavola-02.jpg"><img src="img/tavola-02.jpg" alt="Tavola 02: pianta quotata del bancone, delle ante e dei listelli, con passaggi, raggi e ingombro di apertura delle ante" loading="lazy"></a><figcaption>Tav. 02 · Pianta quotata 1:20</figcaption></figure>
+      <figure><a href="img/tavola-03.jpg"><img src="img/tavola-03.jpg" alt="Tavola 03: prospetto lato clienti e prospetto lato operatore, con i fianchi e le altezze" loading="lazy"></a><figcaption>Tav. 03 · Prospetti 1:20</figcaption></figure>
+      <figure><a href="img/tavola-04.jpg"><img src="img/tavola-04.jpg" alt="Tavola 04: sezione A-A, particolare del bancone in scala 1:10 e sviluppo del fronte cannettato" loading="lazy"></a><figcaption>Tav. 04 · Sezione A-A, particolare 1:10, sviluppo del fronte</figcaption></figure>
+      <figure><a href="img/tavola-05.jpg"><img src="img/tavola-05.jpg" alt="Tavola 05: prospetto delle ante laccate bianche dal passaggio, con la tabella delle misure e il particolare della testa" loading="lazy"></a><figcaption>Tav. 05 · Ante del sottoscala 1:20 e particolare 1:2</figcaption></figure>
+      <figure><a href="img/tavola-06.jpg"><img src="img/tavola-06.jpg" alt="Tavola 06: prospetto dei quattordici listelli in rovere sul parapetto, tabella delle misure, sezione tipo e pianta del fissaggio" loading="lazy"></a><figcaption>Tav. 06 · Listelli oscuranti 1:20, 1:10, 1:5</figcaption></figure>
+      <figure><a href="img/tavola-09.jpg"><img src="img/tavola-09.jpg" alt="Tavola 09: distinta dei componenti, note per la produzione e sagome del piano di lavoro e del piano di cortesia" loading="lazy"></a><figcaption>Tav. 09 · Distinta, note e sagome dei piani 1:25</figcaption></figure>
+    </div>
+
+    <div class="dati">
+      <div><b>462 × 74</b><span>Bancone in pianta, cm</span></div>
+      <div><b>111 / 75</b><span>Piano di cortesia / piano di lavoro, h cm</span></div>
+      <div><b>607,5</b><span>Sviluppo del fronte cannettato, cm</span></div>
+      <div><b>1 + 4</b><span>Pannello fisso e ante a spinta laccate bianche, fronte 318,4 cm, h 78–235</span></div>
+      <div><b>81,5</b><span>Passaggio dietro il bancone, cm (73 sotto i listelli)</span></div>
+      <div><b>56</b><span>Accesso del personale, testa – pilastro, cm</span></div>
+      <div><b>141,5</b><span>Passaggio clienti davanti al bancone, cm (129 alla risega)</span></div>
+      <div><b>14 · 4 × 8</b><span>Listelli oscuranti in rovere sul parapetto, interasse 16 cm</span></div>
+    </div>
+
+    <div class="verif">
+      <h3 class="ptit">Da verificare <em>prima della produzione</em></h3>
+      <ol>
+        <li><b>Misure in opera.</b> Le quote vengono dal rilievo laser (±2 cm): prima di tagliare vanno rilevate sul posto, soprattutto l'intradosso della rampa, il muretto curvo e la pedana.</li>
+        <li><b>Anta A4.</b> È larga 82,5 cm e aperta a 90° tocca il piano di lavoro: conviene dividerla in due ante da circa 41 cm oppure limitarne l'apertura (tav. 02 e 05).</li>
+        <li><b>Accesso del personale.</b> Tra la testa del bancone e il pilastro restano 56 cm: è stretto. Se serve più spazio si può ridurre la curva finale.</li>
+        <li><b>Pedana esistente.</b> Il primo tratto del bancone poggia sulla pedana in legno (h 18): decidere se toglierla o adattare lo zoccolo.</li>
+        <li><b>Listelli oscuranti.</b> Sopra 1,53 m sporgono 8 cm nel passaggio, che lì passa da 81 a 73 cm. Nel rilievo il bordo del soffitto sopra di loro è 5 cm più verso l'atrio del parapetto: la testa dei listelli va verificata in opera. Il fissaggio con barre M8 nascoste è una proposta (tav. 06).</li>
+        <li><b>Curve del cannettato.</b> Il fronte segue anche le curve R 25 e R 74: listelli su supporto flessibile oppure pannello curvato.</li>
+        <li><b>Materiali e colori</b> sono indicativi: si confermano con i campioni.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="rilievo">
+  <div class="wrap">
+    <p class="slab">Modello 3D</p>
+    <h2 class="st">L'atrio <em>in 3D</em>, con il bancone, le ante e i listelli.</h2>
+    <p class="sd">Il modello dell'atrio ricostruito dal rilievo, lo stesso delle tavole. Si gira, si guarda dall'alto e si taglia all'altezza che si preferisce; con «Solo l'arredo nuovo» restano soltanto bancone, ante e listelli. Il file SketchUp completo, con bancone, ante e listelli sul layer «Reception», si scarica qui sopra.</p>
+  </div>
+  <div id="m3box">
+    <img src="img/modello.jpg" alt="Il modello 3D visto dal lato clienti: il bancone cannettato con il piano bianco e, dietro, le ante bianche del sottoscala e i listelli in rovere" loading="lazy">
+    <div class="m3cta">
+      <a class="btn" href="3d/">Apri il modello 3D</a>
+      <p>Il modello si carica qui quando arrivi a questa sezione (circa 1 MB).</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="m3bar">Nel pannello del modello si sceglie la vista: dall'ingresso, dal lato operatore o dall'alto. <a href="3d/">Apri a schermo intero ↗</a></p>
+    <div class="vgrid">
+      <figure><a href="3d/?op"><img src="img/vista-dalla-scala.jpg" alt="Il modello 3D visto da chi scende la scala: i listelli in rovere schermano il retro del bancone" loading="lazy"></a><figcaption>Da chi scende la scala</figcaption></figure>
+      <figure><a href="3d/?op"><img src="img/vista-passaggio.jpg" alt="Il modello 3D dall'accesso del personale: il passaggio tra il bancone e le ante bianche, con i listelli sopra" loading="lazy"></a><figcaption>Il passaggio dietro il bancone</figcaption></figure>
+      <figure><a href="3d/"><img src="img/sketchup-listelli.jpg" alt="Il modello SketchUp: le ante bianche del sottoscala e i listelli in rovere sul parapetto, visti dal passaggio" loading="lazy"></a><figcaption>Ante e listelli, in SketchUp</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="render">
+  <div class="wrap">
+    <p class="slab">Render</p>
+    <h2 class="st">Il bancone <em>nell'atrio vero</em>.</h2>
+    <p class="sd">I render partono dalle foto del rilievo, con il bancone, le ante e i listelli del modello inseriti nella stessa inquadratura. Servono a dare l'idea di materiali, luce e proporzioni: arredi, oggetti e alcuni dettagli sono indicativi. Per esempio la scala, che il generatore ha disegnato aperta, con i listelli appesi di lato invece che fissati sulla faccia del parapetto. Per la produzione fanno fede le tavole quotate. Toccate un'immagine per vederla grande.</p>
+    <h3 class="vtit">Quattro <em>inquadrature</em></h3>
+    <div class="rcol r2">
+      <figure><a href="render/ingresso-arredato.jpg"><img src="render/ingresso-arredato.jpg" alt="Render dall'ingresso: il bancone con il fronte cannettato in rovere e il piano bianco, dietro le ante bianche del sottoscala e i listelli in rovere sul parapetto" loading="lazy"></a><figcaption>Dall'ingresso</figcaption></figure>
+      <figure><a href="render/frontale.jpg"><img src="render/frontale.jpg" alt="Render frontale: la curva del bancone verso la scala, la luce sotto il piano di cortesia e i listelli fino al soffitto" loading="lazy"></a><figcaption>Frontale, verso la scala</figcaption></figure>
+      <figure><a href="render/lato-vetrata.jpg"><img src="render/lato-vetrata.jpg" alt="Render dal lato della vetrata: il bancone con la postazione di lavoro, le ante bianche e i listelli" loading="lazy"></a><figcaption>Dal lato della vetrata</figcaption></figure>
+      <figure><a href="render/ingresso.jpg"><img src="render/ingresso.jpg" alt="Render dall'ingresso senza arredi sul piano: il bancone, le ante bianche e i listelli" loading="lazy"></a><figcaption>Dall'ingresso, senza arredi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="fine">
+  <div class="wrap">
+    <h2 class="serif">Il progetto è <em>sempre qui</em>.</h2>
+    <p>Questa pagina si aggiorna insieme al lavoro: se cambiano misure o dettagli, le tavole e i file nuovi arrivano qui.</p>
+    <a href="/#contatti" class="btn">Scrivici</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Michelessi Corporation Srl · P.IVA 03294220599</span>
+  <span>info@visiorender.it · +39 342 668 4232</span>
+</footer>
+
+<script>
+// Modello 3D in pagina: si carica quando la sezione si avvicina. Sui touch un velo lascia scorrere la pagina
+// finché non si tocca «Tocca per esplorare»; «Fine» lo rimette.
+(function(){const box=document.getElementById('m3box');const touch=matchMedia('(pointer:coarse)').matches;let fatto=false,io=null;
+ function avvia(){if(fatto)return;fatto=true;if(io)io.disconnect();removeEventListener('scroll',vicino);
+  const cta=box.querySelector('.m3cta');if(cta)cta.remove();
+  const f=document.createElement('iframe');f.id='m3f';f.title='Modello 3D navigabile dell’atrio con il bancone, le ante e i listelli';f.src='3d/?emb';f.allow='fullscreen';
+  f.addEventListener('load',()=>{const im=box.querySelector('img');if(im)setTimeout(()=>im.remove(),1500);});box.append(f);
+  if(touch){const tap=document.createElement('button');tap.type='button';tap.id='m3tap';tap.innerHTML='<span>Tocca per esplorare il modello</span>';
+   const fine=document.createElement('button');fine.type='button';fine.id='m3fine';fine.textContent='Fine';fine.style.display='none';
+   tap.onclick=()=>{tap.style.display='none';fine.style.display='block';};fine.onclick=()=>{tap.style.display='';fine.style.display='none';};box.append(tap,fine);}}
+ function vicino(){if(box.getBoundingClientRect().top<innerHeight+300)avvia();}
+ if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting||e.boundingClientRect.top<0))avvia();},{rootMargin:'300px 0px'});io.observe(box);}
+ addEventListener('scroll',vicino,{passive:true});
+ box.querySelector('.m3cta a').addEventListener('click',e=>{if(innerWidth>640){e.preventDefault();avvia();}});})();
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Immagine a schermo intero" hidden>
+  <p class="c" aria-live="polite"></p>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="p" aria-label="Immagine precedente">&#8592;</button>
+  <button type="button" class="n" aria-label="Immagine successiva">&#8594;</button>
+  <button type="button" class="x" aria-label="Chiudi">&#215;</button>
+</div>
+<script>
+// Render e piante si aprono qui sopra la pagina invece che come file a sé: si sfogliano con le frecce, col dito o
+// con la tastiera; Esc, la ×, un tocco sul fondo o il tasto Indietro del telefono chiudono e riportano dov'eri.
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cnt=lb.querySelector('.c');
+ const gruppi=[[...document.querySelectorAll('#render .rcol figure a')],[...document.querySelectorAll('#tavole .pgrid a')]];
+ let g=null,i=0,da=null,storia=false;
+ function voce(a){const f=a.closest('figure'),sez=a.closest('.rcol'),t=sez?sez.previousElementSibling:a.closest('div').querySelector('.ptit');
+  const tipo=t?t.textContent.trim():'';const did=f.querySelector('figcaption');return {src:a.getAttribute('href'),alt:a.querySelector('img').alt,tipo,testo:did?did.textContent:''};}
+ function mostra(k){i=(k+g.length)%g.length;const v=voce(g[i]);im.style.opacity=0;im.onload=()=>{im.style.opacity=1;};im.src=v.src;im.alt=v.alt;
+  cap.innerHTML='';if(v.tipo){const b=document.createElement('b');b.textContent=v.tipo;cap.append(b);}cap.append(v.testo);
+  cnt.textContent=(i+1)+' / '+g.length;lb.querySelectorAll('.p,.n').forEach(b=>b.hidden=g.length<2);
+  [1,-1].forEach(d=>{const n=new Image();n.src=g[(i+d+g.length)%g.length].getAttribute('href');});}
+ function apri(gr,k,a){g=gr;da=a;lb.classList.toggle('pianta',gr===gruppi[1]);lb.hidden=false;document.documentElement.style.overflow='hidden';mostra(k);
+  lb.querySelector('.x').focus();if(!storia){history.pushState({lb:1},'');storia=true;}}
+ function chiudi(daStoria){if(lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';im.removeAttribute('src');
+  if(da)da.focus({preventScroll:true});if(storia){storia=false;if(!daStoria)history.back();}}
+ gruppi.forEach(gr=>gr.forEach((a,k)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();apri(gr,k,a);})));
+ lb.querySelector('.p').onclick=()=>mostra(i-1);lb.querySelector('.n').onclick=()=>mostra(i+1);lb.querySelector('.x').onclick=()=>chiudi(false);
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')chiudi(false);});
+ addEventListener('popstate',()=>{if(!lb.hidden)chiudi(true);else storia=false;});
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')chiudi(false);else if(e.key==='ArrowLeft')mostra(i-1);else if(e.key==='ArrowRight')mostra(i+1);
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden])')];const p=f.indexOf(document.activeElement);e.preventDefault();f[(p+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+ let x0=null,y0=0;lb.addEventListener('touchstart',e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}else x0=null;},{passive:true});
+ lb.addEventListener('touchend',e=>{if(x0===null||(visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)mostra(i+(dx<0?1:-1));},{passive:true});})();
+</script>
+</body>
+</html>

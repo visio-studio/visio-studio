@@ -38,6 +38,10 @@
 /area-gr26/*
   X-Robots-Tag: noindex, nofollow
 
+# Area Reception dell'atrio: tavole per il falegname, DXF, modello SketchUp e render fuori dai motori di ricerca
+/area-rc26/*
+  X-Robots-Tag: noindex, nofollow
+
 # Demo per pizzerie (/pizza/): fuori dai motori di ricerca; i font non cambiano mai
 /pizza/*
   X-Robots-Tag: noindex, nofollow
