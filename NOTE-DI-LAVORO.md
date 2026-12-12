@@ -690,8 +690,10 @@ curvo cannettato, ante del sottoscala, listelli oscuranti sul parapetto della sc
 - Rev. 02 (12/12): ante laccate bianco opaco e 14 listelli in rovere 4 × 8 cm sulla faccia esterna del
   parapetto, ogni 16 cm, testa al soffitto e base inclinata sfalsata (tav. 06).
 - Render: Gemini sui fotoinserimenti del modello nelle foto del rilievo. Gemini disegna la scala aperta, con
-  i listelli appesi di lato: la nota sotto i render lo dice. Nella vista dal lato vetrata aveva aggiunto un
-  mobile basso nel passaggio del personale, tolto con un secondo prompt.
+  i listelli appesi di lato: la nota sotto i render lo dice. Nella vista dal lato vetrata sbagliava la parte nascosta
+  dal cartellone: prima un mobile basso nel passaggio, poi ante a partire dal pilastro della bacheca, che
+  chiudevano anche il passaggio del personale. Si risolve dandogli come seconda immagine il modello 3D visto
+  dalla stessa camera della foto, come riferimento della geometria.
 - Nelle foto del rilievo c'è una persona: nei render è stata tolta, le foto originali non vanno pubblicate.
 - Gli apostrofi nei testi che finiscono dentro stringhe JS a apice singolo (per esempio il `title` dell'iframe
   del visore) vanno scritti tipografici (’), altrimenti lo script della pagina si rompe.
