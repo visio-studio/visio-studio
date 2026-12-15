@@ -943,6 +943,16 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
   l'account nello Spazio economico europeo. Si potrebbe usare «3D Maps» di Maps JavaScript API
   (`Map3DElement`): serve una chiave intestata allo studio; 5.000 aperture gratuite al mese, poi
   7 $ ogni mille (listino di dicembre 2026). Edifici 3D veri solo in alcune aree. Non attivato.
+- **Case più nuove della foto** (aggiunto il 15/12/2026 su richiesta): «Non c'è? Aggiungila» mette sul
+  terreno una casa con misure, piani e rotazione da regolare (`aggiungi`, `modella`, `sposta` in
+  `app.js`). Nasce parallela alla strada più vicina; gli edifici vecchi che copre spariscono (`via`) e
+  tornano con «Togli». Il suo tetto è disegnato, perché nella foto lì sotto c'è ancora il prato. Resta
+  solo nella pagina: ricaricando si perde.
+- **Foto più recenti, controllate il 15/12/2026 su via Cagliari ad Aprilia**: l'ultima pubblica del Lazio è
+  AGEA 2023; il portale nazionale AGEA (CC BY 4.0, anni 2022-2024) fa solo scaricare file via email,
+  niente WMS; Esri World Imagery è di giugno 2024 e vuole un account; Google è la più recente.
+  Esiste una «Maps Demo Key» gratuita e senza carta: 100 richieste al giorno per servizio, solo con un
+  Gmail personale, «per prove e prototipi, non per la produzione»; copre anche le mappe 3D con satellite.
 - **Civici mancanti**: OpenStreetMap in Italia ne ha pochi, quindi il Worker chiede anche
   all'archivio ufficiale **ANNCSU** (Agenzia delle Entrate e ISTAT, dati aperti). Se il numero non
   c'è nemmeno lì (via Cagliari 90 ad Aprilia: ci sono 1–63 e 352) la posizione si stima dai numeri

@@ -980,8 +980,14 @@ footer { background:var(--dark);padding:20px 48px;border-top:.5px solid rgba(255
 @keyframes fvCar { from { background-position:130% 0; } to { background-position:-60% 0; } }
 .fv-dove { position:absolute;left:18px;top:18px;max-width:calc(100% - 120px);padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.92);font-size:12px;color:#3c3424;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none; }
 .fv-vista { position:absolute;left:18px;top:62px;height:40px;padding:0 16px;border:.5px solid #D8D1C4;border-radius:999px;background:rgba(255,255,255,.94);font:500 11.5px Inter,sans-serif;color:var(--gold-t);cursor:none; }
-.fv-invito { position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:none;padding:13px 24px;border-radius:999px;background:rgba(26,26,26,.9);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none; }
-.scegli .fv-invito { display:block; }
+.fv-invito { position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:none;align-items:center;gap:14px;padding:5px 5px 5px 22px;border-radius:999px;background:rgba(26,26,26,.9);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none; }
+.scegli .fv-invito { display:flex; }
+.fv-invito button { pointer-events:auto;height:40px;padding:0 18px;border:0;border-radius:999px;background:var(--gold);color:#1A1A1A;font:500 12.5px Inter,sans-serif;cursor:none; }
+.fv-invito button:hover { background:#dcc08a; }
+.fv-mis { display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-bottom:16px; }
+.fv-mis > p { grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px; }
+.fv-mis b { font:400 23px/1.15 'Cormorant Garamond',serif; }
+#fv-mis .fv-r { margin-top:0;padding:9px 0 2px;border-top:0; }
 .fv-zoom { position:absolute;right:16px;top:16px;display:none;flex-direction:column;gap:8px; }
 .vivo .fv-zoom { display:flex; }
 .fv-zoom button { width:42px;height:42px;border-radius:50%;border:.5px solid #D8D1C4;background:rgba(255,255,255,.94);font:300 22px/1 Inter,sans-serif;color:#3c3424;cursor:none; }
@@ -1057,7 +1063,8 @@ footer { background:var(--dark);padding:20px 48px;border-top:.5px solid rgba(255
   .fv-frame { min-height:0;aspect-ratio:4/5; }
   .fv-side,.fv-card { padding:22px 20px; }
   .fv-fonte { right:10px;line-height:1.35;border-radius:10px;text-align:center; }
-  .fv-invito { bottom:50px; }
+  .fv-invito { bottom:50px;gap:10px;padding-left:16px;font-size:12.5px; }
+  .fv-invito button { padding:0 14px; }
   .fv-dock { left:10px;right:10px;bottom:46px;transform:none;justify-content:space-between;gap:0; }
   .fv-dock button { flex:1 1 auto;padding:13px 5px;font-size:11px; }
   .fv-chiedi { width:100%; }
@@ -2709,7 +2716,7 @@ ancora non esiste.</p>
         <img src="/img/fotovoltaico-scuola.webp" width="1200" height="860" loading="lazy" decoding="async" alt="Esempio: una scuola in 3D sulla foto aerea del quartiere, con i pannelli fotovoltaici sulla falda a sud">
         <canvas id="fv-gl"></canvas><canvas id="fv-et" aria-hidden="true"></canvas>
         <p class="fv-dove" id="fv-dove">Esempio &middot; scuola a Nettuno</p>
-        <p class="fv-invito" aria-hidden="true">Tocca la tua casa</p>
+        <div class="fv-invito"><span id="fv-invito-t">Tocca la tua casa</span><button type="button" id="fv-nuova">Non c’&egrave;? Aggiungila</button></div>
         <button type="button" class="fv-vista" id="fv-foto" hidden>Togli la foto</button>
         <div class="fv-zoom"><button type="button" id="fv-piu" aria-label="Avvicina">+</button><button type="button" id="fv-meno" aria-label="Allontana">&minus;</button></div>
         <div class="fv-dock" role="group" aria-label="Forma del tetto">
@@ -2720,11 +2727,18 @@ ancora non esiste.</p>
 
       <div class="fv-side" id="fv-side">
         <ol class="fv-passi">
-          <li><b>1</b><div><h4>Trova la casa</h4><p>Cerca l&rsquo;indirizzo. Se il civico non c&rsquo;&egrave;, riconosci la casa nella foto dall&rsquo;alto e toccala.</p></div></li>
+          <li><b>1</b><div><h4>Trova la casa</h4><p>Cerca l&rsquo;indirizzo. Se il civico non c&rsquo;&egrave;, riconosci la casa nella foto dall&rsquo;alto e toccala. Se &egrave; pi&ugrave; nuova della foto, aggiungila tu.</p></div></li>
           <li><b>2</b><div><h4>Scegli il tetto</h4><p>Due falde, padiglione o piano, con la sua pendenza. I pannelli si dispongono da soli, dalla falda meglio esposta.</p></div></li>
           <li><b>3</b><div><h4>Leggi i numeri</h4><p>Energia mese per mese dal simulatore della Commissione Europea, schema elettrico di massima e anni di rientro.</p></div></li>
         </ol>
         <div class="fv-vivo">
+          <div class="fv-mis" id="fv-mis" hidden>
+            <p><b>La tua casa nuova</b> <button type="button" class="fv-link" id="fv-togli">Togli</button></p>
+            <div class="fv-r"><label for="fv-largo"><span>Larghezza</span><output id="fv-largo-v" for="fv-largo">12 m</output></label><input type="range" id="fv-largo" min="6" max="30" step="0.5" value="12"></div>
+            <div class="fv-r"><label for="fv-fondo"><span>Profondit&agrave;</span><output id="fv-fondo-v" for="fv-fondo">10 m</output></label><input type="range" id="fv-fondo" min="5" max="20" step="0.5" value="10"></div>
+            <div class="fv-r"><label for="fv-piani"><span>Piani</span><output id="fv-piani-v" for="fv-piani">2</output></label><input type="range" id="fv-piani" min="1" max="5" value="2"></div>
+            <div class="fv-r"><label for="fv-ruota"><span>Rotazione</span><output id="fv-ruota-v" for="fv-ruota">0&deg;</output></label><input type="range" id="fv-ruota" min="-90" max="90" value="0"></div>
+          </div>
           <dl class="fv-num">
             <div><dt>Energia all&rsquo;anno</dt><dd><span id="fv-kwh">&mdash;</span><small>kWh</small></dd></div>
             <div><dt>Potenza</dt><dd><span id="fv-kwp">&mdash;</span><small>kWp</small></dd></div>
@@ -2766,7 +2780,7 @@ ancora non esiste.</p>
     </div>
 
     <div class="fv-coda">
-      <p class="fv-nota">&Egrave; una stima, non un preventivo. La foto aerea &egrave; del 2023 nel Lazio e del 2012 nelle altre regioni, dove a volte il servizio pubblico non risponde. Le misure vengono dalla mappa, le altezze spesso sono indicative; forma e pendenza del tetto le scegli tu. Non conta camini, abbaini e ombre di alberi e palazzi: per quelle c&rsquo;&egrave; lo <a href="/sole/">studio del sole</a>. Produzione da PVGIS 5.3 (Commissione Europea, JRC) con il 14% di perdite. Detrazioni in vigore nel 2026: per le spese del 2027 fa fede la legge di bilancio. Progetto e dichiarazione di conformit&agrave; spettano a un tecnico abilitato (D.M. 37/2008). <a href="/privacy#fotovoltaico">Come trattiamo l&rsquo;indirizzo</a>.</p>
+      <p class="fv-nota">&Egrave; una stima, non un preventivo. La foto aerea &egrave; del 2023 nel Lazio e del 2012 nelle altre regioni, dove a volte il servizio pubblico non risponde: una casa costruita dopo si aggiunge a mano. Le misure vengono dalla mappa, le altezze spesso sono indicative; forma e pendenza del tetto le scegli tu. Non conta camini, abbaini e ombre di alberi e palazzi: per quelle c&rsquo;&egrave; lo <a href="/sole/">studio del sole</a>. Produzione da PVGIS 5.3 (Commissione Europea, JRC) con il 14% di perdite. Detrazioni in vigore nel 2026: per le spese del 2027 fa fede la legge di bilancio. Progetto e dichiarazione di conformit&agrave; spettano a un tecnico abilitato (D.M. 37/2008). <a href="/privacy#fotovoltaico">Come trattiamo l&rsquo;indirizzo</a>.</p>
       <button type="button" class="fv-chiedi" id="fv-chiedi">Chiedi uno studio preciso</button>
     </div>
   </div>
@@ -3642,7 +3656,7 @@ document.querySelectorAll('.sv-card').forEach(c=>{
 (function(){
   const form=document.getElementById('fv-form');if(!form)return;
   const q=document.getElementById('fv-q'),msg=document.getElementById('fv-msg');let mod=null;
-  const carica=()=>mod||(mod=import('/fotovoltaico/app.js?v=2').catch(e=>{mod=null;throw e;}));
+  const carica=()=>mod||(mod=import('/fotovoltaico/app.js?v=3').catch(e=>{mod=null;throw e;}));
   const parti=(cosa,dato)=>{msg.dataset.tipo='';msg.textContent='Un momento…';carica().then(m=>m.avvia(cosa,dato)).catch(()=>{msg.dataset.tipo='ko';msg.textContent='Non riesco ad aprire il programma. Controlla la connessione e riprova.';});};
   form.addEventListener('submit',e=>{e.preventDefault();q.blur();parti('cerca',q.value);});
   q.addEventListener('focus',()=>{carica().catch(()=>{});},{once:true});

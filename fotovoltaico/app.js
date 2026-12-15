@@ -333,7 +333,7 @@ float ombra(){vec3 p=vL.xyz*.5+.5;if(p.x<.002||p.y<.002||p.x>.998||p.y>.998||p.z
 float caso(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
  vec3 N=normalize(vN),V=normalize(uOcchio-vP),c=pow(vC,vec3(2.2));int m=int(vM.x+.5);vec2 uv=vM.yz;float lucido=0.;
- if(m==2){vec2 g=vec2(.235,.37);float f=max(fwidth(uv.x)/g.x,fwidth(uv.y)/g.y),k=1.-smoothstep(.22,.75,f);
+ if(m==2||m==9){vec2 g=vec2(.235,.37);float f=max(fwidth(uv.x)/g.x,fwidth(uv.y)/g.y),k=1.-smoothstep(.22,.75,f);
   vec2 q=uv/g;q.y+=.5*mod(floor(q.x),2.);vec2 id=floor(q),w=fract(q);
   float onda=sin(w.x*3.14159);c*=mix(1.,.70+.46*onda,k);c*=1.-.30*k*smoothstep(.84,1.,w.y);c*=1.+(caso(id)-.5)*.30*k+(caso(floor(q/vec2(7.,4.)))-.5)*.08;}
  if(m==3){vec2 d=min(uv,1.-uv);float f=fwidth(uv.x)*1.2;
@@ -478,9 +478,9 @@ function voti(ed) {
 }
 function combacia() {
   if (!F.lum || !F.fineSu) return; const p = S.ed ? S.ed.c : [C.t[0], C.t[2]], somma = new Float32Array(LP * LP);
-  const vicini = S.mondo.edifici.filter(e => e !== S.ed && e.a > 45 && e.a < 900 && Math.hypot(e.c[0] - p[0], e.c[1] - p[1]) < 90).sort((a, b) => Math.hypot(a.c[0] - p[0], a.c[1] - p[1]) - Math.hypot(b.c[0] - p[0], b.c[1] - p[1])).slice(0, TOCCO ? 10 : 18);
+  const vicini = S.mondo.edifici.filter(e => e !== S.ed && !e.nuova && !e.via && e.a > 45 && e.a < 900 && Math.hypot(e.c[0] - p[0], e.c[1] - p[1]) < 90).sort((a, b) => Math.hypot(a.c[0] - p[0], a.c[1] - p[1]) - Math.hypot(b.c[0] - p[0], b.c[1] - p[1])).slice(0, TOCCO ? 10 : 18);
   for (const e of vicini) { const v = voti(e); for (let i = 0; i < v.length; i++) somma[i] += v[i] / vicini.length * (S.ed ? .5 : 1); }
-  if (S.ed) { const v = voti(S.ed); for (let i = 0; i < v.length; i++) somma[i] += v[i]; }
+  if (S.ed && !S.ed.nuova) { const v = voti(S.ed); for (let i = 0; i < v.length; i++) somma[i] += v[i]; }
   let m = -1, x = 0, z = 0; for (let j = 0; j < LP; j++) for (let i = 0; i < LP; i++) { const a = (i - NP) * PASSO, b = (j - NP) * PASSO, q = somma[j * LP + i] - Math.hypot(a, b) * .025; if (q > m) { m = q; x = a; z = b; } }
   F.sposta = [x, z]; if (S.ed && S.tetto.indovina) indovinaTetto();
 }
@@ -499,7 +499,7 @@ function animaFoto(subito) {
 }
 
 /* ---------- il quartiere: plastico chiaro, oppure con la foto ---------- */
-// materiali: 0 tinta unita, 2 coppi, 3 pannello, 4 terreno, 5 tetti attorno, 6 tetto piano della casa, 7 muri attorno, 8 muri della casa
+// materiali: 0 tinta unita, 2 coppi, 3 pannello, 4 terreno, 5 tetti attorno, 6 tetto piano della casa, 7 muri attorno, 8 muri della casa, 9 coppi di una casa nuova (nella foto li' c'e' ancora il prato)
 const RAGGIO = 380;
 function faiCitta() {
   const m = S.mondo, o = [], su = [0, 1, 0], [cx, cz] = S.zona = [C.t[0], C.t[2]], L = 900;
@@ -513,8 +513,8 @@ function faiCitta() {
     if (s.l > 3) for (let k = 0; k < 6; k++) { const q = k / 6 * 2 * PI, z = (k + 1) / 6 * 2 * PI; tri(o, [b[0], y, b[1]], [b[0] + Math.cos(q) * w, y, b[1] + Math.sin(q) * w], [b[0] + Math.cos(z) * w, y, b[1] + Math.sin(z) * w], su, COL.strada, 4); }
   }
   for (const e of m.edifici) {
-    if (e === S.ed || !vicino(e.c, RAGGIO)) continue;
-    for (const t of e.t || (e.t = triangola(cuci(e.r, e.buchi)))) tri(o, ...t.map(p => [p[0], e.h, p[1]]), su, COL.vicinoT, 5);
+    if (e === S.ed || e.via || !vicino(e.c, RAGGIO)) continue;
+    for (const t of e.t || (e.t = triangola(cuci(e.r, e.buchi)))) tri(o, ...t.map(p => [p[0], e.h, p[1]]), su, e.nuova ? COL.coppi : COL.vicinoT, e.nuova ? 0 : 5);
     for (const g of [e.r, ...e.buchi]) for (let i = 0, n = g.length, j = n - 1; i < n; j = i++) { const a = g[j], b = g[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; quad(o, [a[0], e.h0, a[1]], [b[0], e.h0, b[1]], [b[0], e.h, b[1]], [a[0], e.h, a[1]], [(b[1] - a[1]) / l, 0, -(b[0] - a[0]) / l], COL.vicino, 7); }
   }
   G.citta = malla(G.citta, o); ridisegna();
@@ -545,7 +545,7 @@ function faiCasa() {
       let q = t; for (let j = 0; j < te.piani.length && q.length > 2; j++) if (j !== i) q = taglia(q, z => te.zeta(i, z) - te.zeta(j, z));
       for (let k = 2; k < q.length; k++) {
         const v = [q[0], q[k - 1], q[k]], uv = v.map(z => [z[0] * e[0] + z[1] * e[1], (z[0] * p.n[0] + z[1] * p.n[1]) / co]);
-        tri(o, ...v.map(z => [z[0], te.zeta(i, z) + (piano ? .02 : SP), z[1]]), nn, piano ? COL.ghiaia : COL.coppi, piano ? 6 : 2, ...uv);
+        tri(o, ...v.map(z => [z[0], te.zeta(i, z) + (piano ? .02 : SP), z[1]]), nn, piano ? COL.ghiaia : COL.coppi, ed.nuova ? (piano ? 0 : 9) : piano ? 6 : 2, ...uv);
         if (!piano) tri(o, ...v.map(z => [z[0], te.zeta(i, z), z[1]]), [0, -1, 0], COL.fascia);
       }
     }
@@ -554,6 +554,7 @@ function faiCasa() {
     const a = fuori[j], b = fuori[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nn = [(b[1] - a[1]) / l, 0, -(b[0] - a[0]) / l], pt = spezza(te, a, b);
     for (let k = 1; k < pt.length; k++) { const p = pt[k - 1], q = pt[k]; quad(o, [p[0], te.alt(p) - .02, p[1]], [q[0], te.alt(q) - .02, q[1]], [q[0], te.alt(q) + SP, q[1]], [p[0], te.alt(p) + SP, p[1]], nn, COL.fascia); }
   }
+  if (ed.nuova) for (const t of triangola(allarga(ed.r, 1.2))) tri(o, ...t.map(p => [p[0], .1, p[1]]), [0, 1, 0], COL.ghiaia);      // il marciapiede attorno
   for (const f of S.falde) for (const c of disponi(f, f.n || 0)) {
     const ang = f.incl * R, s = Math.tan(ang), nn = nrm([s * f.dir[0], 1, s * f.dir[1]]);
     const A = [f.P(c.a, c.b), f.P(c.a + f.w, c.b), f.P(c.a + f.w, c.b + f.hh), f.P(c.a, c.b + f.hh)];
@@ -605,26 +606,28 @@ function raggioDa(x, y) {
   const e = occhio(), f = nrm([C.t[0] - e[0], C.t[1] - e[1], C.t[2] - e[2]]), s = nrm(vet(f, [0, 1, 0])), u = vet(s, f), t = Math.tan(C.fov / 2), a = (x / G.W * 2 - 1) * t * G.W / G.H, b = (1 - y / G.H * 2) * t;
   return { e, d: nrm([f[0] + s[0] * a + u[0] * b, f[1] + s[1] * a + u[1] * b, f[2] + s[2] * a + u[2] * b]) };
 }
-function tocca(x, y) {
+function terra(x, y) { const { e, d } = raggioDa(x, y); if (d[1] >= -.02) return null; const t = -e[1] / d[1]; return [e[0] + d[0] * t, e[2] + d[2] * t]; }
+function tocca(x, y, preciso) {
   const { e, d } = raggioDa(x, y); let m = 1e9, chi = null;
   for (const b of S.mondo.edifici) {
-    if (Math.hypot(b.c[0] - C.t[0], b.c[1] - C.t[2]) > RAGGIO) continue;
+    if (b.via || Math.hypot(b.c[0] - C.t[0], b.c[1] - C.t[2]) > RAGGIO) continue;
     if (d[1] < 0) { const t = (b.h - e[1]) / d[1]; if (t > 0 && t < m) { const p = [e[0] + d[0] * t, e[2] + d[2] * t]; if (dentro(p, b.r) && !b.buchi.some(q => dentro(p, q))) { m = t; chi = b; } } }
     for (let i = 0, g = b.r, n = g.length, j = n - 1; i < n; j = i++) { const A = g[j], B = g[i], nx = B[1] - A[1], nz = -(B[0] - A[0]), q = d[0] * nx + d[2] * nz; if (q >= 0) continue; const t = ((A[0] - e[0]) * nx + (A[1] - e[2]) * nz) / q; if (t <= 0 || t >= m) continue; const yy = e[1] + d[1] * t, l2 = nx * nx + nz * nz, s = ((e[0] + d[0] * t - A[0]) * (B[0] - A[0]) + (e[2] + d[2] * t - A[1]) * (B[1] - A[1])) / l2; if (yy > b.h0 && yy < b.h && s >= 0 && s <= 1) { m = t; chi = b; } }
   }
-  if (chi) return chi;
+  if (chi || preciso) return chi;
   // dito impreciso: l'edificio piu' vicino al punto toccato, entro 6 metri
   if (d[1] >= 0) return null; const t = -e[1] / d[1], p = [e[0] + d[0] * t, e[2] + d[2] * t]; let q = 6;
-  for (const b of S.mondo.edifici) if (Math.hypot(b.c[0] - p[0], b.c[1] - p[1]) < 80) { const k = distanza(p, b.r); if (k < q) { q = k; chi = b; } }
+  for (const b of S.mondo.edifici) if (!b.via && Math.hypot(b.c[0] - p[0], b.c[1] - p[1]) < 80) { const k = distanza(p, b.r); if (k < q) { q = k; chi = b; } }
   return chi;
 }
 
 /* ---------- scritte sopra il 3D ---------- */
 function etichette() {
   const x = carta.getContext('2d'), D = G.dpr; x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, G.W, G.H); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
-  const presi = [[0, 0, G.W - 70, 58], [0, 58, 150, 108], [G.W - 70, 0, G.W, 120], [G.W / 2 - 100, G.H - (G.W < 520 ? 100 : 84), G.W / 2 + 100, G.H]]; const libero = (a, b, w, h) => { const r = [a - w / 2, b - h / 2, a + w / 2, b + h / 2]; if (r[0] < 4 || r[1] < 4 || r[2] > G.W - 4 || r[3] > G.H - 4 || presi.some(q => q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1])) return false; presi.push(r); return true; };
+  const presi = [[0, 0, G.W - 70, 58], [0, 58, 150, 108], [G.W - 70, 0, G.W, 120], [G.W / 2 - 165, G.H - (G.W < 520 ? 104 : 90), G.W / 2 + 165, G.H]]; const libero = (a, b, w, h) => { const r = [a - w / 2, b - h / 2, a + w / 2, b + h / 2]; if (r[0] < 4 || r[1] < 4 || r[2] > G.W - 4 || r[3] > G.H - 4 || presi.some(q => q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1])) return false; presi.push(r); return true; };
   if (S.modo === 'scegli') {
     if (S.segno) { const a = proietta([0, 9, 0]), b = proietta([0, 0, 0]); if (a && b) { x.strokeStyle = '#8a6a30'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(...b); x.lineTo(...a); x.stroke(); x.beginPath(); x.arc(a[0], a[1], 7, 0, 7); x.fillStyle = '#C9A96E'; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 2; x.stroke(); presi.push([a[0] - 12, a[1] - 12, a[0] + 12, b[1] + 4]); } }
+    const pq = S.punto && proietta([S.punto[0], 0, S.punto[1]]); if (pq) { for (const [c, l] of [['rgba(20,16,8,.45)', 5], ['#fff', 2.5]]) { x.strokeStyle = c; x.lineWidth = l; x.beginPath(); x.arc(pq[0], pq[1], 11, 0, 7); x.moveTo(pq[0] - 5, pq[1]); x.lineTo(pq[0] + 5, pq[1]); x.moveTo(pq[0], pq[1] - 5); x.lineTo(pq[0], pq[1] + 5); x.stroke(); } presi.push([pq[0] - 14, pq[1] - 14, pq[0] + 14, pq[1] + 14]); }
     x.font = '500 11px Inter,sans-serif'; x.fillStyle = '#5b5245'; x.strokeStyle = 'rgba(252,250,246,.92)'; x.lineWidth = 3.5; const visti = {};
     for (const n of S.mondo.nomi) {
       let lung = 0, m = null; for (let i = 1; i < n.p.length; i++) { const a = n.p[i - 1], b = n.p[i], c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]), v = l - Math.hypot(c[0] - C.t[0], c[1] - C.t[2]) * .35; if (!m || v > lung) { lung = v; m = [a, b, c]; } }
@@ -669,7 +672,8 @@ function collega() {
   });
   const fine = e => {
     if (!dita.delete(e.pointerId)) return; const g = gesto; if (dita.size) return; gesto = null;
-    if (e.type === 'pointerup' && g && g.mosso < 6 && S.modo === 'scegli') { const b = tocca(...pos(e)); if (b) seleziona(b); else dici('Qui la mappa non ha edifici: tocca il tetto della casa, o spostati trascinando.'); return; }
+    if (e.type === 'pointerup' && g && g.mosso < 6 && S.modo === 'scegli') { const b = tocca(...pos(e)); if (b) seleziona(b); else segnaPunto(terra(...pos(e))); return; }
+    if (e.type === 'pointerup' && g && g.mosso < 6 && S.modo === 'casa' && S.ed.nuova && tocca(...pos(e), true) !== S.ed) { sposta(terra(...pos(e))); return; }
     if (S.modo === 'scegli') altraZona();
   };
   cornice.addEventListener('pointerup', fine); cornice.addEventListener('pointercancel', fine);
@@ -680,7 +684,7 @@ function collega() {
     if (e.target !== cornice || !S.mondo) return; const t = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
     if (t) { e.preventDefault(); if (S.modo === 'scegli') { C.t = [C.t[0] - t[0] * 18, 0, C.t[2] - t[1] * 18]; altraZona(); } else { C.yaw += t[0] * .12; C.pit = chiudi(C.pit + t[1] * .08, .16, 1.45); } ridisegna(); }
     else if (e.key === '+' || e.key === '-') zoom(C.dist * (e.key === '+' ? .85 : 1.18));
-    else if (e.key === 'Enter' && S.modo === 'scegli') { const b = tocca(G.W / 2, G.H / 2); if (b) seleziona(b); }
+    else if (e.key === 'Enter' && S.modo === 'scegli') { const b = tocca(G.W / 2, G.H / 2); if (b) seleziona(b); else segnaPunto([C.t[0], C.t[2]]); }
   });
   $('fv-piu').addEventListener('click', () => vola({ dist: limiti(C.dist * .72) }, 300)); $('fv-meno').addEventListener('click', () => vola({ dist: limiti(C.dist * 1.38) }, 300));
 }
@@ -742,32 +746,65 @@ async function apriLuogo(l, vecchio) {
 }
 async function entra(m, diretto, entro = 14) {
   if (!apri3d()) { cornice.classList.remove('carica'); dici('Questo browser non riesce a mostrare il 3D. Provalo da un altro dispositivo, oppure scrivici.', 'ko'); return; }
-  S.mondo = m; S.ed = null; S.segno = !m.finto; C.t = [0, 0, 0]; C.volo = null;
+  S.mondo = m; S.ed = null; S.punto = null; S.segno = !m.finto; C.t = [0, 0, 0]; C.volo = null;
   sez.classList.add('vivo'); cornice.classList.remove('carica'); cornice.tabIndex = 0;
   let b = null;
   if (diretto) { b = m.edifici.find(e => dentro([0, 0], e.r)); if (!b) { let q = entro; for (const e of m.edifici) { const d = distanza([0, 0], e.r); if (d < q) { q = d; b = e; } } } }
   if (b) { Object.assign(C, { yaw: 0, pit: 1.05, dist: 170 }); await seleziona(b, true); }
-  else { scegli(); if (!m.edifici.length) dici('Qui la mappa non ha ancora edifici disegnati. Prova con un indirizzo vicino o guarda l’esempio.', 'ko'); }
+  else { scegli(); if (!m.edifici.length) dici('Qui la mappa non ha ancora edifici disegnati. Tocca il terreno dove sta la tua casa e premi «Mettila qui».', 'ok'); }
   stendiFoto();
   if (innerWidth < 900) cornice.scrollIntoView({ behavior: FERMO ? 'auto' : 'smooth', block: 'center' });
 }
 function scegli() {
-  S.modo = 'scegli'; S.ed = null; giroRese++; sez.classList.add('scegli'); sez.classList.remove('calcolo'); $('fv-dove').textContent = S.nome;
+  S.modo = 'scegli'; S.ed = null; segnaPunto(null); sez.classList.remove('nuova'); giroRese++; sez.classList.add('scegli'); sez.classList.remove('calcolo'); $('fv-dove').textContent = S.nome;
   cornice.style.touchAction = 'none'; C.yaw = 0; C.t = [C.t[0], 0, C.t[2]]; faiCitta(); stendiFoto(); vola({ yaw: 0, pit: 1.08, dist: 230 }, 700);
   invita();
 }
 function invita() {
   const senza = F.voluta && F.guasta ? 'La foto aerea di questa zona ora non risponde: resta la mappa disegnata. ' : '';
-  dici(senza + (S.manca ? `Il civico ${S.manca} non è nelle mappe pubbliche e il segnaposto è indicativo: riconosci la casa dall’alto e toccala. Trascina per spostarti lungo la via.` : 'Riconosci la tua casa dall’alto e toccala. Trascina per spostarti.'), 'ok');
+  dici(senza + (S.manca ? `Il civico ${S.manca} non è nelle mappe pubbliche e il segnaposto è indicativo: riconosci la casa dall’alto e toccala. Trascina per spostarti lungo la via. Se è più nuova della foto, aggiungila tu.` : 'Riconosci la tua casa dall’alto e toccala. Trascina per spostarti. Se è più nuova della foto, aggiungila tu.'), 'ok');
 }
 async function seleziona(b, primo) {
   if (b.a < 18) { dici('È troppo piccolo per un impianto: tocca l’edificio principale.', 'ko'); if (!primo) return; }
-  S.ed = b; S.modo = 'casa'; S.auto = true; S.costo = null; $('fv-costo').value = ''; S.tetto = { tipo: b.a > 380 || b.h > 13 ? 'piano' : 'falde', giro: 0, incl: 18, indovina: true };
-  sez.classList.remove('scegli'); sez.classList.add('calcolo'); cornice.style.touchAction = 'pan-y'; $('fv-dove').textContent = S.nome;
+  S.ed = b; S.modo = 'casa'; S.auto = true; S.costo = null; $('fv-costo').value = ''; S.tetto = { tipo: b.a > 380 || b.h > 13 ? 'piano' : 'falde', giro: 0, incl: 18, indovina: !b.nuova };
+  sez.classList.remove('scegli'); sez.classList.add('calcolo'); sez.classList.toggle('nuova', !!b.nuova); cornice.style.touchAction = 'pan-y'; $('fv-dove').textContent = S.nome;
   ricalcolaTetto(); faiCitta(); inquadra(); stendiFoto();
-  dici(prova(S.mondo) ? 'Questo è un esempio: cambia tetto, pannelli e consumi, poi prova con casa tua.' : 'Trascina per girare intorno. Non è la tua? Premi «Cambia casa».', 'ok');
+  dici(b.nuova ? 'Casa aggiunta. Regola misure, piani e rotazione; per spostarla tocca il terreno.' : prova(S.mondo) ? 'Questo è un esempio: cambia tetto, pannelli e consumi, poi prova con casa tua.' : 'Trascina per girare intorno. Non è la tua? Premi «Cambia casa».', 'ok');
   await prendiRese();
 }
+/* ---------- la casa che su mappe e foto non c'e' ancora: si mette sul terreno e se ne regolano misure, piani e verso ---------- */
+function segnaPunto(p) {
+  S.punto = p; $('fv-invito-t').textContent = p ? 'La casa è nuova?' : 'Tocca la tua casa'; $('fv-nuova').textContent = p ? 'Mettila qui' : 'Non c’è? Aggiungila'; ridisegna();
+  if (p) dici('Qui la mappa non ha edifici. Se la tua casa è nuova premi «Mettila qui», altrimenti tocca il suo tetto.');
+}
+function versoStrada(m, p) {           // direzione della strada piu' vicina, altrimenti della casa piu' vicina
+  let k = 70, g = null; for (const s of m.strade) if (s.l > 3) for (let i = 1; i < s.p.length; i++) { const a = s.p[i - 1], b = s.p[i], d = distanza(p, [a, b]); if (d < k && Math.hypot(b[0] - a[0], b[1] - a[1]) > .5) { k = d; g = Math.atan2(b[1] - a[1], b[0] - a[0]); } }
+  if (g !== null) return g; let e = null; k = 1e9; for (const b of m.edifici) if (!b.nuova) { const d = Math.hypot(b.c[0] - p[0], b.c[1] - p[1]); if (d < k) { k = d; e = b; } }
+  const q = e && (e.q || (e.q = rettangolo(e.r))); return q ? Math.atan2(q.u[1], q.u[0]) : 0;
+}
+function postoLibero(m, p) {           // il punto libero piu' vicino: fuori dalla strada e dalle altre case
+  const ok = c => !m.strade.some(s => s.p.some((b, i) => i && distanza(c, [s.p[i - 1], b]) < s.l / 2 + 8.5)) && !m.edifici.some(b => !b.nuova && Math.hypot(b.c[0] - c[0], b.c[1] - c[1]) < 120 && (dentro(c, b.r) || distanza(c, b.r) < 9));
+  for (let r = 0; r <= 70; r += 2.5) for (let k = 0; k < (r ? 20 : 1); k++) { const c = [p[0] + r * Math.cos(k * PI / 10), p[1] + r * Math.sin(k * PI / 10)]; if (ok(c)) return c; } return p;
+}
+const addosso = (a, b) => a.some(p => dentro(p, b)) || b.some(p => dentro(p, a)) || a.some((p, i) => b.some((q, j) => incrocia(p, a[(i + 1) % a.length], q, b[(j + 1) % b.length])));
+function modella(e) {                  // dalle misure alla sagoma; gli edifici vecchi li' sotto spariscono. Dice se il quartiere e' cambiato
+  const g = e.base + e.giro * R, c = Math.cos(g), s = Math.sin(g), a = e.largo / 2, b = e.fondo / 2; let cambia = false;
+  e.r = [[-a, -b], [a, -b], [a, b], [-a, b]].map(([x, z]) => [e.c[0] + c * x - s * z, e.c[1] + s * x + c * z]); if (area(e.r) < 0) e.r.reverse();
+  e.a = e.largo * e.fondo; e.h = e.piani * 3.1; e.q = e.t = null; const sotto = allarga(e.r, -.8);
+  for (const v of S.mondo.edifici) if (v !== e) { const via = Math.hypot(v.c[0] - e.c[0], v.c[1] - e.c[1]) < 130 && addosso(v.r, sotto); if (via !== !!v.via) { v.via = via; cambia = true; } }
+  return cambia;
+}
+function aggiungi() {
+  const m = S.mondo; if (!m || S.modo !== 'scegli') return; const qui = [C.t[0], C.t[2]]; let e = m.edifici.find(b => b.nuova), p = S.punto;
+  if (!e) { e = { nuova: true, buchi: [], h0: 0, largo: 12, fondo: 10, piani: 2, giro: 0 }; p = p || postoLibero(m, qui); m.edifici.push(e); }
+  else if (!p && Math.hypot(e.c[0] - qui[0], e.c[1] - qui[1]) > 60) p = postoLibero(m, qui);
+  if (p) { e.c = p; e.base = versoStrada(m, p); e.giro = 0; } modella(e); seleziona(e);
+}
+function sposta(p) {
+  const e = S.ed; if (!p || Math.hypot(p[0] - e.c[0], p[1] - e.c[1]) > 150) return; e.c = p; if (!e.giro) e.base = versoStrada(S.mondo, p);
+  rimodella(); vola({ t: [p[0], C.t[1], p[1]] }, 500); stendiFoto();
+}
+function rimodella() { if (modella(S.ed)) faiCitta(); ricalcolaTetto(); rimanda(); }
 function inquadra() {
   const f = S.falde[0], q = S.te.q, n = f ? f.dir : [0, 1], g = Math.max(q.du, q.dv * 1.2, 5);
   vola({ t: [q.c[0], S.te.h * .55, q.c[1]], yaw: Math.atan2(n[0], n[1]) + .55, pit: .62, dist: chiudi((g * (G.W < G.H * 1.15 ? 5.6 : 4.7) + S.te.h) * (S.mondo.finto || !F.voluta ? 1 : 1.22), 26, 250) });
@@ -789,12 +826,12 @@ function assegna() {                  // quanti moduli su ogni falda: prima la m
 }
 let tr = 0, giroRese = 0;
 function rimanda() { clearTimeout(tr); tr = setTimeout(prendiRese, 320); mostra(); }
-async function prendiRese() {
+async function prendiRese() {          // un singhiozzo del simulatore si riprova una volta da soli
   const g = ++giroRese; S.errore = false; let usate = S.falde.filter(f => f.n && !resaDi(f)); mostra();
   for (let k = 0; k < 2 && usate.length; k++) {
     try {
       const [lat, lon] = S.dove();
-      await Promise.all(usate.map(async f => { const c = chiaveResa(f), r = await chiama('resa', { lat, lon, inclinazione: f.incl, aspetto: f.asp, libero: f.piano }); S.rese.set(c, r); }));
+      await Promise.all(usate.map(async f => { const c = chiaveResa(f), q = { lat, lon, inclinazione: f.incl, aspetto: f.asp, libero: f.piano }, r = await chiama('resa', q).catch(async e => { if (e.stato === 429) throw e; await new Promise(k => setTimeout(k, 900)); return chiama('resa', q); }); S.rese.set(c, r); }));
     } catch { if (g === giroRese) { S.errore = true; mostra(); } return; }
     if (g !== giroRese) return; if (S.auto) assegna(); usate = S.falde.filter(f => f.n && !resaDi(f));
   }
@@ -835,6 +872,7 @@ function conti() {
 }
 
 /* ======================= pannello e disegni ======================= */
+const MISURE = [['fv-largo', 'largo', ' m'], ['fv-fondo', 'fondo', ' m'], ['fv-piani', 'piani', ''], ['fv-ruota', 'giro', '°']];
 const TIPOTETTO = { falde: 'Due falde', padiglione: 'Padiglione', una: 'Una falda', piano: 'Piano' };
 const verso = a => ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'][Math.round((a + 180) / 45) % 8];
 function mostra() {
@@ -842,6 +880,7 @@ function mostra() {
   const t = S.tetto; document.querySelectorAll('[data-tetto]').forEach(b => { const on = b.dataset.tetto === t.tipo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $('fv-gira').hidden = t.tipo === 'padiglione'; $('fv-r-incl').hidden = t.tipo === 'piano';
   $('fv-n').max = Math.max(1, S.max); $('fv-n').min = Math.min(1, S.max); $('fv-n').value = S.n; $('fv-n-v').textContent = S.n; $('fv-n').disabled = !S.max; $('fv-n-max').textContent = S.max ? 'ce ne stanno fino a ' + S.max : 'nessuna falda adatta';
+  const e = S.ed; $('fv-mis').hidden = !e.nuova; if (e.nuova) for (const [id, k, u] of MISURE) { $(id).value = e[k]; $(id + '-v').textContent = nr(e[k], e[k] % 1 ? 1 : 0) + u; }
   $('fv-incl').value = t.incl; $('fv-incl-v').textContent = t.incl + '°';
   su.classList.toggle('attesa', !!c.attesa && !S.errore); $('fv-riprova').hidden = !S.errore;
   const val = (id, v) => { $(id).textContent = v; };
@@ -903,6 +942,9 @@ function comandi() {
   $('fv-gira').addEventListener('click', () => { if (!S.ed) return; S.tetto.giro++; S.tetto.indovina = false; ricalcolaTetto(); prendiRese(); });
   $('fv-foto').addEventListener('click', () => { if (F.voluta && F.guasta) F.chiave = ''; else F.voluta = !F.voluta; stendiFoto(); });
   $('fv-cambia').addEventListener('click', () => { S.manca = ''; if (prova(S.mondo)) { sez.classList.remove('vivo', 'calcolo'); S.mondo = null; S.ed = null; giroRichiesta++; dici(''); $('fv-q').focus(); $('fv-form').scrollIntoView({ behavior: FERMO ? 'auto' : 'smooth', block: 'center' }); return; } scegli(); });
+  $('fv-nuova').addEventListener('click', aggiungi);
+  for (const [id, k] of MISURE) $(id).addEventListener('input', e => { if (!S.ed || !S.ed.nuova) return; S.ed[k] = +e.target.value; rimodella(); });
+  $('fv-togli').addEventListener('click', () => { if (!S.ed || !S.ed.nuova) return; S.mondo.edifici = S.mondo.edifici.filter(b => b !== S.ed); for (const b of S.mondo.edifici) b.via = false; scegli(); });
   $('fv-n').addEventListener('input', e => { S.auto = false; S.voluti = +e.target.value; assegna(); rimanda(); });
   $('fv-incl').addEventListener('input', e => { S.tetto.incl = +e.target.value; S.tetto.indovina = false; ricalcolaTetto(); rimanda(); });
   const num = (id, k, a, b, d) => $(id).addEventListener('input', e => { const v = parseFloat(String(e.target.value).replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); S[k] = Number.isFinite(v) ? chiudi(v, a, b) : d; if (k === 'consumi' && S.auto) assegna(); rimanda(); });
@@ -911,7 +953,7 @@ function comandi() {
   $('fv-riprova').addEventListener('click', () => { dici(''); prendiRese(); });
   $('fv-chiedi').addEventListener('click', () => {
     const c = S.conti, t = $('f-messaggio'); if (!t) return;
-    if (c && c.anno) t.value = `Vorrei uno studio per il fotovoltaico.\n${prova(S.mondo) ? '' : 'Casa: ' + S.nome + '\n'}Stima fatta sul sito: ${S.n} pannelli (${nr(c.kw, 2)} kWp), tetto ${TIPOTETTO[S.tetto.tipo].toLowerCase()}, circa ${nr(Math.round(c.anno / 10) * 10)} kWh l’anno, consumi ${nr(S.consumi)} kWh.`;
+    if (c && c.anno) t.value = `Vorrei uno studio per il fotovoltaico.\n${prova(S.mondo) ? '' : 'Casa: ' + S.nome + (S.ed.nuova ? ` (casa nuova, non ancora sulle mappe: circa ${nr(S.ed.largo, 1)} × ${nr(S.ed.fondo, 1)} m, ${S.ed.piani} ${S.ed.piani > 1 ? 'piani' : 'piano'})` : '') + '\n'}Stima fatta sul sito: ${S.n} pannelli (${nr(c.kw, 2)} kWp), tetto ${TIPOTETTO[S.tetto.tipo].toLowerCase()}, circa ${nr(Math.round(c.anno / 10) * 10)} kWh l’anno, consumi ${nr(S.consumi)} kWh.`;
     document.getElementById('ct-form').scrollIntoView({ behavior: FERMO ? 'auto' : 'smooth', block: 'center' });
   });
 }
