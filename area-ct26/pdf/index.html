@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/font/visio.css">
 <style>
-/* Lettore PDF di Casa Traversa: pagine disegnate con pdf.js una sotto l'altra, caricate mentre si scorre */
+/* Lettore dei documenti di Casa Traversa: pagine come immagini leggere, una sotto l'altra, caricate mentre si scorre */
 :root{--bg:#0A0A0A;--panel:rgba(14,14,14,.92);--ink:#fff;--muted:#8a8a8a;--accent:#C9A96E;--on-accent:#0A0A0A;--line:rgba(255,255,255,.12);--sans:'Inter',sans-serif;color-scheme:dark}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}
 [hidden]{display:none!important}
@@ -21,7 +21,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sa
 .bar button:focus-visible,.bar a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #pg{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 0 40px}
 .pp{margin:0 auto 12px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.5);position:relative}
-.pp canvas{display:block;width:100%;height:100%}
+.pp canvas,.pp img{display:block;width:100%;height:100%}
 .pp i{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-style:normal;font-size:12px}
 #msg{padding:40px 16px;text-align:center;color:var(--muted)}
 </style>
@@ -36,7 +36,6 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sa
 </div>
 <div id="msg">Caricamento del documento…</div>
 <div id="pg"></div>
-<script src="lib/pdf.min.js"></script>
 <script>
 // Solo i documenti del progetto: il nome arriva da ?f= e deve stare in questo elenco
 const DOC={
@@ -47,21 +46,27 @@ const $=id=>document.getElementById(id);
 const qs=new URLSearchParams(location.search);let f=qs.get('f');if(!DOC[f])f='Casa_Traversa_preventivo.pdf';
 const url='../scarica/'+f;$('tit').textContent=DOC[f];$('dl').href=url;document.title=DOC[f]+' — Casa Traversa';
 if(qs.has('emb')){$('full').hidden=false;$('full').href=location.pathname+'?f='+encodeURIComponent(f);}
-pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
-let doc,zoom=1;const pages=[];
+// Le pagine sono immagini pronte (../pagine/<documento>/NN.webp e NN-p.webp, metà misura): si scarica solo quello che si guarda.
+// Il PDF intero si scarica solo ingrandendo, per ridisegnare nitide le pagine in vista.
+let zoom=1,doc=null,docP=null,vers='';const pages=[];
 const largh=()=>Math.min(1400,document.documentElement.clientWidth-24)*zoom;
-function layout(){for(const p of pages){const w=largh();p.el.style.width=w+'px';p.el.style.height=(w*p.r)+'px';p.done=0;}vedi();}
-async function disegna(p){if(p.busy||p.done===zoom)return;p.busy=1;
- const pg=await doc.getPage(p.n);const w=largh(),v0=pg.getViewport({scale:1});const s=w/v0.width*Math.min(devicePixelRatio||1,2.5);
- const vp=pg.getViewport({scale:s});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
- await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;p.el.replaceChildren(c);p.done=zoom;p.busy=0;}
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)disegna(e.target._p);},{rootMargin:'600px 0px'});
+function layout(){const w=largh();for(const p of pages){p.el.style.width=w+'px';p.el.style.height=(w*p.r)+'px';if(p.im)p.im.sizes=Math.round(w)+'px';}vedi();}
+function immagine(p){if(p.im)return;const b='../pagine/'+f.replace('.pdf','')+'/'+String(p.n).padStart(2,'0');const im=new Image();p.im=im;im.alt='Pagina '+p.n;im.decoding='async';im.sizes=Math.round(largh())+'px';
+ im.onload=()=>{if(!p.cv)p.el.replaceChildren(im);};im.onerror=()=>{p.im=null;};
+ im.srcset=b+'-p.webp?v='+vers+' '+Math.round(p.w/2)+'w, '+b+'.webp?v='+vers+' '+p.w+'w';im.src=b+'.webp?v='+vers;}
+function apriPdf(){return docP||(docP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';pdfjsLib.getDocument(url).promise.then(d=>{doc=d;ok(d);},no);};s.onerror=no;document.head.append(s);}).catch(e=>{docP=null;console.error(e);}));}
+async function nitida(p){if(zoom<=1||!doc||p.busy||p.done===zoom)return;p.busy=1;const z=zoom;
+ try{const pg=await doc.getPage(p.n);const w=largh(),v0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.min(w/v0.width*Math.min(devicePixelRatio||1,2),5000/v0.width)});
+ const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;p.cv=c;p.el.replaceChildren(c);p.done=z;}finally{p.busy=0;}if(z!==zoom)nitida(p);}
+function mostra(p){immagine(p);if(zoom>1)nitida(p);}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)mostra(e.target._p);},{rootMargin:'700px 0px'});
 function vedi(){for(const p of pages){io.unobserve(p.el);io.observe(p.el);}}
 function conta(){const y=innerHeight/2;let k=1;for(const p of pages){const b=p.el.getBoundingClientRect();if(b.top<y)k=p.n;}$('cnt').textContent=k+' / '+pages.length;}
-pdfjsLib.getDocument(url).promise.then(async d=>{doc=d;$('msg').remove();
- for(let n=1;n<=d.numPages;n++){const pg=await d.getPage(n);const v=pg.getViewport({scale:1});const el=document.createElement('div');el.className='pp';el.innerHTML='<i>Pagina '+n+'</i>';const p={n,el,r:v.height/v.width,done:0};el._p=p;pages.push(p);$('pg').append(el);}
- layout();const pv=pages[(parseInt(qs.get('p'))||1)-1];if(pv&&pv.n>1){const b=document.querySelector('.bar').offsetHeight;scrollTo(0,pv.el.getBoundingClientRect().top+scrollY-b-8);}conta();}).catch(e=>{$('msg').textContent='Il documento non si è caricato. Usa «Scarica».';console.error(e);});
-$('zp').onclick=()=>{zoom=Math.min(3,zoom*1.5);layout();};$('zm').onclick=()=>{zoom=Math.max(1,zoom/1.5);layout();};
+fetch('../pagine.json').then(r=>r.json()).then(ix=>{vers=ix.v;const d=ix[f];$('msg').remove();
+ d.r.forEach((r,i)=>{const el=document.createElement('div');el.className='pp';el.innerHTML='<i>Pagina '+(i+1)+'</i>';const p={n:i+1,el,r,w:d.w};el._p=p;pages.push(p);$('pg').append(el);});
+ layout();const pv=pages[(parseInt(qs.get('p'))||1)-1];if(pv&&pv.n>1){const b=document.querySelector('.bar').offsetHeight;scrollTo(0,pv.el.getBoundingClientRect().top+scrollY-b-8);}conta();}).catch(e=>{const m=$('msg');if(m)m.textContent='Il documento non si è caricato. Usa «Scarica».';console.error(e);});
+function ingrandisci(z){if(z===zoom)return;const y=(scrollY+innerHeight/2)/document.documentElement.scrollHeight;zoom=z;layout();scrollTo(scrollX,y*document.documentElement.scrollHeight-innerHeight/2);if(zoom>1)apriPdf().then(()=>vedi());}
+$('zp').onclick=()=>ingrandisci(Math.min(3,zoom*1.5));$('zm').onclick=()=>ingrandisci(Math.max(1,zoom/1.5));
 addEventListener('scroll',conta,{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,200);});
 </script>

@@ -562,6 +562,16 @@ scelto dai clienti. Cucina B.1 a 42.000, divano B.3 tolto (il codice resta vuoto
 Le voci stanno in `preventivo/voci.js` nella cartella del progetto sul PC: da lì escono il PDF (`preventivo.html` + `crea_pdf.ps1`) e
 l'array `G` della pagina. Nel calcolatore F.15 e F.16 sono in alternativa e la F.14 accende la F.13.
 
+**Alleggerimento del 15 dicembre 2026 (sera).** La pagina si apre con meno di 100 KB di immagini e nulla di pesante parte da solo:
+- **Foto:** la pagina usa `area-ct26/web/<cartella>-<nome>-<larghezza>.webp` in due misure (800 px e intera) con `srcset`. Gli originali
+  restano in `render/`, `img/`, `tavole/`. Per una foto nuova: convertirla, darle un nome nuovo (la cache dura 7 giorni) e aggiornare `index.html`.
+- **Modello 3D:** si carica solo con «Apri il modello 3D». `3d/progetto.glb` è sceso da 16 a 3,4 MB (355 mila triangoli invece di 1,08 milioni);
+  si chiama con `?v=2`: se cambia, aumentare il numero nei due punti di `3d/index.html`. L'ingombro è fisso nel visore, così i tagli e il rilievo allineato non si spostano.
+- **Documenti:** il lettore `pdf/` mostra le pagine come immagini (`area-ct26/pagine/<documento>/NN.webp` e `NN-p.webp`, proporzioni in `pagine.json`).
+  Il PDF intero si scarica solo ingrandendo. **Se cambia un PDF vanno rifatte anche le sue pagine** e cambiato `v` in `pagine.json`.
+- Le regole di cache sono in `_headers`. Gli strumenti sono nella cartella del progetto sul PC, `script/sito leggero/`.
+- Nel PDF del preventivo: render di dicembre anche per la camera C e, accanto alla pietra grigia, per il bagno della camera.
+
 **Progetto Mario** (23 novembre 2026) → `/area-mr26`, codice **`Mario26`** (i codici
 sono senza maiuscole: va bene anche `mario26`). Pagina: copertina sul soggiorno, modello 3D in pagina,
 anteprime dall'alto, render «stanza per stanza» (zona giorno, camere e studio, bagni,

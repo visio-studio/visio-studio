@@ -9,6 +9,9 @@
 <title>Modello 3D — Casa Traversa · VISIO Studio</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/font/visio.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<link rel="modulepreload" href="./lib/three.module.js"><link rel="modulepreload" href="./lib/three.core.js"><link rel="modulepreload" href="./lib/OrbitControls.js">
+<script>if(!/[?&]s=(pt|sc|p1)/.test(location.search)){for(const [r,h] of [['modulepreload','./lib/loaders/GLTFLoader.js'],['modulepreload','./lib/libs/meshopt_decoder.module.js'],['modulepreload','./lib/utils/BufferGeometryUtils.js'],['preload','progetto.glb?v=2']]){const l=document.createElement('link');l.rel=r;l.href=h;if(r==='preload'){l.as='fetch';l.crossOrigin='anonymous';}document.head.append(l);}}</script>
 <style>
 /* Rilievo Polycam a tutto schermo: tre scansioni separate (piano terra, scala, piano camere), una alla volta */
 :root{--bg:#0A0A0A;--panel:rgba(14,14,14,.86);--ink:#fff;--muted:#8a8a8a;--accent:#C9A96E;--on-accent:#0A0A0A;--line:rgba(255,255,255,.12);--sans:'Inter',sans-serif;color-scheme:dark}
@@ -53,7 +56,6 @@ a.back{color:var(--accent);text-decoration:none;font-size:12px}
   </div>
 </div>
 <div id="info"><div id="msg">Caricamento del rilievo…</div></div>
-<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from './lib/OrbitControls.js';
@@ -76,10 +78,11 @@ function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect
 const CACHE={};let cur=null,M=null,top=false;
 // modello SketchUp: GLB compresso (meshopt); le normali si ricalcolano qui tenendo gli spigoli vivi
 async function caricaProgetto(){const [{GLTFLoader},{MeshoptDecoder},{toCreasedNormals}]=await Promise.all([import('./lib/loaders/GLTFLoader.js'),import('./lib/libs/meshopt_decoder.module.js'),import('./lib/utils/BufferGeometryUtils.js')]);
- const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('progetto.glb');const root=g.scene;
+ const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('progetto.glb?v=2');const root=g.scene;
  root.traverse(o=>{if(!o.isMesh)return;if(!o.geometry.attributes.normal)o.geometry=toCreasedNormals(o.geometry,Math.PI/6);
   (Array.isArray(o.material)?o.material:[o.material]).forEach(mt=>{mt.side=THREE.DoubleSide;mt.clippingPlanes=[clip];});});
- const bb=new THREE.Box3().setFromObject(root);const c=bb.getCenter(new THREE.Vector3());root.position.set(-c.x,-bb.min.y,-c.z);
+ // ingombro fisso: i tagli PT e PP e il rilievo allineato sono tarati su queste quote
+ const bb=new THREE.Box3(new THREE.Vector3(7.174,-0.004,-8.202),new THREE.Vector3(22.507,6.403,0.402));const c=bb.getCenter(new THREE.Vector3());root.position.set(-c.x,-bb.min.y,-c.z);
  const gr=new THREE.Group();gr.add(root);const h=bb.max.y-bb.min.y;
  return {g:gr,root,m:{min:[bb.min.x-c.x,0,bb.min.z-c.z],max:[bb.max.x-c.x,h,bb.max.z-c.z]}};}
 // rilievo allineato al modello: le tre scansioni con le matrici di allineamento.json (calcolate sui muri in pianta)
@@ -119,7 +122,7 @@ function inquadra(){const mn=M.min,mx=M.max,cx=(mn[0]+mx[0])/2,cz=(mn[2]+mx[2])/
 // tagli del progetto: 2,0 m sopra il pavimento del piano terra e 2,2 m sopra quello del piano camere
 const PT=2.2,PP=5.4;
 let curN='pg';async function mostra(n){curN=n;document.querySelectorAll('#sel button,#bPg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===n));
- $('msg').textContent=n==='pg'?'Caricamento del modello di progetto (17 MB)…':'Caricamento del rilievo…';
+ $('msg').textContent=n==='pg'?'Caricamento del modello di progetto (3 MB)…':'Caricamento del rilievo…';
  try{if(!CACHE[n])CACHE[n]=carica(n);const s=await CACHE[n];if(cur)sc.remove(cur);cur=s.g;M=s.m;sc.add(cur);
   const alto=M.max[1];$('cut').max=Math.ceil(alto*20)/20;$('cut').value=n==='sc'?$('cut').max:(n==='pg'?PT:(top?2.2:2.3));taglia();piani();inquadra();$('msg').textContent=HINT;}
  catch(e){$('msg').textContent='Rilievo non disponibile';}}
