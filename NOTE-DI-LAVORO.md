@@ -529,7 +529,7 @@ le voci stanno nell'array `G` in fondo alla pagina). In `_headers` c'è
 I DAE di Polycam si convertono con `strumenti/polycam/converti.py`.
 Il modello SketchUp «TRAVERSA DEFINITIVO» (83 MB, sorgenti sul ramo orfano
 `traversa-sorgenti`, che non va pubblicato) è in pagina come `area-ct26/3d/progetto.glb`
-(18 MB): convertito con OpenSKP, a cui va corretta in locale la classe `EdgeFlagStore`
+(18 MB, versione di novembre): convertito con OpenSKP, a cui va corretta in locale la classe `EdgeFlagStore`
 (array denso → Map, altrimenti chiede 32 GB), poi tolte normali e uv dei materiali senza
 texture e passato in `gltf-transform optimize --compress meshopt --texture-compress webp
 --texture-size 1024 --simplify-ratio 0.3`. Cloudflare non accetta file oltre 25 MB.
@@ -547,7 +547,17 @@ del modello (muri riconosciuti come coppie di linee a 5-46 cm che proseguono a 2
 nel modello i tag sono tutti vuoti), confronto col rilievo riscalato. Strumenti in
 `strumenti/polycam/` (orto.html, sezione.mjs, piante.py, tavole.py, fogli.py, pdf.js).
 Il modello è circa il 4-5 % più grande del rilievo: segnalato al cliente sulla pagina.
-Da fare: render nuovi della cucina (specchio fumé anticato al posto del pannello azzurro).
+**Aggiornamento del 15 dicembre 2026.** Render nuovi (`area-ct26/render/dic-*.jpg`, 15 immagini), piante quotate
+(`img/pianta-terra-dic.jpg`, `img/pianta-camere-dic.jpg`) e fascicolo di progetto A3 di 38 pagine
+(`scarica/Casa_Traversa_fascicolo.pdf`, versione web da 14 MB; anteprime `tavole/fNN.jpg`, dove NN è la pagina).
+Il lettore `pdf/` accetta `&p=N` per aprirsi a una pagina. Le versioni precedenti dei render sono in due `<details>`.
+`3d/progetto.glb` (17 MB) ora viene dal file «TRAVERSA con veranda»: esportato in GLB da SketchUp 2025 e alleggerito nel
+browser con gltf-transform (`script/glb_per_sito.html` nella cartella del progetto sul PC). L'origine è spostata di
+(-18,21; 0; -14,62) m, così `allineamento.json` vale ancora; si semplificano solo gli oggetti densi, perché
+semplificando tutto si bucano i pavimenti. Tagli del visore: 2,2 m piano terra, 5,4 m piano camere.
+Solo prospetti interni, senza esterni e senza scritte nei disegni; scala nella pietra del pavimento del piano terra.
+Non aggiornati: il tour 360 (panorami di novembre, detto in pagina), le tavole P01-P06 e i prezzi, fermi al preventivo
+del 31 ottobre. Da decidere col cliente: il bagno della camera nei render è in travertino, nel preventivo in gres grigio.
 
 **Progetto Mario** (23 novembre 2026) → `/area-mr26`, codice **`Mario26`** (i codici
 sono senza maiuscole: va bene anche `mario26`). Pagina: copertina sul soggiorno, modello 3D in pagina,

@@ -40,6 +40,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sa
 <script>
 // Solo i documenti del progetto: il nome arriva da ?f= e deve stare in questo elenco
 const DOC={
+ 'Casa_Traversa_fascicolo.pdf':'Fascicolo di progetto, dicembre 2026',
  'Casa_Traversa_preventivo.pdf':'Preventivo e proposta di progetto',
  'Casa_Traversa_piante_ante_post.pdf':'Piante ante e post operam'};
 const $=id=>document.getElementById(id);
@@ -59,7 +60,7 @@ function vedi(){for(const p of pages){io.unobserve(p.el);io.observe(p.el);}}
 function conta(){const y=innerHeight/2;let k=1;for(const p of pages){const b=p.el.getBoundingClientRect();if(b.top<y)k=p.n;}$('cnt').textContent=k+' / '+pages.length;}
 pdfjsLib.getDocument(url).promise.then(async d=>{doc=d;$('msg').remove();
  for(let n=1;n<=d.numPages;n++){const pg=await d.getPage(n);const v=pg.getViewport({scale:1});const el=document.createElement('div');el.className='pp';el.innerHTML='<i>Pagina '+n+'</i>';const p={n,el,r:v.height/v.width,done:0};el._p=p;pages.push(p);$('pg').append(el);}
- layout();conta();}).catch(e=>{$('msg').textContent='Il documento non si è caricato. Usa «Scarica».';console.error(e);});
+ layout();const pv=pages[(parseInt(qs.get('p'))||1)-1];if(pv&&pv.n>1){const b=document.querySelector('.bar').offsetHeight;scrollTo(0,pv.el.getBoundingClientRect().top+scrollY-b-8);}conta();}).catch(e=>{$('msg').textContent='Il documento non si è caricato. Usa «Scarica».';console.error(e);});
 $('zp').onclick=()=>{zoom=Math.min(3,zoom*1.5);layout();};$('zm').onclick=()=>{zoom=Math.max(1,zoom/1.5);layout();};
 addEventListener('scroll',conta,{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,200);});

@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Casa Traversa — Il vostro progetto · VISIO Studio</title>
-<meta name="description" content="Casa Traversa: zona giorno con cucina in marmo, tre camere e due bagni. Render, rilievo 3D, piante e preventivo.">
+<meta name="description" content="Casa Traversa: zona giorno con cucina e veranda, tre camere e due bagni. Render, modello 3D, tavole di progetto e preventivo.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/font/visio.css">
 <style>
@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible,input:focus-visible+span { outline:2px soli
 /* copertina */
 #hero { position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center; }
 #hero img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
-#hero::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.25) 45%,rgba(10,10,10,.85)); }
+#hero::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.45) 45%,rgba(10,10,10,.85)); }
 .hero-in { position:relative;z-index:2;padding:0 24px; }
 .hero-in p.k { font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px; }
 .hero-in h1 { font-family:'Cormorant Garamond',serif;font-size:clamp(42px,8vw,86px);font-weight:300;line-height:1.02;letter-spacing:2px; }
@@ -128,6 +128,8 @@ figcaption { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rg
 .cam .big img { width:100%;aspect-ratio:16/10;object-fit:cover; }
 .cam .refs { display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px; }
 .cam .refs img { width:100%;aspect-ratio:4/3;object-fit:cover; }
+.cam .refs.una { grid-template-columns:1fr; }
+.cam .big img,.cam .refs.una img { aspect-ratio:16/9; }
 .cam h3 { font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;margin-bottom:4px; }
 .cam .tot { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px; }
 .cam p { font-size:12px;color:rgba(255,255,255,.62);line-height:1.85;margin-bottom:14px; }
@@ -150,12 +152,24 @@ ul.ll li span:last-child { white-space:nowrap;color:rgba(255,255,255,.55); }
 .tgr { display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:40px; }
 .tgr a { display:block;background:#fff;border:1px solid var(--border);transition:border-color .3s; }
 .tgr a:hover { border-color:#7a5f30; }
-.tgr img { width:100%;aspect-ratio:420/297;object-fit:cover; }
+.tgr img { width:100%;height:auto;aspect-ratio:420/297;object-fit:cover; }
 .tgr span { display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#5f5f5f;padding:10px 12px;border-top:1px solid var(--border); }
 .tnote { font-size:12px;color:#5f5f5f;line-height:1.8;margin-top:22px;max-width:760px; }
 .tnote b { color:var(--text);font-weight:500; }
 .tdl { display:inline-block;margin-top:18px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#7a5f30;border-bottom:1px solid #7a5f30;padding-bottom:3px; }
-@media(max-width:900px){ .tgr { grid-template-columns:1fr 1fr; } }
+.tgr.q { grid-template-columns:repeat(4,1fr);margin-top:14px; }
+.tgr.q span { letter-spacing:1px;text-transform:none;font-size:12px;line-height:1.45; }
+.tgt { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#7a5f30;font-weight:400;margin-top:40px; }
+.fasc { display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center;margin-top:28px; }
+.fasc a.cop { display:block;border:1px solid var(--border); }
+.fasc img { width:100%;height:auto; }
+.fasc p { font-size:13px;color:#5f5f5f;line-height:1.9;margin-bottom:20px; }
+.btn.sc { background:transparent;border-color:#7a5f30;color:#7a5f30; }
+.btn.sc:hover { background:#7a5f30;color:#fff; }
+details.old { margin-top:64px;border-top:.5px solid rgba(255,255,255,.15); }
+details.old summary { cursor:pointer;padding:18px 0;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold); }
+details.old .cnote { margin-top:6px; }
+@media(max-width:900px){ .tgr,.tgr.q { grid-template-columns:1fr 1fr; } .fasc { grid-template-columns:1fr;gap:22px; } .tgr.q span { font-size:11.5px;padding:8px 10px; } }
 /* offerta */
 #offerta { background:var(--dark2); }
 .otot { display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px; }
@@ -244,7 +258,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 <main>
 
 <header id="hero">
-  <img src="render/soggiorno-ingresso-fume.jpg" alt="Render del soggiorno: divano componibile in velluto bordeaux, armadiatura tortora accanto alla scala, armadi a muro dell'ingresso con il taglio di luce verticale e lo specchio fumé anticato accanto alla scala">
+  <img src="render/dic-soggiorno-divano.jpg" alt="Render del soggiorno: divano componibile in velluto bordeaux, armadiatura tortora accanto alla scala, il tavolo da pranzo e in fondo la vetrata della veranda">
   <div class="hero-in">
     <p class="k">Preventivo e proposta di progetto</p>
     <h1 class="serif">Casa Traversa</h1>
@@ -271,13 +285,13 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Modello 3D · progetto e rilievo</p>
     <h2 class="st">La casa <em>in 3D</em>, com'è oggi e come sarà.</h2>
-    <p class="sd">Si apre sul modello SketchUp del progetto, con i due piani, la cucina, gli arredi e le camere: si gira, si guarda dall'alto e si taglia al piano terra. Nello stesso pannello ci sono le tre scansioni Polycam fatte in casa il 6 ottobre, cioè la casa com'è oggi: piano terra, scala a doppia altezza e piano camere. Le misure definitive si confermano al rilievo.</p>
+    <p class="sd">Si apre sul modello SketchUp del progetto, aggiornato a dicembre, con i due piani, la scala, la cucina, la veranda con il suo tetto e le camere: si gira, si guarda dall'alto e con i pulsanti si passa dal piano terra al piano camere. Nello stesso pannello ci sono le tre scansioni Polycam fatte in casa il 6 ottobre, cioè la casa com'è oggi: piano terra, scala a doppia altezza e piano camere. Le misure definitive si confermano al rilievo.</p>
   </div>
   <div id="m3box">
-    <img src="img/modello-progetto.jpg" alt="Il modello 3D del progetto visto dall'alto: i due piani con le camere, la scala e la zona giorno" loading="lazy">
+    <img src="img/modello-progetto.jpg" alt="Il modello 3D del progetto, piano terra: soggiorno, pranzo, cucina e veranda" loading="lazy">
     <div class="m3cta">
       <a class="btn" href="3d/">Apri il modello 3D</a>
-      <p>Il modello si carica qui quando arrivi a questa sezione (circa 18 MB).</p>
+      <p>Il modello si carica qui quando arrivi a questa sezione (circa 17 MB).</p>
     </div>
   </div>
   <div class="wrap">
@@ -295,6 +309,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
     <p class="slab">Tour 360</p>
     <h2 class="st">Dentro la casa, <em>stanza per stanza</em>.</h2>
     <p class="sd">Un panorama a 360° per stanza, renderizzato dal modello di progetto con la luce del giorno e le gole LED accese: si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra. Forme, arredi e materiali sono quelli del progetto; tessili e oggetti sono indicativi. Dieci stanze: soggiorno, pranzo, cucina e ingresso al piano terra; le tre camere, il disimpegno e i due bagni al piano di sopra.</p>
+    <p class="sd" style="margin-top:12px">Il tour è la versione di novembre: cucina, veranda e scala sono cambiate dopo. Il progetto aggiornato è nel modello 3D e nei render qui sotto.</p>
     <div class="tgrid">
       <a href="3d/tour.html?p=pra"><img src="img/tour-pranzo.jpg" alt="Tour 360: il pranzo con il tavolo, la cucina e il soggiorno, render del progetto" loading="lazy"><div class="play"><b>Entra nel tour 360</b></div></a>
       <a href="3d/tour.html?p=sog"><img src="img/tour-soggiorno.jpg" alt="Tour 360: il soggiorno con la scala e il divano, render del progetto" loading="lazy"><span>Soggiorno</span></a>
@@ -306,18 +321,17 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 <section id="giorno">
   <div class="wrap">
     <p class="slab">Piano terra · zona giorno</p>
-    <h2 class="st">Il marmo <em>al centro</em> della casa.</h2>
-    <p class="sd">Prima si libera lo spazio e si posa il pavimento nuovo sopra quello di oggi; poi il controsoffitto con le gole di luce, la scala rivestita gradino per gradino e gli arredi su misura: cucina con l'isola in marmo, parete TV in pietra, armadiature tortora e il divano in velluto.</p>
+    <h2 class="st">Soggiorno, cucina e veranda, <em>un solo ambiente</em>.</h2>
+    <p class="sd">Prima si libera lo spazio e si posa il pavimento nuovo sopra quello di oggi; poi il controsoffitto con le gole di luce, la scala rivestita gradino per gradino e gli arredi su misura: cucina con l'isola, parete TV in pietra, armadiature tortora e il divano in velluto.</p>
+    <p class="sd" style="margin-top:12px">I render sono di dicembre e seguono il disegno aggiornato; prezzi e descrizioni delle voci sono quelli del preventivo del 31 ottobre.</p>
     <div class="rgrid">
-      <figure class="wide"><img src="render/dall-alto.jpg" alt="La zona giorno vista dall'alto: cucina con isola in marmo, scala, volume con armadiatura, pranzo e soggiorno con divano bordeaux e parete TV" loading="lazy"><figcaption>La zona giorno dall'alto · immagine di progetto</figcaption></figure>
-      <figure class="wide"><img src="render/cucina-prospetto.jpg" alt="La parete della cucina di fronte: basi tortora con lavello e piano cottura, pensili chiari divisi in tre ante allineate alle basi, colonne forno in legno doghettato" loading="lazy"><figcaption>La cucina aggiornata, parete del lavello · pensili in tre ante allineate alle basi · B.1</figcaption></figure>
-      <figure><img src="render/cucina-vista-1.jpg" alt="La cucina dal tavolo da pranzo: isola doghettata con piano in pietra, colonne forno e parete del lavello" loading="lazy"><figcaption>Dal tavolo da pranzo · B.1</figcaption></figure>
-      <figure><img src="render/cucina-vista-2.jpg" alt="La cucina verso il soggiorno, con lo specchio fumé anticato sulla parete di destra" loading="lazy"><figcaption>Verso il soggiorno, con lo specchio fumé anticato · B.1</figcaption></figure>
-      <figure><img src="render/cucina-vista-4.jpg" alt="L'isola con il fronte doghettato e il piano in pietra, le colonne, le basi del lavello e in fondo la vetrata apribile" loading="lazy"><figcaption>L'isola doghettata e la vetrata apribile · B.1</figcaption></figure>
-      <figure><img src="render/cucina-vista-3.jpg" alt="Il piano dell'isola in primo piano con le colonne forno e la parete TV in pietra" loading="lazy"><figcaption>Isola, colonne e parete TV · B.1, B.4</figcaption></figure>
-      <figure><img src="render/cucina-soggiorno-fume.jpg" alt="Cucina, scala e soggiorno in un'unica vista, con il controsoffitto a gole luminose" loading="lazy"><figcaption>Cucina, scala e soggiorno, con lo specchio fumé anticato · A.5, B.1, B.4</figcaption></figure>
-      <figure><img src="render/zona-giorno-vuota.jpg" alt="La zona giorno dopo demolizioni e pavimento nuovo, prima degli arredi" loading="lazy"><figcaption>Dopo demolizioni e pavimento, prima degli arredi · A.1, A.2</figcaption></figure>
-      <figure><img src="render/pranzo.jpg" alt="Il pranzo con la cucina e la parete TV in pietra sullo sfondo" loading="lazy"><figcaption>Pranzo, cucina e parete TV · B.2</figcaption></figure>
+      <figure class="wide"><img src="render/dic-soggiorno-tv.jpg" alt="Il soggiorno: parete TV in marmo bianco venato con doghe tortora e nicchie bordeaux illuminate, divano in velluto bordeaux" loading="lazy"><figcaption>Soggiorno, la parete TV · B.2, B.3</figcaption></figure>
+      <figure><img src="render/dic-cucina-isola.jpg" alt="La cucina: isola in pietra chiara con il fronte a doghe in legno scuro, basi tortora con il lavello e in fondo la vetrata della veranda" loading="lazy"><figcaption>Cucina, l'isola verso la veranda · B.1</figcaption></figure>
+      <figure><img src="render/dic-cucina-frontale.jpg" alt="La cucina di fronte: isola, colonne forno in legno a doghe, parete del lavello con i pensili chiari e la luce sullo schienale" loading="lazy"><figcaption>Cucina di fronte · B.1</figcaption></figure>
+      <figure><img src="render/dic-cucina-dalla-veranda.jpg" alt="Dalla veranda: il tavolo in legno che prosegue l'isola, la cucina e in fondo il soggiorno" loading="lazy"><figcaption>Dalla veranda verso la cucina e il soggiorno</figcaption></figure>
+      <figure><img src="render/dic-veranda.jpg" alt="La veranda: tetto in legno con le travi e due finestre da tetto, vetrata scorrevole sul giardino, tavolo e parete TV" loading="lazy"><figcaption>Veranda, tetto in legno e vetrata sul giardino</figcaption></figure>
+      <figure><img src="render/dic-pranzo.jpg" alt="Il pranzo con il tavolo chiaro, la scala in pietra e in fondo il soggiorno con la parete TV" loading="lazy"><figcaption>Pranzo, scala e soggiorno</figcaption></figure>
+      <figure><img src="render/dic-soggiorno-divano.jpg" alt="Il divano bordeaux, l'ingresso, il pranzo e in fondo la vetrata della veranda" loading="lazy"><figcaption>Dal divano verso il pranzo e la veranda · B.3, B.4</figcaption></figure>
     </div>
 
     <div id="ba">
@@ -350,7 +364,15 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
       <span style="background:#f2c879;color:#3a2a0a">Luce calda</span>
     </div>
 
-    <h3 class="vtit">Le versioni di agosto, <em>con il parquet</em></h3>
+    <details class="old"><summary>Le versioni precedenti della zona giorno</summary>
+    <div class="lgrid">
+      <figure><img src="render/dall-alto.jpg" alt="La zona giorno vista dall'alto nella versione di ottobre" loading="lazy"><figcaption>Dall'alto, ottobre</figcaption></figure>
+      <figure><img src="render/cucina-soggiorno-fume.jpg" alt="Cucina, scala e soggiorno nella versione con l'isola in marmo venato" loading="lazy"><figcaption>Con l'isola in marmo venato</figcaption></figure>
+      <figure><img src="render/soggiorno-ingresso-fume.jpg" alt="Il soggiorno verso l'ingresso con gli armadi a muro e il taglio di luce verticale" loading="lazy"><figcaption>Soggiorno verso l'ingresso · B.5</figcaption></figure>
+      <figure><img src="render/pranzo.jpg" alt="Il pranzo con la cucina e la parete TV, versione di ottobre" loading="lazy"><figcaption>Pranzo, ottobre</figcaption></figure>
+      <figure><img src="render/zona-giorno-vuota.jpg" alt="La zona giorno dopo demolizioni e pavimento nuovo, prima degli arredi" loading="lazy"><figcaption>Prima degli arredi · A.1, A.2</figcaption></figure>
+    </div>
+    <h3 class="vtit">Agosto, <em>con il parquet</em></h3>
     <p class="cnote">I primi render della zona giorno, con il parquet scuro a spina di pesce o a doghe. Il preventivo di ottobre segue il pavimento effetto marmo (A.2); il parquet, se vi piace di più, si quota a parte.</p>
     <div class="lgrid">
       <figure class="wide"><img src="render/legno-dall-alto.jpg" alt="La zona giorno dall'alto con il parquet a doghe, il divano bordeaux e il tavolo ovale bianco" loading="lazy"><figcaption>Dall'alto, parquet a doghe</figcaption></figure>
@@ -361,6 +383,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
       <figure><img src="render/legno-soggiorno-ingresso.jpg" alt="Il soggiorno verso l'ingresso con il parquet a doghe" loading="lazy"><figcaption>Soggiorno verso l'ingresso</figcaption></figure>
       <figure class="wide"><img src="render/legno-soggiorno.jpg" alt="Il divano bordeaux con il pranzo e la libreria sullo sfondo, parquet a doghe" loading="lazy"><figcaption>Soggiorno e pranzo, parquet a doghe</figcaption></figure>
     </div>
+    </details>
   </div>
 </section>
 
@@ -371,61 +394,112 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
     <p class="sd">Ogni camera ha il suo prezzo diviso voce per voce: si può decidere pezzo per pezzo, e togliendo una voce il totale scende del suo importo. In comune hanno le gole di luce calda; colori e tessuti si scelgono sul campionario, le misure si confermano al rilievo.</p>
 
     <div class="cam">
-      <div><figure class="big"><img src="render/camera-a.jpg" alt="Camera A: testata con gli angoli curvi e la luce nascosta, comodini sospesi, letto imbottito" loading="lazy"></figure>
-        <div class="refs"><figure><img src="render/camera-a-armadio.jpg" alt="Riferimento dell'armadio laccato rosso mattone" loading="lazy"><figcaption>Armadio, riferimento</figcaption></figure><figure><img src="render/camera-a-letto.jpg" alt="Riferimento del letto imbottito su piedini in metallo" loading="lazy"><figcaption>Letto, riferimento</figcaption></figure></div></div>
-      <div><h3 class="serif">Camera A</h3><p class="tot">7.000 € + IVA</p><p>Tortora, luce calda e l'armadio rosso mattone.</p>
+      <div><figure class="big"><img src="render/dic-camera-a-letto.jpg" alt="Camera matrimoniale: armadio bordeaux a tutta parete, letto con testata bordeaux, parete tortora con la gola di luce" loading="lazy"></figure>
+        <div class="refs una"><figure><img src="render/dic-camera-a-bagno.jpg" alt="Camera matrimoniale verso la finestra e il passaggio per il bagno in camera" loading="lazy"><figcaption>Verso la finestra e il bagno in camera</figcaption></figure></div></div>
+      <div><h3 class="serif">Camera A, matrimoniale</h3><p class="tot">7.000 € + IVA</p><p>Tortora, luce calda e l'armadio bordeaux a tutta parete.</p>
         <ul class="ll"><li><span>C.1 Testata e controsoffitto</span><span>2.900 €</span></li><li><span>C.2 Armadio su misura</span><span>2.500 €</span></li><li><span>C.3 Letto imbottito</span><span>1.200 €</span></li><li><span>C.4 Comodini sospesi</span><span>400 €</span></li></ul></div>
     </div>
 
     <div class="cam">
-      <div><figure class="big"><img src="render/camera-b.jpg" alt="Camera B: armadio a tutta altezza, libreria in rovere, scrivania sospesa con i pensili" loading="lazy"></figure>
-        <div class="refs"><figure><img src="render/camera-b-armadio.jpg" alt="Riferimento dell'armadio effetto pietra chiara con i profili oro" loading="lazy"><figcaption>Armadio, riferimento</figcaption></figure><figure><img src="render/camera-b-carta.jpg" alt="Camera B nella variante con la carta da parati dietro il letto" loading="lazy"><figcaption>Variante con la carta da parati</figcaption></figure></div></div>
-      <div><h3 class="serif">Camera B</h3><p class="tot">11.000 € + IVA</p><p>Pietra chiara, oro e rovere, con un tocco di rosa cipria.</p>
+      <div><figure class="big"><img src="render/dic-camera-b-letto.jpg" alt="Camera rosa: letto con testiera e carta da parati a foglie, specchio tondo illuminato sopra il piano trucco, armadio chiaro con i profili oro" loading="lazy"></figure>
+        <div class="refs una"><figure><img src="render/dic-camera-b-scrivania.jpg" alt="Camera rosa: scrivania con libreria e pensili, portafinestra sul verde" loading="lazy"><figcaption>La scrivania e la libreria</figcaption></figure></div></div>
+      <div><h3 class="serif">Camera B, rosa</h3><p class="tot">11.000 € + IVA</p><p>Pietra chiara e oro, con la carta da parati rosa cipria.</p>
         <ul class="ll"><li><span>C.5 Controsoffitto con gola</span><span>1.900 €</span></li><li><span>C.6 Armadio a tutta altezza</span><span>3.900 €</span></li><li><span>C.7 Libreria in rovere</span><span>1.500 €</span></li><li><span>C.8 Scrivania sospesa</span><span>1.200 €</span></li><li><span>C.9 Pensili sopra la scrivania</span><span>1.300 €</span></li><li><span>C.10 Letto e carta da parati</span><span>1.200 €</span></li></ul></div>
     </div>
 
     <div class="cam">
-      <div><figure class="big"><img src="render/camera-c.jpg" alt="Camera C: specchio a semicerchio, scrivania curva sotto la finestra, armadio bianco" loading="lazy"></figure></div>
-      <div><h3 class="serif">Camera C</h3><p class="tot">13.000 € + IVA</p><p>Specchio, bordeaux e grigio su fondo chiaro, con il soffitto scuro.</p>
+      <div><figure class="big"><img src="render/dic-camera-c-letto.jpg" alt="Camera sud-est: testata grigio salvia con la luce dietro, specchio a semicerchio, scrivania ad angolo sotto la finestra" loading="lazy"></figure>
+        <div class="refs una"><figure><img src="render/dic-camera-c-scrivania.jpg" alt="Camera sud-est: scrivania ad angolo con i pensili e l'armadio a tutta altezza" loading="lazy"><figcaption>La scrivania e l'armadio</figcaption></figure></div></div>
+      <div><h3 class="serif">Camera C, sud-est</h3><p class="tot">13.000 € + IVA</p><p>Specchio a semicerchio, bordeaux e grigio salvia su fondo chiaro.</p>
         <ul class="ll"><li><span>C.11 Controsoffitto con gola</span><span>1.900 €</span></li><li><span>C.12 Armadio a tutta altezza</span><span>4.900 €</span></li><li><span>C.13 Letto con testiera</span><span>1.600 €</span></li><li><span>C.14 Specchio a semicerchio</span><span>1.600 €</span></li><li><span>C.15 Mensole e comodino</span><span>1.400 €</span></li><li><span>C.16 Scrivania curva</span><span>1.600 €</span></li></ul></div>
     </div>
 
-    <h3 class="vtit">Camera C, <em>di giorno e di sera</em></h3>
-    <div class="lgrid" style="grid-template-columns:1fr 1fr">
+    <details class="old"><summary>Le versioni precedenti delle camere</summary>
+    <div class="lgrid">
+      <figure><img src="render/camera-a.jpg" alt="Camera A, versione di ottobre con la testata tortora" loading="lazy"><figcaption>Camera A, ottobre</figcaption></figure>
+      <figure><img src="render/camera-b.jpg" alt="Camera B, versione di ottobre con la libreria in rovere" loading="lazy"><figcaption>Camera B, ottobre</figcaption></figure>
+      <figure><img src="render/camera-c.jpg" alt="Camera C, versione di ottobre con il soffitto scuro" loading="lazy"><figcaption>Camera C, ottobre</figcaption></figure>
       <figure><img src="render/camera-testata-giorno.jpg" alt="Camera con la testata curva retroilluminata, carta da parati floreale e scrivania curva, di giorno" loading="lazy"><figcaption>Camera C, testata curva e scrivania curva · di giorno</figcaption></figure>
       <figure><img src="render/camera-testata-sera.jpg" alt="La stessa camera di sera, con le luci accese e i toni scuri" loading="lazy"><figcaption>Camera C · di sera</figcaption></figure>
+      <figure><img src="render/camera-b-carta.jpg" alt="Camera B con la carta da parati dietro il letto, prima versione" loading="lazy"><figcaption>Camera B, prima carta da parati</figcaption></figure>
     </div>
+    </details>
   </div>
 </section>
 
 <section id="bagni">
   <div class="wrap">
     <p class="slab">Piano camere · bagni</p>
-    <h2 class="st">Travertino, pietra grigia <em>e legno</em>.</h2>
+    <h2 class="st">Travertino <em>e legno</em>.</h2>
     <p class="sd">Due bagni rifatti: demolizione di pavimenti e massetti (D.3, 600 €), pavimento nuovo in gres effetto legno, circa 12 m² (D.4, 780 €); impianti, pendenze e guaina sono nelle voci E.5 ed E.6.</p>
     <div class="bgrid">
       <div><div class="bimg"><img src="render/bagno-travertino-doccia.jpg" alt="Bagno in finitura travertino visto dall'alto: doccia a filo pavimento con la mensola, doghe con la luce LED, colonna in legno a giorno" loading="lazy"><img src="render/bagno-travertino-lavabo.jpg" alt="Lavabo in travertino su mobile in legno, doghe retroilluminate, parete in travertino e sanitari" loading="lazy"></div>
         <h3 class="serif">Bagno in finitura travertino</h3><p class="tot">D.1 · 11.000 € + IVA</p>
         <p>Rivestimenti in finitura travertino, doccia a filo pavimento con parete in vetro (dove gli scarichi lo permettono, si verifica al rilievo), lavabo in pietra su mobile in legno, rubinetteria nera nella doccia, specchio e doghe con luce LED.</p></div>
-      <div><img src="render/bagno-camera.jpg" alt="Bagno della camera con doccia in box vetro a profili neri, lavabo bianco su mobile sospeso e specchio sagomato retroilluminato" loading="lazy">
+      <div><div class="bimg"><img src="render/dic-bagno-camera-lavabo.jpg" alt="Bagno della camera: lavabo in travertino su mobile sospeso in legno, specchio sagomato con la luce dietro, doccia in vetro a profili neri" loading="lazy"><img src="render/dic-bagno-camera-sanitari.jpg" alt="Bagno della camera: sanitari sospesi, finestra e doccia in travertino con rubinetteria nera" loading="lazy"></div>
         <h3 class="serif">Bagno della camera</h3><p class="tot">D.2 · 8.000 € + IVA</p>
-        <p>Gres effetto pietra grigia, doccia con piatto e box a profili neri, nicchia con mensola, lavabo bianco su mobile sospeso con la luce sotto, specchio sagomato con la luce dietro, rubinetteria nera a parete.</p></div>
+        <p>Nei render di dicembre le pareti e il lavabo sono in travertino chiaro. Nel preventivo: gres effetto pietra grigia, doccia con piatto e box a profili neri, nicchia con mensola, lavabo bianco su mobile sospeso con la luce sotto, specchio sagomato con la luce dietro, rubinetteria nera a parete.</p></div>
     </div>
   </div>
 </section>
 
 <section id="piante" class="chiara">
   <div class="wrap">
-    <p class="slab">Le piante</p>
-    <h2 class="st">Le piante, <em>prima e dopo</em>.</h2>
-    <p class="sd">Schemi ricavati dal modello di progetto, non in scala. Nel preventivo (pagina 3) le stesse piante portano le sigle di ogni voce.</p>
+    <p class="slab">Le tavole</p>
+    <h2 class="st">Piante, prospetti <em>e tavole di progetto</em>.</h2>
+    <p class="sd">I due piani aggiornati a dicembre, con la scala nella stessa pietra del pavimento del piano terra. Quote in centimetri, prese dal disegno: si confermano sul posto prima degli ordini.</p>
     <div class="pgrid">
-      <figure><img src="img/pianta-terra.png" alt="Pianta del piano terra: ingresso, soggiorno, pranzo, cucina e scala" loading="lazy" width="1570" height="890"><figcaption>Piano terra · zona giorno</figcaption></figure>
-      <figure><img src="img/pianta-camere.png" alt="Pianta del piano camere: camere A, B e C, i due bagni e la scala" loading="lazy" width="1180" height="910"><figcaption>Piano camere</figcaption></figure>
+      <figure><a href="img/pianta-terra-dic.jpg" target="_blank" rel="noopener"><img src="img/pianta-terra-dic.jpg" alt="Pianta quotata del piano terra: soggiorno, pranzo, cucina, veranda, armadi e scala in pietra" loading="lazy" width="1700" height="1039"></a><figcaption>Piano terra · tocca per ingrandire</figcaption></figure>
+      <figure><a href="img/pianta-camere-dic.jpg" target="_blank" rel="noopener"><img src="img/pianta-camere-dic.jpg" alt="Pianta quotata del primo piano: matrimoniale, camera rosa, camera sud-est, i due bagni e la scala in pietra" loading="lazy" width="1500" height="1197"></a><figcaption>Primo piano · tocca per ingrandire</figcaption></figure>
     </div>
 
+    <h3 class="vtit" style="color:var(--text)" id="fascicolo">Il fascicolo di progetto, <em style="color:#7a5f30">dicembre</em></h3>
+    <div class="fasc">
+      <a class="cop" href="pdf/?f=Casa_Traversa_fascicolo.pdf"><img src="img/fascicolo.jpg" alt="Copertina del fascicolo di progetto di Casa Traversa, 15 dicembre 2026" loading="lazy" width="1100" height="777"></a>
+      <div>
+        <p>Trentotto pagine A3 con tutto il progetto: piante e sezioni in scala, prospetti interni di ogni stanza, viste 3D, confronto con le scansioni e con le misure laser, render, materiali e punti ancora da decidere.</p>
+        <a class="btn sc" href="pdf/?f=Casa_Traversa_fascicolo.pdf">Sfoglia il fascicolo</a><br>
+        <a class="tdl" href="scarica/Casa_Traversa_fascicolo.pdf" target="_blank" rel="noopener">Scarica il PDF (A3, 14 MB)</a>
+      </div>
+    </div>
+    <h4 class="tgt">Sezioni e scala</h4>
+    <div class="tgr q">
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=5"><img src="tavole/f05.jpg" alt="Tavola: sezione sulla cucina e sulla scala" loading="lazy" width="800" height="565"><span>Sezione sulla cucina e sulla scala</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=6"><img src="tavole/f06.jpg" alt="Tavola: sezioni trasversali" loading="lazy" width="800" height="565"><span>Sezioni trasversali</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=7"><img src="tavole/f07.jpg" alt="Tavola: piante della scala" loading="lazy" width="800" height="565"><span>Piante della scala</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=8"><img src="tavole/f08.jpg" alt="Tavola: viste 3D della scala" loading="lazy" width="800" height="565"><span>Viste 3D della scala</span></a>
+    </div>
+    <h4 class="tgt">Prospetti interni</h4>
+    <div class="tgr q">
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=9"><img src="tavole/f09.jpg" alt="Tavola: cucina e veranda, parete sud" loading="lazy" width="800" height="565"><span>Cucina e veranda, parete sud</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=10"><img src="tavole/f10.jpg" alt="Tavola: isola e parete colonne" loading="lazy" width="800" height="565"><span>Isola e parete colonne</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=11"><img src="tavole/f11.jpg" alt="Tavola: veranda" loading="lazy" width="800" height="565"><span>Veranda</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=12"><img src="tavole/f12.jpg" alt="Tavola: soggiorno e pranzo" loading="lazy" width="800" height="565"><span>Soggiorno e pranzo</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=13"><img src="tavole/f13.jpg" alt="Tavola: camera matrimoniale" loading="lazy" width="800" height="565"><span>Camera matrimoniale</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=14"><img src="tavole/f14.jpg" alt="Tavola: bagno in camera e bagno grande" loading="lazy" width="800" height="565"><span>Bagno in camera e bagno grande</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=15"><img src="tavole/f15.jpg" alt="Tavola: camera rosa" loading="lazy" width="800" height="565"><span>Camera rosa</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=16"><img src="tavole/f16.jpg" alt="Tavola: camera sud-est" loading="lazy" width="800" height="565"><span>Camera sud-est</span></a>
+    </div>
+    <h4 class="tgt">Viste 3D</h4>
+    <div class="tgr q">
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=17"><img src="tavole/f17.jpg" alt="Tavola: piano terra, da sud" loading="lazy" width="800" height="565"><span>Piano terra, da sud</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=18"><img src="tavole/f18.jpg" alt="Tavola: piano terra, da nord" loading="lazy" width="800" height="565"><span>Piano terra, da nord</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=19"><img src="tavole/f19.jpg" alt="Tavola: primo piano, da sud" loading="lazy" width="800" height="565"><span>Primo piano, da sud</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=20"><img src="tavole/f20.jpg" alt="Tavola: primo piano, da nord" loading="lazy" width="800" height="565"><span>Primo piano, da nord</span></a>
+    </div>
+    <h4 class="tgt">Confronto con le scansioni e materiali</h4>
+    <div class="tgr q">
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=21"><img src="tavole/f21.jpg" alt="Tavola: i due piani, scansione e progetto" loading="lazy" width="800" height="565"><span>I due piani, scansione e progetto</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=22"><img src="tavole/f22.jpg" alt="Tavola: ambienti: oggi, disegno, render" loading="lazy" width="800" height="565"><span>Ambienti: oggi, disegno, render</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=23"><img src="tavole/f23.jpg" alt="Tavola: la scala, oggi e progetto" loading="lazy" width="800" height="565"><span>La scala, oggi e progetto</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=24"><img src="tavole/f24.jpg" alt="Tavola: misure laser, piano terra" loading="lazy" width="800" height="565"><span>Misure laser, piano terra</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=25"><img src="tavole/f25.jpg" alt="Tavola: misure della scansione, primo piano" loading="lazy" width="800" height="565"><span>Misure della scansione, primo piano</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=26"><img src="tavole/f26.jpg" alt="Tavola: arredi e misure vere, piano terra" loading="lazy" width="800" height="565"><span>Arredi e misure vere, piano terra</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=27"><img src="tavole/f27.jpg" alt="Tavola: arredi e misure vere, primo piano" loading="lazy" width="800" height="565"><span>Arredi e misure vere, primo piano</span></a>
+      <a href="pdf/?f=Casa_Traversa_fascicolo.pdf&amp;p=37"><img src="tavole/f37.jpg" alt="Tavola: materiali e colori" loading="lazy" width="800" height="565"><span>Materiali e colori</span></a>
+    </div>
     <h3 class="vtit" style="color:var(--text)">Ante e post operam, <em style="color:#7a5f30">in scala 1:50</em></h3>
-    <p class="tnote">Sei tavole A3: la casa di oggi ricavata dal rilievo Polycam, il progetto ricavato dal modello SketchUp e il confronto fra i due, con le demolizioni in giallo e le nuove costruzioni in rosso. Al piano camere i muri restano quelli di oggi. <b>Da verificare:</b> nel modello le misure risultano circa il 4-5 % maggiori di quelle del rilievo (al piano terra 15,18 m contro 14,56 m di lunghezza interna rilevata), e fra i due pavimenti nel modello ci sono 3,00 m contro i circa 3,20 m misurati alla scala; si confermano al rilievo, prima dei disegni esecutivi.</p>
+    <p class="tnote">Sei tavole A3 di novembre: la casa di oggi ricavata dal rilievo Polycam, il progetto ricavato dal modello SketchUp e il confronto fra i due, con le demolizioni in giallo e le nuove costruzioni in rosso. Al piano camere i muri restano quelli di oggi. <b>Da verificare:</b> fra i due pavimenti nel modello ci sono 3,00 m contro i circa 3,23 m misurati col laser, e al piano terra alcune pareti nella realtà hanno misure diverse. Le differenze, misura per misura, sono nelle tavole del confronto con le scansioni; si confermano sul posto, prima dei disegni esecutivi.</p>
     <div class="tgr">
       <a href="pdf/?f=Casa_Traversa_piante_ante_post.pdf"><img src="tavole/p01-terra-ante.jpg" alt="Tavola P01: piano terra, stato attuale dal rilievo" loading="lazy"><span>P01 · Piano terra, ante operam</span></a>
       <a href="pdf/?f=Casa_Traversa_piante_ante_post.pdf"><img src="tavole/p02-terra-post.jpg" alt="Tavola P02: piano terra, progetto" loading="lazy"><span>P02 · Piano terra, post operam</span></a>
@@ -456,11 +530,11 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 
 <section id="leggi">
   <div class="wrap">
-    <p class="slab">Il documento</p>
-    <h2 class="st">Il preventivo, <em>da sfogliare qui</em>.</h2>
-    <p class="sd">Ventinove pagine: la lettera, le piante con le voci, le tavole dei materiali, il computo voce per voce, il riepilogo e le condizioni da firmare.</p>
+    <p class="slab">I documenti</p>
+    <h2 class="st">Preventivo e progetto, <em>da sfogliare qui</em>.</h2>
+    <p class="sd">Il preventivo, ventinove pagine: la lettera, le piante con le voci, le tavole dei materiali, il computo voce per voce, il riepilogo e le condizioni da firmare. Accanto, il fascicolo di progetto di dicembre e le piante ante e post operam.</p>
   </div>
-  <div class="wrap"><div class="ptabs" id="ptabs"><button type="button" data-f="Casa_Traversa_preventivo.pdf" aria-pressed="true">Preventivo</button><button type="button" data-f="Casa_Traversa_piante_ante_post.pdf" aria-pressed="false">Piante ante e post operam</button></div></div>
+  <div class="wrap"><div class="ptabs" id="ptabs"><button type="button" data-f="Casa_Traversa_preventivo.pdf" aria-pressed="true">Preventivo</button><button type="button" data-f="Casa_Traversa_fascicolo.pdf" aria-pressed="false">Fascicolo di progetto</button><button type="button" data-f="Casa_Traversa_piante_ante_post.pdf" aria-pressed="false">Piante ante e post operam</button></div></div>
   <div id="pbox"><iframe id="pdff" title="Documenti di Casa Traversa" loading="lazy"></iframe></div>
 </section>
 
@@ -480,11 +554,12 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
       <div class="files">
         <h3 class="sub">File del progetto</h3>
         <a href="scarica/Casa_Traversa_preventivo.pdf" target="_blank" rel="noopener"><b>Preventivo e proposta di progetto</b><span>PDF · 29 pagine · 6 MB</span></a>
+        <a href="scarica/Casa_Traversa_fascicolo.pdf" target="_blank" rel="noopener"><b>Fascicolo di progetto, dicembre</b><span>PDF · 38 pagine A3 · 14 MB</span></a>
         <a href="scarica/Casa_Traversa_piante_ante_post.pdf" target="_blank" rel="noopener"><b>Piante ante e post operam</b><span>PDF · 6 tavole A3 in scala 1:50</span></a>
         <a href="3d/"><b>Modello 3D nel browser</b><span>progetto SketchUp e rilievo Polycam</span></a>
         <a href="3d/tour.html"><b>Tour 360</b><span>dentro il progetto, stanza per stanza</span></a>
         <a href="#offerta"><b>Componi l'offerta</b><span>voci da togliere e da aggiungere</span></a>
-        <p>Il modello in pagina è alleggerito per il browser; il file SketchUp completo (circa 80 MB) ve lo mandiamo a parte.</p>
+        <p>Il modello in pagina è alleggerito per il browser; il file SketchUp completo (circa 98 MB) ve lo mandiamo a parte.</p>
       </div>
     </div>
     <div class="pay">
