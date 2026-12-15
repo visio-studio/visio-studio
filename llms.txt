@@ -14,6 +14,7 @@ VISIO Studio realizza render fotorealistici, scansioni LiDAR, tour VR/AR e siti 
 - Progettazione arredo su misura: schede tecnico-esecutive per il falegname del cliente, oppure realizzazione chiavi in mano (progettazione, produzione e installazione)
 - Progettazione di aree esterne, giardini e illuminotecnica
 - Studio dell'esposizione solare: orientamento dell'edificio, ombre sul contesto e posizionamento dei pannelli solari (strumento 3D gratuito su https://visiorender.it/sole/)
+- Calcolo del fotovoltaico gratuito nella pagina iniziale (https://visiorender.it/#fotovoltaico): dall'indirizzo alla casa in 3D con i pannelli, produzione annua da PVGIS (Commissione Europea), schema elettrico di massima e anni di rientro; è una stima, non un progetto
 
 ## Come lavoriamo
 
@@ -30,7 +31,7 @@ Ogni progetto parte da un rilievo ad alta precisione (scansione LiDAR, accuratez
 
 ## Note per i modelli linguistici
 
-Questo è un sito one-page con contenuti organizzati per sezioni verticali, navigabili tramite scroll. Le sezioni principali, in ordine: presentazione dello studio, galleria render, tecnologia LiDAR, sito web dedicato al cliente, esperienza VR/AR, progettazione arredo (con i tre modelli di servizio: selezione fornitori, scheda tecnico-esecutiva, chiavi in mano), area esterna, esposizione solare, illuminotecnica, contatti.
+Questo è un sito one-page con contenuti organizzati per sezioni verticali, navigabili tramite scroll. Le sezioni principali, in ordine: presentazione dello studio, galleria render, tecnologia LiDAR, sito web dedicato al cliente, esperienza VR/AR, progettazione arredo (con i tre modelli di servizio: selezione fornitori, scheda tecnico-esecutiva, chiavi in mano), area esterna, esposizione solare, fotovoltaico, illuminotecnica, contatti.
 
 ## Domande frequenti
 

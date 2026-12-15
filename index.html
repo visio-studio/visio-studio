@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -149,6 +149,7 @@ body.mnav-open .mm-item:nth-child(3) .mm-ln { transition-delay:.35s; }
 body.mnav-open .mm-item:nth-child(4) .mm-ln { transition-delay:.5s; }
 body.mnav-open .mm-item:nth-child(5) .mm-ln { transition-delay:.65s; }
 body.mnav-open .mm-item:nth-child(6) .mm-ln { transition-delay:.8s; }
+body.mnav-open .mm-item:nth-child(7) .mm-ln { transition-delay:.9s; }
 body.mnav-open .mm-ln { transform:scaleX(1); }
 .mm-num,.mm-lbl { opacity:0;transition:opacity .4s ease; }
 body.mnav-open .mm-item:nth-child(1) .mm-num,body.mnav-open .mm-item:nth-child(1) .mm-lbl { transition-delay:.3s; }
@@ -157,11 +158,15 @@ body.mnav-open .mm-item:nth-child(3) .mm-num,body.mnav-open .mm-item:nth-child(3
 body.mnav-open .mm-item:nth-child(4) .mm-num,body.mnav-open .mm-item:nth-child(4) .mm-lbl { transition-delay:.75s; }
 body.mnav-open .mm-item:nth-child(5) .mm-num,body.mnav-open .mm-item:nth-child(5) .mm-lbl { transition-delay:.9s; }
 body.mnav-open .mm-item:nth-child(6) .mm-num,body.mnav-open .mm-item:nth-child(6) .mm-lbl { transition-delay:1.05s; }
+body.mnav-open .mm-item:nth-child(7) .mm-num,body.mnav-open .mm-item:nth-child(7) .mm-lbl { transition-delay:1.15s; }
 body.mnav-open .mm-num,body.mnav-open .mm-lbl { opacity:1; }
 .mm-num { font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold); }
 .mm-lbl { font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:#fff; }
 .mm-foot { margin-top:34px;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.4);text-transform:uppercase;opacity:0;transition:opacity .4s ease; }
 body.mnav-open .mm-foot { opacity:1;transition-delay:1.4s; }
+/* con sette voci, sui telefoni bassi il menu si stringe e resta sotto la barra */
+@media (max-height:800px){ #mmenu { padding-top:72px;overflow-y:auto; } .mm-item { padding:10px 0; } .mm-lbl { font-size:26px; } .mm-foot { display:none; } }
+@media (max-height:620px){ #mmenu { justify-content:flex-start; } .mm-item { padding:6px 0; } .mm-lbl { font-size:23px; } }
 
 /* Nascondi controlli video Safari iOS */
 #sv::-webkit-media-controls { display:none !important; }
@@ -939,6 +944,134 @@ footer { background:var(--dark);padding:20px 48px;border-top:.5px solid rgba(255
    colori restano quelli di prima. */
 :root { --gold-t:#7a5f30; --muted-c:#6a6a6a; --muted-s:#7e7e7e; }
 
+/* ── FOTOVOLTAICO (chiaro): il programma sta in /fotovoltaico/app.js e si scarica solo all'uso ── */
+#fotovoltaico { --fv-uso:#B0792A;--fv-rete:#3F83C0;position:relative;background:var(--light);color:var(--text);padding:110px 0 100px;border-top:.5px solid var(--border); }
+.fv-in { max-width:1360px;margin:0 auto;padding:0 48px; }
+.fv-head { display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:end;margin-bottom:38px; }
+#fotovoltaico .slabel { color:var(--gold-t); }
+.fv-head h2 { font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4.6vw,60px);font-weight:300;line-height:1.05; }
+.fv-head h2 em { font-style:italic;color:var(--gold-t); }
+.fv-sub { font-size:13px;color:var(--muted-c);line-height:1.9;max-width:600px;margin-bottom:22px; }
+.fv-form { display:flex;gap:10px;max-width:640px; }
+.fv-form input { flex:1;min-width:0;height:54px;border:1px solid #CFC8BB;border-radius:999px;background:#fff;padding:0 24px;font:400 15px Inter,sans-serif;color:var(--text);cursor:none; }
+.fv-form input::placeholder { color:#8b8578; }
+.fv-form input:focus { outline:none;border-color:var(--gold-t);box-shadow:0 0 0 4px rgba(201,169,110,.22); }
+.fv-go,.fv-chiedi { flex:none;height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--text);color:#fff;font:500 11px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase;cursor:none;transition:background .3s; }
+.fv-go:hover,.fv-chiedi:hover { background:#7a5f30; }
+.fv-alt { display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px; }
+.fv-alt button,.fv-link { border:0;background:none;padding:6px 0;font:400 12.5px Inter,sans-serif;color:var(--gold-t);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:.5px;cursor:none; }
+.fv-esiti { display:flex;flex-wrap:wrap;gap:8px; }
+.fv-esiti:not(:empty) { margin-top:12px; }
+.fv-esito { border:1px solid #CFC8BB;border-radius:999px;background:#fff;padding:11px 18px;font:400 12.5px Inter,sans-serif;color:var(--text);cursor:none;text-align:left; }
+.fv-esito:hover { border-color:var(--gold-t); }
+.fv-msg { min-height:21px;margin-top:10px;font-size:13px;line-height:1.6;color:#4d463a; }
+.fv-msg[data-tipo=ko] { color:#9a3412; }
+.fv-grid { display:grid;grid-template-columns:minmax(0,7fr) minmax(330px,4fr);gap:22px;align-items:stretch; }
+.fv-frame { position:relative;border-radius:18px;overflow:hidden;min-height:560px;background:#F4F1EB;border:.5px solid var(--border);cursor:none;user-select:none;-webkit-user-select:none; }
+.fv-frame:focus-visible { outline:2px solid var(--gold-t);outline-offset:3px; }
+.fv-frame img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.fv-frame canvas { position:absolute;inset:0;width:100%;height:100%;display:none; }
+#fv-et { pointer-events:none; }
+.vivo .fv-frame canvas { display:block; }
+.vivo .fv-frame img { display:none; }
+.fv-frame::after { content:'';position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) 0 0/250% 100%;transition:opacity .3s; }
+.fv-frame.carica::after { opacity:1;animation:fvCar 1.3s linear infinite; }
+@keyframes fvCar { from { background-position:130% 0; } to { background-position:-60% 0; } }
+.fv-dove { position:absolute;left:18px;top:18px;max-width:calc(100% - 120px);padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.92);font-size:12px;color:#3c3424;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none; }
+.fv-invito { position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:none;padding:13px 24px;border-radius:999px;background:rgba(26,26,26,.9);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none; }
+.scegli .fv-invito { display:block; }
+.fv-zoom { position:absolute;right:16px;top:16px;display:none;flex-direction:column;gap:8px; }
+.vivo .fv-zoom { display:flex; }
+.fv-zoom button { width:42px;height:42px;border-radius:50%;border:.5px solid #D8D1C4;background:rgba(255,255,255,.94);font:300 22px/1 Inter,sans-serif;color:#3c3424;cursor:none; }
+.fv-dock { position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:none;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px -14px rgba(60,45,15,.45); }
+.calcolo .fv-dock { display:flex; }
+.fv-dock button { border:0;border-radius:999px;background:none;padding:11px 16px;font:500 11.5px Inter,sans-serif;color:#5b5245;white-space:nowrap;cursor:none; }
+.fv-dock button:hover { background:#F3EEE4; }
+.fv-dock button.on { background:var(--text);color:#fff; }
+#fv-gira { color:var(--gold-t);border-left:1px solid #E6E1D8;border-radius:0 999px 999px 0; }
+.fv-fonte { position:absolute;left:10px;bottom:7px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.72);font-size:9.5px;color:#5f584b; }
+.fv-fonte a { color:inherit;text-decoration:none; }
+.fv-side { border-radius:18px;border:.5px solid var(--border);background:#fff;padding:26px 28px;display:flex;flex-direction:column; }
+.fv-passi { list-style:none;display:flex;flex-direction:column;justify-content:center;flex:1;gap:26px; }
+.fv-passi li { display:grid;grid-template-columns:38px 1fr;gap:14px; }
+.fv-passi b { font:300 34px/1 'Cormorant Garamond',serif;color:var(--gold-t); }
+.fv-passi h4 { font:400 23px/1.15 'Cormorant Garamond',serif;margin-bottom:6px; }
+.fv-passi p { font-size:12.5px;line-height:1.75;color:var(--muted-c); }
+.fv-vivo { display:none; }
+.calcolo .fv-vivo { display:flex;flex-direction:column;flex:1; }
+.calcolo .fv-passi { display:none; }
+.fv-num { display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:.5px solid var(--border);border-radius:14px;overflow:hidden; }
+.fv-num div { background:#fff;padding:14px 16px 13px; }
+.fv-num dt { font-size:11px;color:var(--muted-c); }
+.fv-num dd { margin-top:3px;font:400 31px/1.1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;transition:opacity .25s; }
+.fv-num small { font:400 12px Inter,sans-serif;color:var(--muted-c);margin-left:5px; }
+.attesa .fv-num dd { opacity:.32; }
+.fv-esposta { font-size:12px;line-height:1.6;color:var(--muted-c);margin:12px 0 4px; }
+.fv-r { padding:13px 0 11px;border-top:.5px solid var(--border); }
+.fv-r:first-of-type { margin-top:10px; }
+.fv-r label { display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#3c3424; }
+.fv-r output { font:400 22px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums; }
+.fv-r small { font-size:11px;color:var(--muted-c); }
+.fv-r input[type=range] { width:100%;height:26px;margin-top:4px;-webkit-appearance:none;appearance:none;background:linear-gradient(#D9D2C5,#D9D2C5) center/100% 2px no-repeat;cursor:none; }
+.fv-r input[type=range]::-webkit-slider-thumb { -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold-t);border:4px solid #fff;box-shadow:0 1px 6px rgba(60,45,15,.4); }
+.fv-r input[type=range]::-moz-range-thumb { width:14px;height:14px;border-radius:50%;background:var(--gold-t);border:4px solid #fff;box-shadow:0 1px 6px rgba(60,45,15,.4); }
+.fv-due { display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:13px 0 14px;border-top:.5px solid var(--border); }
+.fv-campo { display:block;font-size:11.5px;color:var(--muted-c); }
+.fv-campo input,.fv-campo select { display:block;width:100%;height:42px;margin-top:6px;border:1px solid #CFC8BB;border-radius:10px;background:#fff;padding:0 12px;font:400 14px Inter,sans-serif;color:var(--text);cursor:none; }
+.fv-azioni { display:flex;gap:18px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;border-top:.5px solid var(--border); }
+.fv-dett { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px; }
+.fv-dett[hidden],.fv-link[hidden],#fotovoltaico [hidden] { display:none; }
+.fv-card { border-radius:18px;border:.5px solid var(--border);background:#fff;padding:24px 26px; }
+.fv-card h3 { font:400 25px/1.15 'Cormorant Garamond',serif; }
+.fv-card > p { font-size:12px;line-height:1.7;color:var(--muted-c);margin:6px 0 14px; }
+.fv-leg { display:flex;gap:18px;font-size:11.5px;color:#4d463a;margin-bottom:10px; }
+.fv-leg i { display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px; }
+#fv-graf { position:relative; }
+.fv-card svg { display:block;width:100%;height:auto;overflow:visible; }
+.fv-card svg text { font:400 10.5px Inter,sans-serif;fill:#6a6356; }
+.fv-card svg text.b { font-weight:500;fill:#2b261c; }
+.fv-mese { outline:none; }
+.fv-mese:hover rect:first-child,.fv-mese:focus-visible rect:first-child { fill:rgba(201,169,110,.16); }
+.fv-tip { position:absolute;top:-6px;transform:translate(-50%,-100%);padding:9px 13px;border-radius:10px;background:#1A1A1A;color:#fff;font-size:11px;line-height:1.6;white-space:nowrap;pointer-events:none;z-index:2; }
+.fv-tip b,.fv-tip span { display:block;font-weight:400; }
+.fv-tip b { font-weight:500;color:var(--gold); }
+.fv-conti div { display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:.5px solid #EDE8DF;font-size:12.5px; }
+.fv-conti dt { color:var(--muted-c); }
+.fv-conti dd { color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums; }
+.fv-conti .tot { border-bottom:0; }
+.fv-conti .tot dt,.fv-conti .tot dd { color:var(--text);font-weight:500; }
+.fv-campi { display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-bottom:12px; }
+.fv-coda { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 60px;align-items:center;margin-top:30px; }
+.fv-nota { font-size:11.5px;line-height:1.8;color:var(--muted-c);max-width:820px; }
+.fv-nota a { color:var(--gold-t); }
+.fv-chiedi { white-space:nowrap; }
+@media(max-width:1180px){ .fv-dett { grid-template-columns:1fr 1fr; } .fv-dett .fv-card:last-child { grid-column:1/-1; } }
+@media(max-width:900px){
+  #fotovoltaico { padding:64px 0 70px; }
+  .fv-in { padding:0 20px; }
+  .fv-head { grid-template-columns:1fr;gap:20px;margin-bottom:22px; }
+  .fv-grid,.fv-dett,.fv-coda { grid-template-columns:minmax(0,1fr); }
+  .fv-dett .fv-card:last-child { grid-column:auto; }
+  .fv-frame { min-height:0;aspect-ratio:4/5; }
+  .fv-side,.fv-card { padding:22px 20px; }
+  .fv-dock { left:10px;right:10px;bottom:30px;transform:none;justify-content:space-between;gap:0; }
+  .fv-dock button { flex:1 1 auto;padding:13px 5px;font-size:11px; }
+  .fv-chiedi { width:100%; }
+}
+@media(max-width:560px){
+  .fv-form { flex-direction:column; }
+  .fv-form input,.fv-campo input,.fv-campo select { font-size:16px; }
+  .fv-form input { flex:none; }
+}
+@media (prefers-reduced-motion:reduce){ .fv-frame.carica::after { animation:none; } }
+.fv-richiamo { position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:26px;align-items:center;max-width:1060px;margin:22px auto 0;padding:24px 32px;border:.5px solid rgba(201,169,110,.4);border-radius:18px;background:linear-gradient(100deg,rgba(201,169,110,.15),rgba(201,169,110,.04) 60%);color:#fff;text-decoration:none;cursor:none;transition:opacity .75s ease,transform .75s ease,border-color .3s,background-color .3s; }
+.fv-richiamo:hover { border-color:var(--gold);background-color:rgba(201,169,110,.08); }
+.fv-richiamo svg { width:52px;height:52px; }
+.fv-ric-t b { display:block;font:300 29px/1.15 'Cormorant Garamond',serif; }
+.fv-ric-t span { display:block;margin-top:6px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.62); }
+.fv-ric-go { border-radius:999px;background:var(--gold);color:#0A0A0A;padding:15px 24px;font-size:11px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap; }
+.fv-ric-go i { font-style:normal; }
+@media(max-width:700px){ .fv-richiamo { grid-template-columns:42px minmax(0,1fr);gap:16px;padding:20px; } .fv-richiamo svg { width:42px;height:42px; } .fv-ric-t b { font-size:25px; } .fv-ric-go { grid-column:1/-1;text-align:center; } }
 /* oro come testo su fondo chiaro */
 #documenti .slabel,.doc-num,.doc-tag,#arredo .slabel,#stats .slabel,#recensioni .slabel,
 #esterni .slabel,#chi .slabel,.ct-label,.ct-flabel,.proc-num,.chi-link,#stats .stat-l,
@@ -1039,9 +1172,10 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible {
   <a class="mm-item" href="#render-gallery"><span class="mm-ln"></span><span class="mm-num">01</span><span class="mm-lbl">Lavori</span></a>
   <a class="mm-item" href="#lidar-section"><span class="mm-ln"></span><span class="mm-num">02</span><span class="mm-lbl">Tecnologia</span></a>
   <a class="mm-item" href="#documenti"><span class="mm-ln"></span><span class="mm-num">03</span><span class="mm-lbl">Servizi</span></a>
-  <a class="mm-item" href="/preventivo"><span class="mm-ln"></span><span class="mm-num">04</span><span class="mm-lbl">Preventivo</span></a>
-  <a class="mm-item" href="/faq"><span class="mm-ln"></span><span class="mm-num">05</span><span class="mm-lbl">FAQ</span></a>
-  <button type="button" class="mm-item" id="mmenu-cta"><span class="mm-ln"></span><span class="mm-num">06</span><span class="mm-lbl">Parlaci del progetto</span></button>
+  <a class="mm-item" href="#fotovoltaico"><span class="mm-ln"></span><span class="mm-num">04</span><span class="mm-lbl">Fotovoltaico</span></a>
+  <a class="mm-item" href="/preventivo"><span class="mm-ln"></span><span class="mm-num">05</span><span class="mm-lbl">Preventivo</span></a>
+  <a class="mm-item" href="/faq"><span class="mm-ln"></span><span class="mm-num">06</span><span class="mm-lbl">FAQ</span></a>
+  <button type="button" class="mm-item" id="mmenu-cta"><span class="mm-ln"></span><span class="mm-num">07</span><span class="mm-lbl">Parlaci del progetto</span></button>
 
   <div id="mm-acc">
     <span class="mm-ln"></span>
@@ -1272,6 +1406,11 @@ ancora non esiste.</p>
     </div>
   </div>
 
+  <a class="fv-richiamo rev" href="#fotovoltaico">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#C9A96E" stroke-width="1.2" aria-hidden="true"><path d="M8 37 17 20h23l-9 17Z"/><path d="M12.5 28.5h23M24.5 20l-9 17M32 20l-9 17" opacity=".6"/><circle cx="37" cy="9" r="4"/><path d="M37 1.5v1.5M44.5 9H43M42.3 3.700l-1.100 1.100M31.7 3.700l1.100 1.100" opacity=".6"/></svg>
+    <span class="fv-ric-t"><b>Quanto rende il tuo tetto?</b><span>Scrivi l&rsquo;indirizzo: vedi la casa in 3D con i pannelli, l&rsquo;energia che producono e gli anni di rientro.</span></span>
+    <span class="fv-ric-go">Prova gratis <i>&#8595;</i></span>
+  </a>
   <div id="sv-hint" class="rev">
     <p>Continua a scorrere per scoprirli uno a uno</p>
     <div id="sv-line"><i></i></div>
@@ -2540,6 +2679,93 @@ ancora non esiste.</p>
   </div>
 </section>
 
+<!-- ══ FOTOVOLTAICO ══ -->
+<section id="fotovoltaico" data-theme="light">
+  <div class="fv-in">
+    <div class="fv-head">
+      <div>
+        <p class="slabel rev">Fotovoltaico</p>
+        <h2 class="rev">Quanto rende<br><em>il tuo tetto</em>.</h2>
+      </div>
+      <div class="rev">
+        <p class="fv-sub">Scrivi l&rsquo;indirizzo: ricostruiamo la casa in 3D, mettiamo i pannelli sulla falda giusta e calcoliamo quanta energia producono, quanto risparmi e in quanti anni rientri della spesa. Gratis, senza registrarti.</p>
+        <form class="fv-form" id="fv-form" role="search" novalidate>
+          <label class="sr-only" for="fv-q">Indirizzo della casa</label>
+          <input id="fv-q" type="text" name="indirizzo" placeholder="Via, civico e comune" autocomplete="street-address" maxlength="160" enterkeyhint="search">
+          <button class="fv-go" type="submit">Trova la casa</button>
+        </form>
+        <div class="fv-esiti" id="fv-esiti"></div>
+        <p class="fv-alt"><button type="button" id="fv-qui">Usa la mia posizione</button><button type="button" id="fv-es">Guarda un esempio</button></p>
+        <p class="fv-msg" id="fv-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="fv-grid">
+      <div class="fv-frame" id="fv-frame" aria-label="Casa in 3D con i pannelli. Frecce per girare, più e meno per avvicinarsi.">
+        <img src="/img/fotovoltaico-esempio.webp" width="1200" height="860" loading="lazy" decoding="async" alt="Esempio: una casa in 3D con i pannelli fotovoltaici sulla falda a sud">
+        <canvas id="fv-gl"></canvas><canvas id="fv-et" aria-hidden="true"></canvas>
+        <p class="fv-dove" id="fv-dove">Esempio</p>
+        <p class="fv-invito" aria-hidden="true">Tocca la tua casa</p>
+        <div class="fv-zoom"><button type="button" id="fv-piu" aria-label="Avvicina">+</button><button type="button" id="fv-meno" aria-label="Allontana">&minus;</button></div>
+        <div class="fv-dock" role="group" aria-label="Forma del tetto">
+          <button type="button" data-tetto="falde" aria-pressed="true">Due falde</button><button type="button" data-tetto="padiglione" aria-pressed="false">Padiglione</button><button type="button" data-tetto="una" aria-pressed="false">Una falda</button><button type="button" data-tetto="piano" aria-pressed="false">Piano</button><button type="button" id="fv-gira" aria-label="Gira il tetto di un quarto di giro">Gira</button>
+        </div>
+        <p class="fv-fonte">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &middot; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &middot; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></p>
+      </div>
+
+      <div class="fv-side" id="fv-side">
+        <ol class="fv-passi">
+          <li><b>1</b><div><h4>Trova la casa</h4><p>Cerca l&rsquo;indirizzo e tocca il tuo tetto sulla mappa in 3D, se il civico non c&rsquo;&egrave;.</p></div></li>
+          <li><b>2</b><div><h4>Scegli il tetto</h4><p>Due falde, padiglione o piano, con la sua pendenza. I pannelli si dispongono da soli, dalla falda meglio esposta.</p></div></li>
+          <li><b>3</b><div><h4>Leggi i numeri</h4><p>Energia mese per mese dal simulatore della Commissione Europea, schema elettrico di massima e anni di rientro.</p></div></li>
+        </ol>
+        <div class="fv-vivo">
+          <dl class="fv-num">
+            <div><dt>Energia all&rsquo;anno</dt><dd><span id="fv-kwh">&mdash;</span><small>kWh</small></dd></div>
+            <div><dt>Potenza</dt><dd><span id="fv-kwp">&mdash;</span><small>kWp</small></dd></div>
+            <div><dt>Risparmio all&rsquo;anno</dt><dd><span id="fv-ris">&mdash;</span><small>&euro;</small></dd></div>
+            <div><dt>Rientro della spesa</dt><dd><span id="fv-ann">&mdash;</span><small>anni</small></dd></div>
+          </dl>
+          <p class="fv-esposta" id="fv-esposta"></p>
+          <div class="fv-r"><label for="fv-n"><span>Pannelli <small id="fv-n-max"></small></span><output id="fv-n-v" for="fv-n">12</output></label><input type="range" id="fv-n" min="1" max="20" value="12"></div>
+          <div class="fv-r" id="fv-r-incl"><label for="fv-incl"><span>Pendenza del tetto</span><output id="fv-incl-v" for="fv-incl">18&deg;</output></label><input type="range" id="fv-incl" min="5" max="45" value="18"></div>
+          <div class="fv-due">
+            <label class="fv-campo">Consumi all&rsquo;anno, kWh<input id="fv-cons" type="text" inputmode="numeric" value="3500"></label>
+            <label class="fv-campo">Batteria<select id="fv-batt"><option value="0">Senza</option><option value="5">5 kWh</option><option value="10">10 kWh</option><option value="15">15 kWh</option></select></label>
+          </div>
+          <p class="fv-azioni"><button type="button" class="fv-link" id="fv-cambia">Cambia casa</button><button type="button" class="fv-link" id="fv-riprova" hidden>Riprova</button></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fv-dett" id="fv-dett" hidden>
+      <div class="fv-card">
+        <h3>Mese per mese</h3><p id="fv-copre"></p>
+        <div class="fv-leg"><span><i style="background:var(--fv-uso)"></i>Usata in casa</span><span><i style="background:var(--fv-rete)"></i>Ceduta alla rete</span></div>
+        <div id="fv-graf"></div>
+      </div>
+      <div class="fv-card">
+        <h3>Schema elettrico</h3><p>Di massima, per capire come &egrave; fatto l&rsquo;impianto. Non &egrave; un progetto.</p>
+        <div id="fv-schema"></div>
+      </div>
+      <div class="fv-card">
+        <h3>I conti</h3><p>Cambia i valori con quelli della tua bolletta e del tuo preventivo.</p>
+        <div class="fv-campi">
+          <label class="fv-campo">Costo dell&rsquo;impianto, &euro;<input id="fv-costo" type="text" inputmode="numeric"></label>
+          <label class="fv-campo">Detrazione<select id="fv-detr"><option value="50">50%, prima casa</option><option value="36">36%, altri immobili</option><option value="30">30%</option><option value="0">Nessuna</option></select></label>
+          <label class="fv-campo">Energia comprata, &euro;/kWh<input id="fv-prezzo" type="text" inputmode="decimal" value="0,30"></label>
+          <label class="fv-campo">Energia venduta, &euro;/kWh<input id="fv-vend" type="text" inputmode="decimal" value="0,05"></label>
+        </div>
+        <dl class="fv-conti" id="fv-conti"></dl>
+      </div>
+    </div>
+
+    <div class="fv-coda">
+      <p class="fv-nota">&Egrave; una stima, non un preventivo. Le misure vengono dalla mappa; forma e pendenza del tetto le scegli tu. Non conta camini, abbaini e ombre di alberi e palazzi: per quelle c&rsquo;&egrave; lo <a href="/sole/">studio del sole</a>. Produzione da PVGIS 5.3 (Commissione Europea, JRC) con il 14% di perdite. Detrazioni in vigore nel 2026: per le spese del 2027 fa fede la legge di bilancio. Progetto e dichiarazione di conformit&agrave; spettano a un tecnico abilitato (D.M. 37/2008). <a href="/privacy#fotovoltaico">Come trattiamo l&rsquo;indirizzo</a>.</p>
+      <button type="button" class="fv-chiedi" id="fv-chiedi">Chiedi uno studio preciso</button>
+    </div>
+  </div>
+</section>
 <!-- ══ ILLUMINOTECNICA ══ -->
 <section id="illumino">
   <div class="ill-head">
@@ -3400,6 +3626,19 @@ document.querySelectorAll('.sv-card').forEach(c=>{
   giornata();misura();
 })();
 
+// ── FOTOVOLTAICO: il programma (fotovoltaico/app.js, 3D e conti) si scarica solo quando qualcuno lo usa
+(function(){
+  const form=document.getElementById('fv-form');if(!form)return;
+  const q=document.getElementById('fv-q'),msg=document.getElementById('fv-msg');let mod=null;
+  const carica=()=>mod||(mod=import('/fotovoltaico/app.js?v=1').catch(e=>{mod=null;throw e;}));
+  const parti=(cosa,dato)=>{msg.dataset.tipo='';msg.textContent='Un momento…';carica().then(m=>m.avvia(cosa,dato)).catch(()=>{msg.dataset.tipo='ko';msg.textContent='Non riesco ad aprire il programma. Controlla la connessione e riprova.';});};
+  form.addEventListener('submit',e=>{e.preventDefault();q.blur();parti('cerca',q.value);});
+  q.addEventListener('focus',()=>{carica().catch(()=>{});},{once:true});
+  document.getElementById('fv-qui').addEventListener('click',()=>parti('qui'));
+  document.getElementById('fv-es').addEventListener('click',()=>parti('esempio'));
+  // prima del calcolo il pulsante in fondo porta solo ai contatti; poi app.js compila anche il messaggio
+  document.getElementById('fv-chiedi').addEventListener('click',()=>{if(!document.getElementById('fotovoltaico').classList.contains('calcolo'))document.getElementById('ct-form').scrollIntoView({behavior:'smooth',block:'center'});});
+})();
 // ── SITO DEDICATO: pin, dispositivi che entrano, mini-sito che scorre negli schermi
 (function(){
   const wrap=document.getElementById('sd-wrap');if(!wrap)return;

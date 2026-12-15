@@ -892,6 +892,41 @@ posti — piede delle pagine, informativa, JSON-LD (`legalName`, `vatID`,
 
 ---
 
+## Fotovoltaico — sezione `#fotovoltaico` della home (15 dicembre 2026)
+
+Chiesta da Matteo dopo un reel in cui Claude progetta l'impianto di casa partendo
+dall'indirizzo. Qui lo fa il sito, per chiunque, senza intelligenza artificiale e
+senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
+
+- **Come funziona**: indirizzo (o posizione, o coordinate incollate) → quartiere in 3D
+  dalle sagome di OpenStreetMap → si tocca la casa → tetto a due falde, padiglione,
+  una falda o piano, pendenza, pannelli da 450 W disposti da soli dalla falda meglio
+  esposta → kWh mese per mese da **PVGIS 5.3**, quota usata in casa, schema elettrico
+  di massima, spesa, detrazione, anni di rientro.
+- **File**: `fotovoltaico/app.js` (WebGL2 a mano, circa 70 KB, caricato con `import()` solo
+  all'uso), `worker/fotovoltaico.js` (tre rotte POST sotto `/api/fotovoltaico/`),
+  `img/fotovoltaico-esempio.webp` (immagine d'apertura: si rifà con `scatto()` di `app.js`).
+- **Perché passa dal Worker**: PVGIS non ha CORS, e così Photon, Nominatim, OpenFreeMap e
+  PVGIS non vedono l'IP dei visitatori: niente consenso da chiedere, a differenza di
+  `/sole/`. Sono POST perché l'indirizzo cercato non finisca nei registri. Le coordinate
+  verso PVGIS sono arrotondate a tre decimali (circa 100 m). Descritto in privacy,
+  voce `#fotovoltaico`: **se cambia un servizio, cambiare anche lì**.
+- **Valori da tenere aggiornati** (blocco `IPOTESI` in `app.js`, più i `value` dei campi e le
+  voci della detrazione in `index.html`, e la nota in fondo alla sezione): energia
+  comprata 0,30 €/kWh (prudente: ARERA dà 43,43 cent tutto compreso ai vulnerabili nel
+  IV trimestre 2026), venduta 0,05 (minimo garantito GSE 2026 47,5 €/MWh), impianto
+  2.500 € + 1.250 €/kWp, batteria 700 €/kWh. **Detrazione: 50% prima casa e 36% altri
+  immobili valgono per le spese 2026; dal 1° gennaio 2027, senza la nuova legge di
+  bilancio, scendono a 36% e 30%. Da ricontrollare a gennaio.**
+- **Limiti detti in pagina**: forma e pendenza del tetto le sceglie chi usa; niente camini,
+  abbaini e ombre vicine; non è un progetto (D.M. 37/2008).
+- **Foto aeree scartate**: il WMS del Geoportale Nazionale (ortofoto AGEA 2012) risponde ed
+  è libero da chiavi, ma i documenti regionali sulle stesse foto vietano l'uso commerciale.
+  Google Earth e simili richiedono una chiave a pagamento.
+- **Civici mancanti**: OpenStreetMap in Italia ne ha pochi. Se il civico non c'è la ricerca
+  trova la via e si tocca la casa sulla mappa: è previsto, non è un guasto.
+
+---
 ## Demo per pizzerie — `/pizza/` (20 novembre 2026, menu vero dal 23 novembre)
 
 Prova reale per un cliente pizzeria (**Il Presidente, Via Milazzo**), **non è un
