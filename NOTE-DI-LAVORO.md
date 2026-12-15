@@ -556,8 +556,11 @@ browser con gltf-transform (`script/glb_per_sito.html` nella cartella del proget
 (-18,21; 0; -14,62) m, così `allineamento.json` vale ancora; si semplificano solo gli oggetti densi, perché
 semplificando tutto si bucano i pavimenti. Tagli del visore: 2,2 m piano terra, 5,4 m piano camere.
 Solo prospetti interni, senza esterni e senza scritte nei disegni; scala nella pietra del pavimento del piano terra.
-Non aggiornati: il tour 360 (panorami di novembre, detto in pagina), le tavole P01-P06 e i prezzi, fermi al preventivo
-del 31 ottobre. Da decidere col cliente: il bagno della camera nei render è in travertino, nel preventivo in gres grigio.
+Non aggiornati: il tour 360 (panorami di novembre, detto in pagina) e le tavole P01-P06. Da decidere col cliente: il bagno della camera nei render è in travertino, nel preventivo in gres grigio.
+**Preventivo del 15 dicembre 2026** (sostituisce quello del 31 ottobre): 175.340 + IVA con il gres semplice, 180.910 con il gres
+scelto dai clienti. Cucina B.1 a 42.000, divano B.3 tolto (il codice resta vuoto), nuove B.7 veranda ed E.12 luci, varianti F.10-F.16.
+Le voci stanno in `preventivo/voci.js` nella cartella del progetto sul PC: da lì escono il PDF (`preventivo.html` + `crea_pdf.ps1`) e
+l'array `G` della pagina. Nel calcolatore F.15 e F.16 sono in alternativa e la F.14 accende la F.13.
 
 **Progetto Mario** (23 novembre 2026) → `/area-mr26`, codice **`Mario26`** (i codici
 sono senza maiuscole: va bene anche `mario26`). Pagina: copertina sul soggiorno, modello 3D in pagina,
