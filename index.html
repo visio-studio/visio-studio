@@ -3216,6 +3216,13 @@ ancora non esiste.</p>
     removeEventListener('touchmove',suTocco,{passive:false});
     html.style.overflow=scorrevaGia; body.style.overflow='';
     scrollTo(0,0);                                 // si riparte sempre dall'inizio
+    if(location.hash==='#fotovoltaico'){           // tranne per il link diretto al calcolo
+      const fv=document.getElementById('fotovoltaico');
+      let mosso=false;
+      const vai=()=>{ if(fv&&!mosso) fv.scrollIntoView({behavior:'instant',block:'start'}); };
+      ['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{ mosso=true; },{once:true,passive:true}));
+      vai(); [300,900,1800].forEach(ms=>setTimeout(vai,ms));   // le immagini sopra possono ancora spostarla
+    }
     if(prog) prog.style.width='100%';
     l.style.opacity='0';
     setTimeout(()=>{ l.style.display='none'; },800);
