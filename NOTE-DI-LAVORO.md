@@ -903,11 +903,15 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
   una falda o piano, pendenza, pannelli da 450 W disposti da soli dalla falda meglio
   esposta → kWh mese per mese da **PVGIS 5.3**, quota usata in casa, schema elettrico
   di massima, spesa, detrazione, anni di rientro.
-- **File**: `fotovoltaico/app.js` (WebGL2 a mano, circa 70 KB, caricato con `import()` solo
-  all'uso), `worker/fotovoltaico.js` (tre rotte POST sotto `/api/fotovoltaico/`),
-  `img/fotovoltaico-esempio.webp` (immagine d'apertura: si rifà con `scatto()` di `app.js`).
-- **Perché passa dal Worker**: PVGIS non ha CORS, e così Photon, Nominatim, OpenFreeMap e
-  PVGIS non vedono l'IP dei visitatori: niente consenso da chiedere, a differenza di
+- **File**: `fotovoltaico/app.js` (WebGL2 a mano, circa 90 KB, caricato con `import()` solo
+  all'uso), `worker/fotovoltaico.js` (quattro rotte POST sotto `/api/fotovoltaico/`:
+  `cerca`, `mappa`, `foto`, `resa`), `worker/comuni.js` (codici catastali dei comuni, da
+  ISTAT SITUAS al 15/12/2026: servono per interrogare ANNCSU),
+  `img/fotovoltaico-scuola.webp` (immagine d'apertura: si rifà con `scatto()` di `app.js`).
+  L'esempio è una scuola pubblica di Nettuno (`ESEMPIO` in `app.js`); se le mappe non
+  rispondono si apre una casa inventata.
+- **Perché passa dal Worker**: PVGIS non ha CORS, e così Photon, Nominatim, OpenFreeMap,
+  ANNCSU, i servizi delle foto aeree e PVGIS non vedono l'IP dei visitatori: niente consenso da chiedere, a differenza di
   `/sole/`. Sono POST perché l'indirizzo cercato non finisca nei registri. Le coordinate
   verso PVGIS sono arrotondate a tre decimali (circa 100 m). Descritto in privacy,
   voce `#fotovoltaico`: **se cambia un servizio, cambiare anche lì**.
@@ -920,11 +924,29 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
   bilancio, scendono a 36% e 30%. Da ricontrollare a gennaio.**
 - **Limiti detti in pagina**: forma e pendenza del tetto le sceglie chi usa; niente camini,
   abbaini e ombre vicine; non è un progetto (D.M. 37/2008).
-- **Foto aeree scartate**: il WMS del Geoportale Nazionale (ortofoto AGEA 2012) risponde ed
-  è libero da chiavi, ma i documenti regionali sulle stesse foto vietano l'uso commerciale.
-  Google Earth e simili richiedono una chiave a pagamento.
-- **Civici mancanti**: OpenStreetMap in Italia ne ha pochi. Se il civico non c'è la ricerca
-  trova la via e si tocca la casa sulla mappa: è previsto, non è un guasto.
+- **Vista realistica** (aggiunta il 15/12/2026 su richiesta): la foto aerea è stesa dall'alto
+  su terreno e tetti delle sagome 3D; i muri restano di un intonaco indicativo, perché dall'alto
+  non si vedono. Pulsante «Togli la foto». Fonti, sempre citate accanto alla vista:
+  - **Lazio**: ortofoto AGEA 2023 a 20 cm, WMS `geoportale.regione.lazio.it/geoserver/ows`,
+    strato `geonode:2023_AGEA_25833_COG`. La scheda dice «Creative Commons» (senza precisare la
+    variante), nessun vincolo d'accesso. **Non mandare più di quattro richieste insieme**: con quattro
+    risponde in 3 secondi, con otto in 30. Non usare `bgcolor` (colora le foto di rosa); fuori
+    regione torna bianco puro, e lì `app.js` richiede la foto nazionale (`naz:true`).
+  - **Altre regioni**: ortofoto AGEA 2012 a 50 cm, WMS del Geoportale Nazionale
+    (`wms.pcn.minambiente.it`). Scheda del Ministero: accesso pubblico senza limitazioni, «citare
+    sempre la fonte»; alcuni documenti regionali sulle stesse foto parlano di uso non commerciale
+    (qui il calcolo è gratuito e non vende nulla). Il 15/12/2026 il servizio è andato giù durante le
+    prove («Unable to access file»): in quel caso resta la mappa disegnata, con «Riprova la foto».
+  - Foto e sagome di OpenStreetMap non combaciano al metro: `combacia()` sposta la foto fino a
+    4,5 m cercando i bordi dei tetti. `indovinaTetto()` propone falde o piano dal colore.
+- **Google**: le Photorealistic 3D Tiles e le tessere satellitari non sono disponibili per chi ha
+  l'account nello Spazio economico europeo. Si potrebbe usare «3D Maps» di Maps JavaScript API
+  (`Map3DElement`): serve una chiave intestata allo studio; 5.000 aperture gratuite al mese, poi
+  7 $ ogni mille (listino di dicembre 2026). Edifici 3D veri solo in alcune aree. Non attivato.
+- **Civici mancanti**: OpenStreetMap in Italia ne ha pochi, quindi il Worker chiede anche
+  all'archivio ufficiale **ANNCSU** (Agenzia delle Entrate e ISTAT, dati aperti). Se il numero non
+  c'è nemmeno lì (via Cagliari 90 ad Aprilia: ci sono 1–63 e 352) la posizione si stima dai numeri
+  vicini, la pagina lo dice, scrive sulla mappa gli altri civici e si tocca la casa.
 
 ---
 ## Demo per pizzerie — `/pizza/` (20 novembre 2026, menu vero dal 23 novembre)

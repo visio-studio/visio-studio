@@ -4,15 +4,20 @@
    PVGIS non accetta chiamate dirette dalle pagine web, e cosi' i servizi esterni
    non ricevono l'indirizzo IP del visitatore (niente consenso da chiedere).
 
-     POST /api/fotovoltaico/cerca  {q}                          indirizzo -> luoghi (Photon, riserva Nominatim)
+     POST /api/fotovoltaico/cerca  {q}                          indirizzo -> luoghi (Photon, riserva Nominatim; il civico
+                                                                che manca si chiede all'archivio ufficiale ANNCSU)
      POST /api/fotovoltaico/mappa  {x,y}                        tessera vettoriale z14 (OpenFreeMap, dati OpenStreetMap)
+     POST /api/fotovoltaico/foto   {z,x,y,naz}                  foto aerea, z 15 o 17 (Regione Lazio AGEA 2023, altrove o con
+                                                                naz=true Geoportale Nazionale AGEA 2012)
      POST /api/fotovoltaico/resa   {lat,lon,inclinazione,aspetto}  kWh per 1 kWp (PVGIS 5.3, Commissione Europea)
 
    Sono POST perche' indirizzo e coordinate restino fuori dagli indirizzi delle
    pagine e quindi dai registri. Non si salva nulla di chi cerca: in memoria
-   temporanea (cache) vanno solo tessere e rese, legate a un luogo arrotondato
+   temporanea (cache) vanno solo tessere, foto e rese, legate a un luogo arrotondato
    a circa 100 metri e mai a una persona. Nessuna chiave, nessun costo.
 --------------------------------------------------------------------------- */
+import { COMUNI } from './comuni.js';
+
 const ORIGINI = /^https:\/\/([a-z0-9-]+\.)?visiorender\.it$/;
 const AGENTE = 'studio-fotovoltaico/1.0';
 const ZOOM = 14;
@@ -32,7 +37,7 @@ function troppe(ip) {
   if (giri.size > 5000) giri.clear();
   const g = giri.get(ip);
   if (!g || g.ora !== ora) { giri.set(ip, { ora, n: 1 }); return false; }
-  return ++g.n > 90;
+  return ++g.n > 200;
 }
 
 export async function gestisciFotovoltaico(request, ctx) {
@@ -49,8 +54,9 @@ export async function gestisciFotovoltaico(request, ctx) {
 
   try {
     switch (new URL(request.url).pathname.split('/').pop()) {
-      case 'cerca': return await cerca(d);
+      case 'cerca': return await cerca(d, ctx);
       case 'mappa': return await mappa(d, ctx);
+      case 'foto': return await foto(d, ctx);
       case 'resa': return await resa(d, ctx);
       default: return json({ ok: false, errore: 'non trovato' }, 404);
     }
@@ -76,7 +82,7 @@ async function conPhoton(q) {
     const casa = p.type === 'house' && !!p.housenumber && !!p.street;
     const via = p.type === 'street' ? p.name : casa ? p.street : p.name || p.street;
     const comune = p.city || (p.type === 'city' ? p.name : p.locality) || '';
-    return { lat, lon, comune, civico: casa ? p.housenumber : '', tipo: casa ? 'civico' : p.type === 'street' ? 'via' : p.type === 'house' ? 'punto' : 'luogo',
+    return { lat, lon, via, comune, zona: p.county || '', civico: casa ? p.housenumber : '', tipo: casa ? 'civico' : p.type === 'street' ? 'via' : p.type === 'house' ? 'punto' : 'luogo',
       nome: nomeDi(via, casa ? p.housenumber : '', p.city || (p.type === 'city' ? '' : p.locality), p.county) };
   });
 }
@@ -86,28 +92,103 @@ async function conNominatim(q) {
   return (await r.json()).map(v => {
     const a = v.address || {}, com = a.city || a.town || a.village || a.municipality || '';
     const via = a.road || v.name;
-    return { lat: +v.lat, lon: +v.lon, comune: com, civico: a.house_number || '', tipo: a.house_number ? 'civico' : a.road ? 'via' : 'luogo', nome: nomeDi(via, a.house_number, com, a.county) };
+    return { lat: +v.lat, lon: +v.lon, via, comune: com, zona: a.county || '', civico: a.house_number || '', tipo: a.house_number ? 'civico' : a.road ? 'via' : 'luogo', nome: nomeDi(via, a.house_number, com, a.county) };
   });
 }
-async function cerca(d) {
+/* ---------- civici ufficiali: ANNCSU, archivio di Agenzia delle Entrate e ISTAT ---------- */
+let codici = null;
+function codiceComune(nome, zona) {
+  if (!codici) { codici = new Map(); for (const v of COMUNI.split('|')) codici.set(v.slice(4), v.slice(0, 4)); }
+  const n = piatto(nome), alias = { 'reggio emilia': 'reggio nell emilia', 'reggio calabria': 'reggio di calabria' }[n];
+  return codici.get(n) || codici.get(alias) || codici.get(n + '/' + piatto(zona)) || '';
+}
+async function anncsu(parametri) {
+  const r = await chiedi('https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/querydata.php?' + new URLSearchParams(parametri), 6000);
+  if (r.status === 404) return [];            // cosi' risponde quando non trova nulla
+  if (!r.ok) throw new Error('anncsu ' + r.status);
+  const j = await r.json(); return (j.result && j.result.records) || [];
+}
+const gradi = s => parseFloat(String(s).replace(',', '.'));
+// tutti i civici di una strada: l'archivio risponde per prefisso, quindi bastano nove domande (poi restano in memoria)
+async function civiciDi(id, ctx) {
+  const r = await conMemoria('civici/' + id, 30 * GIORNO, ctx, async () => {
+    const g = await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9].map(p => anncsu({ resource: 'accessi', progressivoodonimo: id, accesso: p })));
+    return json(g.flat().map(a => [+a.Civico, gradi(a.CoordY), gradi(a.CoordX)]).filter(a => a[0] > 0 && inItalia(a[1], a[2])));
+  });
+  return r.json();
+}
+// il civico non c'e': se ne stima il posto dai numeri piu' vicini della stessa strada (retta numero -> posizione)
+function stima(l, n, v) {
+  l = l.filter(a => Math.hypot((a[1] - v.lat) * 111, (a[2] - v.lon) * 83) < 12).sort((a, b) => Math.abs(a[0] - n) - Math.abs(b[0] - n)).slice(0, 24);
+  if (l.length < 3 || Math.abs(l[0][0] - n) > 40) return null;
+  const m = i => l.reduce((s, a) => s + a[i], 0) / l.length, mx = m(0), q = l.reduce((s, a) => s + (a[0] - mx) ** 2, 0); if (q < 4) return { lat: l[0][1], lon: l[0][2] };
+  const su = i => m(i) + l.reduce((s, a) => s + (a[0] - mx) * (a[i] - m(i)), 0) / q * (n - mx), lat = su(1), lon = su(2);
+  return Math.hypot((lat - l[0][1]) * 111000, (lon - l[0][2]) * 83000) < 400 ? { lat, lon } : { lat: l[0][1], lon: l[0][2] };
+}
+async function conAnncsu(v, civico, ctx) {
+  const cod = codiceComune(v.comune, v.zona); if (!cod || !v.via) return [];
+  const parole = piatto(v.via).split(' ').filter(p => p.length > 2), lunga = parole.slice(1).sort((a, b) => b.length - a.length)[0] || parole[0]; if (!lunga) return [];
+  const vie = (await anncsu({ resource: 'odonimi', codicecomune: cod, denominazione: lunga.toUpperCase() }))
+    .map(o => ({ id: o.Progressivo_nazionale, n: piatto(o.DUG + ' ' + o.DUF) })).filter(o => { const w = o.n.split(' '); return parole.every(p => w.includes(p)); })
+    .sort((a, b) => a.n.length - b.n.length).slice(0, 3);
+  const [, num, lettera] = civico.match(/^(\d+)(.*)$/);
+  const gruppi = await Promise.all(vie.map(o => anncsu({ resource: 'accessi', progressivoodonimo: o.id, accesso: num }).catch(() => [])));
+  const buoni = [];
+  for (const a of gruppi.flat()) {
+    if (String(a.Civico) !== num) continue;
+    const lat = gradi(a.CoordY), lon = gradi(a.CoordX), esp = pulito(a.Esponente);
+    if (!inItalia(lat, lon) || Math.hypot((lat - v.lat) * 111, (lon - v.lon) * 83) > 12) continue;
+    buoni.push({ lat, lon, esp, comune: v.comune, civico, tipo: 'civico', ufficiale: true, nome: nomeDi(v.via, civico, v.comune, v.zona) });
+  }
+  if (!buoni.length && vie.length) {
+    const tutti = await civiciDi(vie[0].id, ctx).catch(() => []); if (!tutti.length) return [];
+    const p = stima(tutti, +num, v) || { lat: v.lat, lon: v.lon }, visti = new Set();
+    // gli altri numeri della via, da scrivere sulla mappa: aiutano a ritrovare la casa
+    const numeri = tutti.filter(a => Math.hypot((a[1] - p.lat) * 111000, (a[2] - p.lon) * 83000) < 450 && !visti.has(a.join()) && visti.add(a.join())).slice(0, 150);
+    return [{ ...p, numeri, stimato: true, comune: v.comune, civico: '', tipo: 'via', nome: nomeDi(v.via, '', v.comune, v.zona) }];
+  }
+  const precisi = buoni.filter(b => b.esp === lettera), l = precisi.length ? precisi : buoni;
+  return l.filter((b, i) => l.findIndex(c => Math.hypot((b.lat - c.lat) * 111000, (b.lon - c.lon) * 83000) < 60) === i);   // stesso civico ripetuto
+}
+const sciolto = s => piatto(s).split(' ').filter(p => !/^(nell|nel|nella|di|del|della|dell|dei|sul|sulla|in)$/.test(p)).join(' ');
+const GENERICHE = new Set('via viale vicolo corso piazza piazzale piazzetta largo strada contrada localita borgo lungomare salita vico traversa circonvallazione dei del della delle degli dello dell san santa santo sant'.split(' '));
+async function cerca(d, ctx) {
   const q = String(d.q || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
   if (q.length < 4) return json({ ok: false, errore: 'scrivi via e comune' }, 400);
-  let l = [];
-  try { l = await conPhoton(q); } catch { /* si prova l'altro */ }
-  if (!l.length) l = await conNominatim(q);
-  l = l.filter(v => inItalia(v.lat, v.lon) && v.nome);
-  // se chi cerca ha scritto il comune, gli omonimi degli altri comuni (stessa provincia) non servono
-  const qq = ' ' + piatto(q) + ' ', suoi = l.filter(v => v.comune && qq.includes(' ' + piatto(v.comune) + ' '));
-  if (suoi.length) l = suoi;
-  const n = civicoDi(q);
-  const esatti = n ? l.filter(v => v.tipo === 'civico' && pulito(v.civico) === n) : [];
+  const n = civicoDi(q), qq = ' ' + sciolto(q) + ' ', parole = qq.trim().split(' ');
+  // dove comincia, nel testo scritto, il nome del comune (-1 se non c'e') e quello della via
+  const doveComune = v => { const c = sciolto(v.comune), i = c ? qq.lastIndexOf(' ' + c + ' ') : -1; return i < 0 ? -1 : qq.slice(0, i + 1).split(' ').length - 2; };
+  const doveVia = v => { const i = piatto(v.via).split(' ').filter(p => p.length > 2 && !GENERICHE.has(p)).map(p => parole.indexOf(p)).filter(i => i >= 0); return i.length ? Math.min(...i) : -1; };
+  const trova = async testo => {
+    let l = [];
+    try { l = await conPhoton(testo); } catch { /* si prova l'altro */ }
+    if (!l.length) l = await conNominatim(testo);
+    l = l.filter(v => inItalia(v.lat, v.lon) && v.nome);
+    // se chi cerca ha scritto il comune, gli omonimi degli altri comuni (stessa provincia) non servono
+    // e nemmeno le altre vie dello stesso comune con lo stesso civico: almeno una parola del nome deve tornare,
+    // e prima del comune ("Via Roma, Latina" non e' "Via Latina, Roma")
+    l = l.filter(v => { if (v.tipo === 'luogo' || !v.via) return true; const a = doveVia(v), b = doveComune(v); return a >= 0 && (b < 0 || a < b); });
+    const suoi = l.filter(v => doveComune(v) >= 0); return suoi.length ? suoi : l;
+  };
+  let l = await trova(q);
+  if (n && !l.some(v => v.tipo === 'via' || v.tipo === 'civico')) {          // solo civici di altre vie: si cerca la via da sola
+    const senza = q.replace(new RegExp('(^|[\\s,])' + n.replace(/\D/g, '') + '\\s*\\/?\\s*[a-z]?(?=$|[\\s,])', 'i'), '$1 ');
+    const m = await trova(senza).catch(() => []); if (m.length) l = m;
+  }
+  let esatti = n ? l.filter(v => v.tipo === 'civico' && pulito(v.civico) === n) : [];
+  if (n && !esatti.length) {
+    const vie = [], gia = new Set(); for (const v of l) if (v.tipo === 'via' && !gia.has(v.via + v.comune)) { gia.add(v.via + v.comune); vie.push(v); }
+    const uff = (await Promise.all(vie.slice(0, 3).map(v => conAnncsu(v, n, ctx).catch(() => [])))).flat();
+    esatti = uff.filter(v => !v.stimato);
+    for (const s of uff) if (s.stimato) l = [s, ...l.filter(v => v.nome !== s.nome)];
+  }
   // senza il civico giusto: prima le vie, poi i luoghi; i negozi di altri civici solo se non c'e' altro
   let scelti = esatti.length ? esatti : l.filter(v => v.tipo === 'via');
   if (!scelti.length) scelti = l.filter(v => v.tipo === 'luogo');
   if (!scelti.length) scelti = l;
   const visti = new Set();
-  scelti = scelti.filter(v => !visti.has(v.nome) && visti.add(v.nome)).slice(0, 5);
-  return json({ ok: true, luoghi: scelti.map(v => ({ nome: v.nome, lat: +v.lat.toFixed(6), lon: +v.lon.toFixed(6), esatto: esatti.includes(v) })) });
+  scelti = scelti.filter(v => { const k = v.nome + (v.ufficiale ? v.lat.toFixed(3) + v.lon.toFixed(3) : ''); return !visti.has(k) && visti.add(k); }).slice(0, 5);
+  return json({ ok: true, manca: n && !esatti.length ? n : '', luoghi: scelti.map(v => ({ nome: v.nome, lat: +v.lat.toFixed(6), lon: +v.lon.toFixed(6), esatto: esatti.includes(v), ufficiale: v.ufficiale, stimato: v.stimato, numeri: v.numeri })) });
 }
 
 /* ---------- cache del bordo Cloudflare (assente in prova) ---------- */
@@ -147,6 +228,28 @@ async function mappa(d, ctx) {
     if (!r.ok) throw new Error('tessera ' + r.status);
     return new Response(r.body, { status: 200, headers: { 'Content-Type': 'application/vnd.mapbox-vector-tile' } });
   }));
+}
+
+/* ---------- foto aerea ---------- */
+// Regione Lazio: ortofoto AGEA 2023 (licenza Creative Commons, servizio WMS pubblico). Resto d'Italia: ortofoto
+// AGEA 2012 del Geoportale Nazionale (Ministero dell'Ambiente: accesso pubblico, "citare sempre la fonte").
+// Le fonti vanno citate accanto alla foto: lo fa app.js leggendo X-Fonte.
+const FOTO = {
+  lazio: (b, p) => `https://geoportale.regione.lazio.it/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&layers=geonode:2023_AGEA_25833_COG&styles=&crs=EPSG:3857&format=image/jpeg&width=${p}&height=${p}&bbox=${b}`,
+  italia: (b, p) => `https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&version=1.3.0&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32,OI.ORTOIMMAGINI.2012.33&styles=,&crs=EPSG:3857&format=image/jpeg&width=${p}&height=${p}&bbox=${b}`
+};
+async function foto(d, ctx) {
+  const { z, x, y } = d, k = 2 ** (z - ZOOM);
+  if ((z !== 15 && z !== 17) || !Number.isInteger(x) || !Number.isInteger(y) || x < 8480 * k || x >= 9061 * k || y < 5700 * k || y >= 6481 * k) return json({ ok: false, errore: 'zona non coperta' }, 400);
+  const giro = 40075016.686, lato = giro / 2 ** z, x0 = -giro / 2 + x * lato, y1 = giro / 2 - y * lato, bbox = [x0, y1 - lato, x0 + lato, y1].map(v => v.toFixed(2)).join(',');
+  const lon = (x + .5) / 2 ** z * 360 - 180, lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + .5) / 2 ** z))) * 180 / Math.PI;
+  const prendi = fonte => conMemoria(`foto/${fonte}/${z}/${x}/${y}`, 180 * GIORNO, ctx, async () => {
+    const r = await chiedi(FOTO[fonte](bbox, z === 15 ? 512 : 1024), fonte === 'lazio' ? 25000 : 15000);
+    if (!r.ok || !/^image\/jpeg/.test(r.headers.get('Content-Type') || '')) throw new Error('foto ' + fonte + ' ' + r.status);
+    return new Response(r.body, { status: 200, headers: { 'Content-Type': 'image/jpeg', 'X-Fonte': fonte } });
+  });
+  if (d.naz !== true && lat > 40.75 && lat < 42.86 && lon > 11.42 && lon < 14.06) { try { return alBrowser(await prendi('lazio')); } catch { /* si usa quella nazionale */ } }
+  return alBrowser(await prendi('italia'));
 }
 
 /* ---------- resa ---------- */
