@@ -9,6 +9,8 @@
      POST /api/fotovoltaico/mappa  {x,y}                        tessera vettoriale z14 (OpenFreeMap, dati OpenStreetMap)
      POST /api/fotovoltaico/foto   {z,x,y,naz}                  foto aerea, z 15 o 17 (Regione Lazio AGEA 2023, altrove o con
                                                                 naz=true Geoportale Nazionale AGEA 2012)
+     POST /api/fotovoltaico/tetto  {lat,lon,p:[dx,dz,...]}       quote sul mare nei punti chiesti (decimetri da lat/lon, est e sud):
+                                                                rilievo laser del Geoportale Nazionale; q:null dove non c'e'
      POST /api/fotovoltaico/resa   {lat,lon,inclinazione,aspetto}  kWh per 1 kWp (PVGIS 5.3, Commissione Europea)
 
    Sono POST perche' indirizzo e coordinate restino fuori dagli indirizzi delle
@@ -47,7 +49,7 @@ export async function gestisciFotovoltaico(request, ctx) {
   let d;
   try {
     const t = await request.text();
-    if (t.length > 600) return json({ ok: false, errore: 'richiesta troppo lunga' }, 413);
+    if (t.length > 1200) return json({ ok: false, errore: 'richiesta troppo lunga' }, 413);
     d = JSON.parse(t);
   } catch { return json({ ok: false, errore: 'richiesta non leggibile' }, 400); }
   if (!d || typeof d !== 'object') return json({ ok: false, errore: 'richiesta non leggibile' }, 400);
@@ -57,6 +59,7 @@ export async function gestisciFotovoltaico(request, ctx) {
       case 'cerca': return await cerca(d, ctx);
       case 'mappa': return await mappa(d, ctx);
       case 'foto': return await foto(d, ctx);
+      case 'tetto': return await tetto(d, ctx);
       case 'resa': return await resa(d, ctx);
       default: return json({ ok: false, errore: 'non trovato' }, 404);
     }
@@ -250,6 +253,38 @@ async function foto(d, ctx) {
   });
   if (d.naz !== true && lat > 40.75 && lat < 42.86 && lon > 11.42 && lon < 14.06) { try { return alBrowser(await prendi('lazio')); } catch { /* si usa quella nazionale */ } }
   return alBrowser(await prendi('italia'));
+}
+
+/* ---------- altezze del tetto ---------- */
+// Rilievo laser dall'aereo del Ministero dell'Ambiente (Piano Straordinario di Telerilevamento, un punto per metro,
+// voli dal 2008; licenza CC BY 4.0). Copre fiumi, coste e molte citta', non tutta l'Italia. Il servizio non da' le quote
+// in blocco: si chiedono una per una, poche decine per casa (mai oltre 40: un Worker ne puo' fare 50 in tutto).
+// regione (o regione e volo), passo, ovest, est, sud, nord
+const LASER = [['ABRUZZO', '1x1', 13.14, 14.8, 41.71, 42.91], ['BASILICATA', '1x1', 15.34, 16.91, 39.9, 41.1], ['BOLZANO', '1x1', 11.1, 11.37, 46.22, 46.7], ['CALABRIA', '1x1', 15.6, 17.3, 37.88, 40.16],
+  ['CAMPANIA', '1x1', 13.73, 15.82, 39.97, 41.52], ['EMILIA_ROMAGNA', '1x1', 9.16, 12.82, 43.59, 45.31], ['FRIULI_VENEZIA_GIULIA', '2x2', 13.05, 13.86, 45.56, 45.83], ['LAZIO', '1x1', 11.34, 14.2, 40.73, 43.69],
+  ['LIGURIA', '1x1', 7.47, 10.13, 43.76, 44.7], ['LOMBARDIA', '1x1', 8.27, 11.12, 44.55, 46.64], ['MARCHE', '1x1', 12.18, 13.92, 42.73, 43.98], ['MOLISE', '1x1', 13.92, 15.17, 41.35, 42.08],
+  ['PIEMONTE', '1x1', 6.48, 9.12, 43.96, 46.06], ['PIEMONTE', '1x1.T1', 6.48, 9.12, 43.96, 46.06], ['PUGLIA', '1x1', 15.11, 19.37, 39.72, 42.79], ['SARDEGNA', '1x1', 8.1, 9.97, 39.01, 41.4], ['SICILIA', '1x1', 11.78, 15.69, 35.44, 38.86],
+  ['TOSCANA', '1x1', 9.62, 12.33, 42.15, 44.52], ['TOSCANA', '1x1.T1', 9.62, 12.33, 42.15, 44.52], ['VALLE_DAOSTA', '1x1', 6.75, 7.8, 45.46, 45.95], ['VENETO', '1x1', 10.53, 13.18, 44.71, 46.7], ['VENETO', '1x1.T1', 10.53, 13.18, 44.71, 46.7]];
+async function quota([reg, passo], lat, lon) {
+  const n = `EL.LIDAR.${reg}.${passo}.DSM_LAST`, d = .00002, b = [lat - d, lon - d, lat + d, lon + d].map(v => v.toFixed(7)).join(',');
+  const r = await chiedi(`https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_${reg}.map&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=${n}&query_layers=${n}&styles=&crs=EPSG:4326&bbox=${b}&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain`, 20000);
+  if (!r.ok) throw new Error('laser ' + r.status);
+  const t = await r.text(); if (/Exception/.test(t)) throw new Error('laser: risposta inattesa');
+  const m = t.match(/Pixel Value;\s*-?\d+;(-?\d+(?:\.\d+)?);(?!\s*\d)/); return m ? +m[1] : null;
+}
+async function tetto(d, ctx) {
+  const lat = +(+d.lat).toFixed(5), lon = +(+d.lon).toFixed(5), p = d.p;
+  if (!inItalia(lat, lon) || !Array.isArray(p) || p.length < 12 || p.length > 80 || p.length % 2 || !p.every(v => Number.isInteger(v) && Math.abs(v) < 1200)) return json({ ok: false, errore: 'dati non validi' }, 400);
+  return alBrowser(await conMemoria(`tetto/${lat}/${lon}/${p.join('.')}`, 180 * GIORNO, ctx, async () => {
+    const lontano = z => Math.hypot((lon - (z[2] + z[3]) / 2) / (z[3] - z[2]), (lat - (z[4] + z[5]) / 2) / (z[5] - z[4]));
+    const zone = LASER.filter(z => lon > z[2] && lon < z[3] && lat > z[4] && lat < z[5]).sort((a, b) => lontano(a) - lontano(b));
+    const kx = 111320 * Math.cos(lat * Math.PI / 180), in_ = (z, i) => quota(z, lat - p[2 * i + 1] / 10 / 111130, lon + p[2 * i] / 10 / kx);
+    let zona = null; for (const z of zone) if (await in_(z, 0) !== null) { zona = z; break; }       // il terreno si ricava dai punti attorno alla casa: nel modello del terreno del Ministero spesso restano gli edifici
+    if (!zona) return json({ ok: true, q: null });
+    const q = await Promise.all(Array.from({ length: p.length / 2 }, (_, i) => in_(zona, i).catch(() => undefined)));
+    if (q.filter(v => v === undefined).length > q.length / 4) throw new Error('laser: troppe quote mancanti');
+    return json({ ok: true, q: q.map(v => v == null ? null : +v.toFixed(2)) });
+  }));
 }
 
 /* ---------- resa ---------- */

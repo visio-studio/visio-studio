@@ -899,13 +899,14 @@ dall'indirizzo. Qui lo fa il sito, per chiunque, senza intelligenza artificiale 
 senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
 
 - **Come funziona**: indirizzo (o posizione, o coordinate incollate) → quartiere in 3D
-  dalle sagome di OpenStreetMap → si tocca la casa → tetto a due falde, padiglione,
-  una falda o piano, pendenza, pannelli da 450 W disposti da soli dalla falda meglio
-  esposta → kWh mese per mese da **PVGIS 5.3**, quota usata in casa, schema elettrico
+  dalle sagome di OpenStreetMap → la casa si sceglie da sola → il tetto (due falde,
+  padiglione, una falda o piano, con pendenza e altezza) si legge da solo → pannelli da
+  450 W disposti da soli dalla falda meglio esposta → kWh mese per mese da **PVGIS 5.3**, quota usata in casa, schema elettrico
   di massima, spesa, detrazione, anni di rientro.
 - **File**: `fotovoltaico/app.js` (WebGL2 a mano, circa 90 KB, caricato con `import()` solo
-  all'uso), `worker/fotovoltaico.js` (quattro rotte POST sotto `/api/fotovoltaico/`:
-  `cerca`, `mappa`, `foto`, `resa`), `worker/comuni.js` (codici catastali dei comuni, da
+  all'uso), `fotovoltaico/tetto.js` (riconosce le falde: solo conti), `fotovoltaico/modello.js`
+  (legge i modelli 3D, si scarica solo se se ne carica uno), `worker/fotovoltaico.js` (cinque
+  rotte POST sotto `/api/fotovoltaico/`: `cerca`, `mappa`, `foto`, `tetto`, `resa`), `worker/comuni.js` (codici catastali dei comuni, da
   ISTAT SITUAS al 15/12/2026: servono per interrogare ANNCSU),
   `img/fotovoltaico-scuola.webp` (immagine d'apertura: si rifà con `scatto()` di `app.js`).
   L'esempio è una scuola pubblica di Nettuno (`ESEMPIO` in `app.js`); se le mappe non
@@ -922,8 +923,29 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
   2.500 € + 1.250 €/kWp, batteria 700 €/kWh. **Detrazione: 50% prima casa e 36% altri
   immobili valgono per le spese 2026; dal 1° gennaio 2027, senza la nuova legge di
   bilancio, scendono a 36% e 30%. Da ricontrollare a gennaio.**
-- **Limiti detti in pagina**: forma e pendenza del tetto le sceglie chi usa; niente camini,
-  abbaini e ombre vicine; non è un progetto (D.M. 37/2008).
+- **Limiti detti in pagina**: i tetti con più corpi sono semplificati a una forma sola; dove manca
+  il laser la pendenza è una media (18°); niente camini, abbaini e ombre vicine (tranne che nei
+  modelli caricati); non è un progetto (D.M. 37/2008).
+- **Casa e tetto automatici** (16/12/2026, su richiesta: «non mi deve far scegliere la casa, il tetto»):
+  - *Casa*: l'edificio che contiene il civico o il più vicino entro 20 m (i civici ANNCSU cadono a 1–6 m);
+    oltre, la casa manca e si chiede il modello 3D. In campagna, con una casa sola attorno, fino a 70 m.
+    Nei centri la mappa disegna l'isolato intero: sopra i 700 m² `parte()` tiene 18 × 14 m davanti al
+    civico, con «Considera tutto l'edificio».
+  - *Laser*: rilievo del Ministero dell'Ambiente, WMS `LIDAR_<REGIONE>.map`, strato `DSM_LAST` a 1 m,
+    **CC BY 4.0**, voli 2008–2014. Dà quote vere solo un punto alla volta (GetFeatureInfo): fino a 30 sul
+    tetto e 10 attorno, circa 5 secondi, in memoria 180 giorni. Il terreno si ricava dai punti attorno:
+    **il DTM non va usato, spesso contiene ancora gli edifici**. Manca in Umbria, in Trentino e a macchie
+    altrove (Nettuno no; Aprilia, Latina, Roma, Milano sì). Non superare 40 punti: il Worker ha 50
+    richieste per chiamata.
+  - *Foto*: se il laser non c'è o tarda oltre 9 secondi, la forma si ricava da colori e luci della foto
+    (`daFoto`) e si aggiorna quando il laser arriva. Se il laser è incerto, `insieme()` li combina. Confronto
+    del 16/12/2026 su 45 case di Aprilia: quasi sempre d'accordo; i tetti a più corpi restano semplificati.
+  - *Correggi*: forma, verso e pendenza restano modificabili, ma nascosti.
+- **Modello 3D caricato** (16/12/2026): GLB, glTF, OBJ con MTL, STL e ZIP che li contengono. Il file resta
+  nel browser. Alto e unità di misura si indovinano (`inPiedi`, `casa`), con «Raddrizza» e «Lato lungo»
+  per correggere. Le falde si cercano sulla superficie vista dall'alto (`daGriglia`), quindi camini e
+  lucernari restano liberi. Non si leggono SKP, USDZ e i GLB compressi con Draco o Meshopt: la pagina
+  dice che cosa esportare. Limiti: 200 MB, 2,5 milioni di triangoli (0,9 sul telefono).
 - **Vista realistica** (aggiunta il 15/12/2026 su richiesta): la foto aerea è stesa dall'alto
   su terreno e tetti delle sagome 3D; i muri restano di un intonaco indicativo, perché dall'alto
   non si vedono. Pulsante «Togli la foto». Fonti, sempre citate accanto alla vista:
@@ -938,14 +960,14 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
     (qui il calcolo è gratuito e non vende nulla). Il 15/12/2026 il servizio è andato giù durante le
     prove («Unable to access file»): in quel caso resta la mappa disegnata, con «Riprova la foto».
   - Foto e sagome di OpenStreetMap non combaciano al metro: `combacia()` sposta la foto fino a
-    4,5 m cercando i bordi dei tetti. `indovinaTetto()` propone falde o piano dal colore.
+    4,5 m cercando i bordi dei tetti.
 - **Google**: le Photorealistic 3D Tiles e le tessere satellitari non sono disponibili per chi ha
   l'account nello Spazio economico europeo. Si potrebbe usare «3D Maps» di Maps JavaScript API
   (`Map3DElement`): serve una chiave intestata allo studio; 5.000 aperture gratuite al mese, poi
   7 $ ogni mille (listino di dicembre 2026). Edifici 3D veri solo in alcune aree. Non attivato.
-- **Case più nuove della foto** (aggiunto il 15/12/2026 su richiesta): «Non c'è? Aggiungila» mette sul
-  terreno una casa con misure, piani e rotazione da regolare (`aggiungi`, `modella`, `sposta` in
-  `app.js`). Nasce parallela alla strada più vicina; gli edifici vecchi che copre spariscono (`via`) e
+- **Case più nuove della foto** (aggiunto il 15/12/2026 su richiesta): si carica il modello 3D, oppure
+  «Non ce l'ho: usa una casa tipo» mette sul terreno una casa con misure, piani e rotazione da regolare
+  (`caricaModello`, `aggiungi`, `modella`, `sposta` in `app.js`). Nasce parallela alla strada più vicina; gli edifici vecchi che copre spariscono (`via`) e
   tornano con «Togli». Il suo tetto è disegnato, perché nella foto lì sotto c'è ancora il prato. Resta
   solo nella pagina: ricaricando si perde.
 - **Foto più recenti, controllate il 15/12/2026 su via Cagliari ad Aprilia**: l'ultima pubblica del Lazio è
@@ -959,7 +981,7 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
 - **Civici mancanti**: OpenStreetMap in Italia ne ha pochi, quindi il Worker chiede anche
   all'archivio ufficiale **ANNCSU** (Agenzia delle Entrate e ISTAT, dati aperti). Se il numero non
   c'è nemmeno lì (via Cagliari 90 ad Aprilia: ci sono 1–63 e 352) la posizione si stima dai numeri
-  vicini, la pagina lo dice, scrive sulla mappa gli altri civici e si tocca la casa.
+  vicini, la pagina lo dice, scrive sulla mappa gli altri civici e chiede il modello 3D o un tocco sulla casa.
 
 ---
 ## Demo per pizzerie — `/pizza/` (20 novembre 2026, menu vero dal 23 novembre)
