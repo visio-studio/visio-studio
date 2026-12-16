@@ -953,6 +953,9 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
   niente WMS; Esri World Imagery è di giugno 2024 e vuole un account; Google è la più recente.
   Esiste una «Maps Demo Key» gratuita e senza carta: 100 richieste al giorno per servizio, solo con un
   Gmail personale, «per prove e prototipi, non per la produzione»; copre anche le mappe 3D con satellite.
+- **iPhone**: un elemento di griglia con `aspect-ratio`, senza larghezza e con i figli `absolute`, in Safari
+  si chiude a zero (successo il 16/12/2026 a `.fv-frame`; in Chrome non si vede). Dare sempre
+  `width:100%`; per provarlo in Chrome basta aggiungere `justify-self:start`.
 - **Civici mancanti**: OpenStreetMap in Italia ne ha pochi, quindi il Worker chiede anche
   all'archivio ufficiale **ANNCSU** (Agenzia delle Entrate e ISTAT, dati aperti). Se il numero non
   c'è nemmeno lì (via Cagliari 90 ad Aprilia: ci sono 1–63 e 352) la posizione si stima dai numeri

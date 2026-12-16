@@ -307,7 +307,7 @@ body.mnav-open .mm-foot { opacity:1;transition-delay:1.4s; }
 /* LIDAR — blocco risultato */
 #lidar-after { background:var(--dark2);padding:0 48px 96px; }
 .lda-grid { display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center; }
-.lda-shot { position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--dark3); }
+.lda-shot { position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--dark3); }
 .lda-shot img { width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s; }
 .lda-cap { position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85)); }
 .lda-tag { font-size:8px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:3px; }
@@ -1060,7 +1060,7 @@ footer { background:var(--dark);padding:20px 48px;border-top:.5px solid rgba(255
   .fv-head { grid-template-columns:1fr;gap:20px;margin-bottom:22px; }
   .fv-grid,.fv-dett,.fv-coda { grid-template-columns:minmax(0,1fr); }
   .fv-dett .fv-card:last-child { grid-column:auto; }
-  .fv-frame { min-height:0;aspect-ratio:4/5; }
+  .fv-frame { min-height:0;width:100%;height:min(calc(125vw - 50px),82vh); }   /* misure esplicite: con aspect-ratio Safari lo chiude a zero */
   .fv-side,.fv-card { padding:22px 20px; }
   .fv-fonte { right:10px;line-height:1.35;border-radius:10px;text-align:center; }
   .fv-invito { bottom:50px;gap:10px;padding-left:16px;font-size:12.5px; }
@@ -3267,17 +3267,11 @@ document.querySelectorAll('button,.ncta,.chi-link,.st-cta,.path-link,.sbtn,.so-c
 
 // ── NAVBAR
 const nav=document.getElementById('nav');
-const lights=document.querySelectorAll('[data-theme="light"]');
-new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    const anyLight=[...lights].some(s=>{ const r=s.getBoundingClientRect(); return r.top<80&&r.bottom>0; });
-    anyLight?nav.classList.add('light'):nav.classList.remove('light');
-  });
-},{threshold:0,rootMargin:'-60px 0px 0px 0px'}).observe(document.getElementById('stats'));
-lights.forEach(s=>new IntersectionObserver(entries=>{
-  const anyLight=[...lights].some(sec=>{ const r=sec.getBoundingClientRect(); return r.top<80&&r.bottom>0; });
-  anyLight?nav.classList.add('light'):nav.classList.remove('light');
-},{threshold:0,rootMargin:'-60px 0px 0px 0px'}).observe(s));
+const lights=[...document.querySelectorAll('[data-theme="light"]')];
+let navT=0;
+const navTema=()=>{navT=0;nav.classList.toggle('light',lights.some(s=>{const r=s.getBoundingClientRect();return r.top<60&&r.bottom>40;}));};   // chiara quando sotto la testata c'e' una sezione chiara
+const navCh=()=>{if(!navT)navT=requestAnimationFrame(navTema);};
+addEventListener('scroll',navCh,{passive:true});addEventListener('resize',navCh);navTema();
 
 // ── MENU MOBILE
 (function(){
