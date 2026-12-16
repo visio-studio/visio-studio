@@ -936,7 +936,8 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
     tetto e 10 attorno, circa 5 secondi, in memoria 180 giorni. Il terreno si ricava dai punti attorno:
     **il DTM non va usato, spesso contiene ancora gli edifici**. Manca in Umbria, in Trentino e a macchie
     altrove (Nettuno no; Aprilia, Latina, Roma, Milano sì). Non superare 40 punti: il Worker ha 50
-    richieste per chiamata.
+    richieste per chiamata, e i rimandi contano (per questo l'indirizzo è http: in https il servizio rimanda
+    a http e ne servirebbero il doppio; in locale l'errore non si vede).
   - *Foto*: se il laser non c'è o tarda oltre 9 secondi, la forma si ricava da colori e luci della foto
     (`daFoto`) e si aggiorna quando il laser arriva. Se il laser è incerto, `insieme()` li combina. Confronto
     del 16/12/2026 su 45 case di Aprilia: quasi sempre d'accordo; i tetti a più corpi restano semplificati.

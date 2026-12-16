@@ -267,7 +267,8 @@ const LASER = [['ABRUZZO', '1x1', 13.14, 14.8, 41.71, 42.91], ['BASILICATA', '1x
   ['TOSCANA', '1x1', 9.62, 12.33, 42.15, 44.52], ['TOSCANA', '1x1.T1', 9.62, 12.33, 42.15, 44.52], ['VALLE_DAOSTA', '1x1', 6.75, 7.8, 45.46, 45.95], ['VENETO', '1x1', 10.53, 13.18, 44.71, 46.7], ['VENETO', '1x1.T1', 10.53, 13.18, 44.71, 46.7]];
 async function quota([reg, passo], lat, lon) {
   const n = `EL.LIDAR.${reg}.${passo}.DSM_LAST`, d = .00002, b = [lat - d, lon - d, lat + d, lon + d].map(v => v.toFixed(7)).join(',');
-  const r = await chiedi(`https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_${reg}.map&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=${n}&query_layers=${n}&styles=&crs=EPSG:4326&bbox=${b}&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain`, 20000);
+  // http e non https: il Ministero rimanda comunque a http (301), e il rimando conterebbe come seconda richiesta, sforando le 50 del Worker
+  const r = await chiedi(`http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_${reg}.map&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=${n}&query_layers=${n}&styles=&crs=EPSG:4326&bbox=${b}&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain`, 20000);
   if (!r.ok) throw new Error('laser ' + r.status);
   const t = await r.text(); if (/Exception/.test(t)) throw new Error('laser: risposta inattesa');
   const m = t.match(/Pixel Value;\s*-?\d+;(-?\d+(?:\.\d+)?);(?!\s*\d)/); return m ? +m[1] : null;
