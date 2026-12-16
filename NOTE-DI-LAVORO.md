@@ -937,7 +937,9 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
     **il DTM non va usato, spesso contiene ancora gli edifici**. Manca in Umbria, in Trentino e a macchie
     altrove (Nettuno no; Aprilia, Latina, Roma, Milano sì). I punti viaggiano a gruppi di 16
     (`altezze` in `app.js`): il servizio rimanda da https a http, quindi ogni punto vale due richieste e il
-    Worker si ferma a 50 (in locale l'errore non si vede). Chiedere subito in http da Cloudflare non va.
+    Worker si ferma a 50. **Su alcuni server del Ministero i nomi degli strati sono spostati di un posto** (si
+    chiedono i tetti e arriva il terreno): succede da Cloudflare e non in locale, quindi le quote vanno sempre
+    controllate sul sito vero. Fa fede il numero dello strato nella risposta, nella tabella `LASER`.
   - *Foto*: se il laser non c'è o tarda oltre 9 secondi, la forma si ricava da colori e luci della foto
     (`daFoto`) e si aggiorna quando il laser arriva. Se il laser è incerto, `insieme()` li combina. Confronto
     del 16/12/2026 su 45 case di Aprilia: quasi sempre d'accordo; i tetti a più corpi restano semplificati.

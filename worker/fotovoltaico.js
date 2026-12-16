@@ -61,7 +61,6 @@ export async function gestisciFotovoltaico(request, ctx) {
       case 'foto': return await foto(d, ctx);
       case 'tetto': return await tetto(d, ctx);
       case 'resa': return await resa(d, ctx);
-      case 'diagnosi': return await diagnosi();
       default: return json({ ok: false, errore: 'non trovato' }, 404);
     }
   } catch { return json({ ok: false, errore: 'servizio esterno non raggiungibile' }, 502); }
@@ -260,35 +259,42 @@ async function foto(d, ctx) {
 // Rilievo laser dall'aereo del Ministero dell'Ambiente (Piano Straordinario di Telerilevamento, un punto per metro,
 // voli dal 2008; licenza CC BY 4.0). Copre fiumi, coste e molte citta', non tutta l'Italia. Il servizio non da' le quote
 // in blocco: si chiedono una per una, poche decine per casa, a gruppi (mai oltre 18 insieme: ognuna vale due richieste e un Worker ne puo' fare 50 in tutto).
-// regione (o regione e volo), passo, ovest, est, sud, nord
-const LASER = [['ABRUZZO', '1x1', 13.14, 14.8, 41.71, 42.91], ['BASILICATA', '1x1', 15.34, 16.91, 39.9, 41.1], ['BOLZANO', '1x1', 11.1, 11.37, 46.22, 46.7], ['CALABRIA', '1x1', 15.6, 17.3, 37.88, 40.16],
-  ['CAMPANIA', '1x1', 13.73, 15.82, 39.97, 41.52], ['EMILIA_ROMAGNA', '1x1', 9.16, 12.82, 43.59, 45.31], ['FRIULI_VENEZIA_GIULIA', '2x2', 13.05, 13.86, 45.56, 45.83], ['LAZIO', '1x1', 11.34, 14.2, 40.73, 43.69],
-  ['LIGURIA', '1x1', 7.47, 10.13, 43.76, 44.7], ['LOMBARDIA', '1x1', 8.27, 11.12, 44.55, 46.64], ['MARCHE', '1x1', 12.18, 13.92, 42.73, 43.98], ['MOLISE', '1x1', 13.92, 15.17, 41.35, 42.08],
-  ['PIEMONTE', '1x1', 6.48, 9.12, 43.96, 46.06], ['PIEMONTE', '1x1.T1', 6.48, 9.12, 43.96, 46.06], ['PUGLIA', '1x1', 15.11, 19.37, 39.72, 42.79], ['SARDEGNA', '1x1', 8.1, 9.97, 39.01, 41.4], ['SICILIA', '1x1', 11.78, 15.69, 35.44, 38.86],
-  ['TOSCANA', '1x1', 9.62, 12.33, 42.15, 44.52], ['TOSCANA', '1x1.T1', 9.62, 12.33, 42.15, 44.52], ['VALLE_DAOSTA', '1x1', 6.75, 7.8, 45.46, 45.95], ['VENETO', '1x1', 10.53, 13.18, 44.71, 46.7], ['VENETO', '1x1.T1', 10.53, 13.18, 44.71, 46.7]];
-async function quota([reg, passo], lat, lon) {
-  const n = `EL.LIDAR.${reg}.${passo}.DSM_LAST`, d = .00002, b = [lat - d, lon - d, lat + d, lon + d].map(v => v.toFixed(7)).join(',');
-  // il servizio rimanda da https a http: ogni quota conta come due richieste. Chiederla subito in http da Cloudflare non funziona (provato il 16/12/2026)
+/* ATTENZIONE: dietro lo stesso indirizzo il Ministero ha piu' server, e su alcuni i nomi degli strati sono spostati di un posto: chi chiede
+   DSM_LAST (i tetti) riceve il DTM (il terreno). Da Cloudflare succede, dal computer dello studio no (visto il 16/12/2026).
+   Il numero dello strato nella risposta ("@19 ...") invece e' affidabile: si accetta solo quello giusto, e se non torna si prova il nome dopo. */
+// regione, passo (e volo), ovest, est, sud, nord, numero dello strato DSM_LAST
+const LASER = [['ABRUZZO', '1x1', 13.14, 14.8, 41.71, 42.91, 17], ['BASILICATA', '1x1', 15.34, 16.91, 39.9, 41.1, 19], ['BOLZANO', '1x1', 11.1, 11.37, 46.22, 46.7, 6], ['CALABRIA', '1x1', 15.6, 17.3, 37.88, 40.16, 19],
+  ['CAMPANIA', '1x1', 13.73, 15.82, 39.97, 41.52, 19], ['EMILIA_ROMAGNA', '1x1', 9.16, 12.82, 43.59, 45.31, 19], ['FRIULI_VENEZIA_GIULIA', '2x2', 13.05, 13.86, 45.56, 45.83, 6], ['LAZIO', '1x1', 11.34, 14.2, 40.73, 43.69, 19],
+  ['LIGURIA', '1x1', 7.47, 10.13, 43.76, 44.7, 6], ['LOMBARDIA', '1x1', 8.27, 11.12, 44.55, 46.64, 6], ['MARCHE', '1x1', 12.18, 13.92, 42.73, 43.98, 19], ['MOLISE', '1x1', 13.92, 15.17, 41.35, 42.08, 19],
+  ['PIEMONTE', '1x1', 6.48, 9.12, 43.96, 46.06, 19], ['PIEMONTE', '1x1.T1', 6.48, 9.12, 43.96, 46.06, 6], ['PUGLIA', '1x1', 15.11, 19.37, 39.72, 42.79, 19], ['SARDEGNA', '1x1', 8.1, 9.97, 39.01, 41.4, 6], ['SICILIA', '1x1', 11.78, 15.69, 35.44, 38.86, 19],
+  ['TOSCANA', '1x1', 9.62, 12.33, 42.15, 44.52, 29], ['TOSCANA', '1x1.T1', 9.62, 12.33, 42.15, 44.52, 19], ['VALLE_DAOSTA', '1x1', 6.75, 7.8, 45.46, 45.95, 6], ['VENETO', '1x1', 10.53, 13.18, 44.71, 46.7, 29]];
+const NOMI = ['DSM_LAST', 'DSM_FIRST'];
+// la quota in metri, null dove non c'e' rilievo, 'altro' se il server ha risposto con un altro strato
+async function quota([reg, passo, , , , , strato], nome, lat, lon) {
+  const n = `EL.LIDAR.${reg}.${passo}.${nome}`, d = .00002, b = [lat - d, lon - d, lat + d, lon + d].map(v => v.toFixed(7)).join(',');
+  // il servizio rimanda da https a http: ogni quota conta come due richieste
   const r = await chiedi(`https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_${reg}.map&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=${n}&query_layers=${n}&styles=&crs=EPSG:4326&bbox=${b}&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain`, 20000);
   if (!r.ok) throw new Error('laser ' + r.status);
-  const t = await r.text(); if (/Exception/.test(t)) throw new Error('laser: risposta inattesa');
-  const m = t.match(/Pixel Value;\s*-?\d+;(-?\d+(?:\.\d+)?);(?!\s*\d)/); return m ? +m[1] : null;
+  const t = await r.text(); if (/Exception|<html/i.test(t)) throw new Error('laser: risposta inattesa');
+  const l = [...t.matchAll(/@(\d+)[^@]*?Pixel Value;\s*-?\d+;(-?\d+(?:\.\d+)?);(?!\s*\d)/g)]; if (!l.length) return null;
+  const m = l.find(m => +m[1] === strato); return m ? +m[2] : 'altro';
 }
 async function tetto(d, ctx) {
   const lat = +(+d.lat).toFixed(5), lon = +(+d.lon).toFixed(5), p = d.p;
-  if (!inItalia(lat, lon) || !Array.isArray(p) || p.length < 2 || p.length > 36 || p.length % 2 || !p.every(v => Number.isInteger(v) && Math.abs(v) < 1200)) return json({ ok: false, errore: 'dati non validi' }, 400);
-  return alBrowser(await conMemoria(`tetto/${lat}/${lon}/${p.join('.')}`, 180 * GIORNO, ctx, async () => {
+  if (!inItalia(lat, lon) || !Array.isArray(p) || p.length < 2 || p.length > 32 || p.length % 2 || !p.every(v => Number.isInteger(v) && Math.abs(v) < 1200)) return json({ ok: false, errore: 'dati non validi' }, 400);
+  return alBrowser(await conMemoria(`tetto2/${lat}/${lon}/${p.join('.')}`, 180 * GIORNO, ctx, async () => {
     const lontano = z => Math.hypot((lon - (z[2] + z[3]) / 2) / (z[3] - z[2]), (lat - (z[4] + z[5]) / 2) / (z[5] - z[4]));
-    const zone = LASER.filter(z => lon > z[2] && lon < z[3] && lat > z[4] && lat < z[5]).sort((a, b) => lontano(a) - lontano(b));
-    const kx = 111320 * Math.cos(lat * Math.PI / 180), in_ = (z, i) => quota(z, lat - p[2 * i + 1] / 10 / 111130, lon + p[2 * i] / 10 / kx);
-    let zona = null; for (const z of zone) if (await in_(z, 0) !== null) { zona = z; break; }       // il terreno si ricava dai punti attorno alla casa: nel modello del terreno del Ministero spesso restano gli edifici
-    if (!zona) return json({ ok: true, q: null });
-    const q = await Promise.all(Array.from({ length: p.length / 2 }, (_, i) => in_(zona, i).catch(() => undefined)));
-    if (q.filter(v => v === undefined).length > q.length / 4) throw new Error('laser: troppe quote mancanti');
-    return json({ ok: true, q: q.map(v => v == null ? null : +v.toFixed(2)) });
+    const zone = LASER.filter(z => lon > z[2] && lon < z[3] && lat > z[4] && lat < z[5]).sort((a, b) => lontano(a) - lontano(b)).slice(0, 4);
+    const kx = 111320 * Math.cos(lat * Math.PI / 180), in_ = (z, nome, i) => quota(z, nome, lat - p[2 * i + 1] / 10 / 111130, lon + p[2 * i] / 10 / kx);
+    // si prova il primo punto, per sapere quale regione lo copre e con quale nome risponde lo strato giusto
+    let zona = null, nome = NOMI[0], v0 = null;
+    for (const z of zone) { v0 = await in_(z, NOMI[0], 0); if (v0 === 'altro') { nome = NOMI[1]; v0 = await in_(z, nome, 0); if (v0 === 'altro') throw new Error('laser: strato sbagliato'); } if (v0 !== null) { zona = z; break; } }
+    if (!zona) return json({ ok: true, q: null });      // il terreno si ricava dai punti attorno alla casa: nel modello del terreno del Ministero spesso restano gli edifici
+    const q = await Promise.all(Array.from({ length: p.length / 2 }, (_, i) => i ? in_(zona, nome, i).catch(() => 'altro') : v0));
+    if (q.filter(v => v === 'altro').length > q.length / 4) throw new Error('laser: troppe quote mancanti');
+    return json({ ok: true, q: q.map(v => typeof v === 'number' ? +v.toFixed(2) : null) });
   }));
 }
-
 /* ---------- resa ---------- */
 async function resa(d, ctx) {
   const lat = +d.lat, lon = +d.lon, inc = Math.round(+d.inclinazione), asp = Math.round(+d.aspetto), libero = d.libero === true;
@@ -304,18 +310,4 @@ async function resa(d, ctx) {
     if (mesi.length !== 12 || !(anno > 0)) throw new Error('pvgis: risposta inattesa');
     return json({ ok: true, anno, mesi });
   }));
-}
-
-// temporanea: che cosa risponde il rilievo laser a Cloudflare, su un punto fisso
-async function diagnosi() {
-  const base = '://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_LAZIO.map&service=WMS&version=1.3.0&request=GetFeatureInfo', q = '&styles=&crs=EPSG:4326&bbox=41.5846820,12.6600032,41.5847220,12.6600432&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain', o = [];
-  for (const [n, u, opz] of [
-    ['https last', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q, {}],
-    ['https dtm', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DTM&query_layers=EL.LIDAR.LAZIO.1x1.DTM' + q, {}],
-    ['http last', 'http' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q, {}],
-    ['https manuale', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q, { redirect: 'manual' }],
-    ['https senza cache', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q + '&z=' + Date.now(), { cache: 'no-store' }]]) {
-    try { const r = await fetch(u, { headers: { 'User-Agent': AGENTE, Accept: '*/*' }, signal: AbortSignal.timeout(15000), ...opz }); o.push({ n, stato: r.status, url: r.url.slice(0, 60), dove: (r.headers.get('location') || '').slice(0, 60), server: r.headers.get('server'), cf: r.headers.get('cf-cache-status'), eta: r.headers.get('age'), testo: (await r.text()).slice(0, 500) }); } catch (e) { o.push({ n, errore: String(e).slice(0, 200) }); }
-  }
-  return json(o);
 }
