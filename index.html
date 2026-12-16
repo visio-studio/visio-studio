@@ -3678,7 +3678,7 @@ document.querySelectorAll('.sv-card').forEach(c=>{
 (function(){
   const form=document.getElementById('fv-form');if(!form)return;
   const q=document.getElementById('fv-q'),msg=document.getElementById('fv-msg');let mod=null;
-  const carica=()=>mod||(mod=import('/fotovoltaico/app.js?v=4').catch(e=>{mod=null;throw e;}));
+  const carica=()=>mod||(mod=import('/fotovoltaico/app.js?v=5').catch(e=>{mod=null;throw e;}));
   const parti=(cosa,dato)=>{msg.dataset.tipo='';msg.textContent='Un momento…';carica().then(m=>m.avvia(cosa,dato)).catch(()=>{msg.dataset.tipo='ko';msg.textContent='Non riesco ad aprire il programma. Controlla la connessione e riprova.';});};
   form.addEventListener('submit',e=>{e.preventDefault();q.blur();parti('cerca',q.value);});
   q.addEventListener('focus',()=>{carica().catch(()=>{});},{once:true});

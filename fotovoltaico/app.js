@@ -829,12 +829,18 @@ async function seleziona(b, primo, punto) {
 }
 /* ---------- il tetto si legge da solo: prima il rilievo laser, poi la foto; chi usa la pagina puo' solo correggere ---------- */
 const COMUNE = 18, pausa = ms => new Promise(r => setTimeout(r, ms));
+// le quote si chiedono a gruppi di 16 punti sparsi su tutta la casa: se un gruppo non torna, gli altri bastano quasi sempre
+async function altezze(lat, lon, p) {
+  const n = p.length / 2, g = Math.ceil(n / 16), l = Array.from({ length: g }, () => []), tutte = Array(n).fill(null); for (let i = 0; i < n; i++) l[i % g].push(i); let ok = false;
+  await Promise.all(l.map(async k => { try { const r = await chiama('tetto', { lat, lon, p: k.flatMap(i => [p[2 * i], p[2 * i + 1]]) }, false, 40000); if (r.q) { ok = true; k.forEach((i, j) => { tutte[i] = r.q[j]; }); } } catch { /* bastano gli altri */ } }));
+  return ok ? tutte : null;
+}
 async function leggiTetto(b, vivo, dopo) {
   const m = S.mondo, q = b.q || (b.q = rettangolo(b.r)), buono = p => dentro(p, b.r) && !b.buchi.some(k => dentro(p, k)) && distanza(p, b.r) > .5, ipotesi = { tipo: b.a > 380 || b.h > 13 ? 'piano' : 'falde', giro: 0, incl: COMUNE, da: '' };
   if (m.finto) return ipotesi; const pt = puntiLaser(q, buono), misura = l => ({ tipo: l.tipo, giro: l.giro, incl: l.incl, h: l.h, da: 'laser' });
   const laser = pt.length < 8 ? Promise.resolve(null) : (async () => {
     const [lat, lon] = latlon(m, b.c), terra = (b.di ? [...puntiTerra(q), ...puntiTerra(b.di.q || (b.di.q = rettangolo(b.di.r)))].filter(p => !dentro(p, b.di.r) && Math.hypot(p[0] - b.c[0], p[1] - b.c[1]) < 110).slice(0, 10) : puntiTerra(q)), p = [...pt, ...terra].flatMap(p => [Math.round((p[0] - b.c[0]) * 10), Math.round((p[1] - b.c[1]) * 10)]);
-    const r = await chiama('tetto', { lat: +lat.toFixed(5), lon: +lon.toFixed(5), p }, false, 40000); return r.q ? daQuote(q, pt.map((p, i) => [p[0], p[1], r.q[i]]), r.q.slice(pt.length)) : null;
+    const quote = await altezze(+lat.toFixed(5), +lon.toFixed(5), p); return quote ? daQuote(q, pt.map((p, i) => [p[0], p[1], quote[i]]), quote.slice(pt.length)) : null;
   })().catch(() => null);
   let l = await Promise.race([laser, pausa(9000).then(() => 'tardi')]); if (l && l !== 'tardi' && !incerto(l)) return misura(l);
   const f = await fotoPronta(vivo, l && l !== 'tardi' && l.sicuro >= .6 ? 5000 : 16000) ? daFoto(q, buono, coloreFoto) : null;

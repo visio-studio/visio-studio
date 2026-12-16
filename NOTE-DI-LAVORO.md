@@ -935,9 +935,9 @@ senza costi: solo servizi pubblici gratuiti e conti scritti a mano.
     **CC BY 4.0**, voli 2008–2014. Dà quote vere solo un punto alla volta (GetFeatureInfo): fino a 30 sul
     tetto e 10 attorno, circa 5 secondi, in memoria 180 giorni. Il terreno si ricava dai punti attorno:
     **il DTM non va usato, spesso contiene ancora gli edifici**. Manca in Umbria, in Trentino e a macchie
-    altrove (Nettuno no; Aprilia, Latina, Roma, Milano sì). Non superare 40 punti: il Worker ha 50
-    richieste per chiamata, e i rimandi contano (per questo l'indirizzo è http: in https il servizio rimanda
-    a http e ne servirebbero il doppio; in locale l'errore non si vede).
+    altrove (Nettuno no; Aprilia, Latina, Roma, Milano sì). I punti viaggiano a gruppi di 16
+    (`altezze` in `app.js`): il servizio rimanda da https a http, quindi ogni punto vale due richieste e il
+    Worker si ferma a 50 (in locale l'errore non si vede). Chiedere subito in http da Cloudflare non va.
   - *Foto*: se il laser non c'è o tarda oltre 9 secondi, la forma si ricava da colori e luci della foto
     (`daFoto`) e si aggiorna quando il laser arriva. Se il laser è incerto, `insieme()` li combina. Confronto
     del 16/12/2026 su 45 case di Aprilia: quasi sempre d'accordo; i tetti a più corpi restano semplificati.

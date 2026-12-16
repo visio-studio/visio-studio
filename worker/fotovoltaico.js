@@ -258,7 +258,7 @@ async function foto(d, ctx) {
 /* ---------- altezze del tetto ---------- */
 // Rilievo laser dall'aereo del Ministero dell'Ambiente (Piano Straordinario di Telerilevamento, un punto per metro,
 // voli dal 2008; licenza CC BY 4.0). Copre fiumi, coste e molte citta', non tutta l'Italia. Il servizio non da' le quote
-// in blocco: si chiedono una per una, poche decine per casa (mai oltre 40: un Worker ne puo' fare 50 in tutto).
+// in blocco: si chiedono una per una, poche decine per casa, a gruppi (mai oltre 18 insieme: ognuna vale due richieste e un Worker ne puo' fare 50 in tutto).
 // regione (o regione e volo), passo, ovest, est, sud, nord
 const LASER = [['ABRUZZO', '1x1', 13.14, 14.8, 41.71, 42.91], ['BASILICATA', '1x1', 15.34, 16.91, 39.9, 41.1], ['BOLZANO', '1x1', 11.1, 11.37, 46.22, 46.7], ['CALABRIA', '1x1', 15.6, 17.3, 37.88, 40.16],
   ['CAMPANIA', '1x1', 13.73, 15.82, 39.97, 41.52], ['EMILIA_ROMAGNA', '1x1', 9.16, 12.82, 43.59, 45.31], ['FRIULI_VENEZIA_GIULIA', '2x2', 13.05, 13.86, 45.56, 45.83], ['LAZIO', '1x1', 11.34, 14.2, 40.73, 43.69],
@@ -267,15 +267,15 @@ const LASER = [['ABRUZZO', '1x1', 13.14, 14.8, 41.71, 42.91], ['BASILICATA', '1x
   ['TOSCANA', '1x1', 9.62, 12.33, 42.15, 44.52], ['TOSCANA', '1x1.T1', 9.62, 12.33, 42.15, 44.52], ['VALLE_DAOSTA', '1x1', 6.75, 7.8, 45.46, 45.95], ['VENETO', '1x1', 10.53, 13.18, 44.71, 46.7], ['VENETO', '1x1.T1', 10.53, 13.18, 44.71, 46.7]];
 async function quota([reg, passo], lat, lon) {
   const n = `EL.LIDAR.${reg}.${passo}.DSM_LAST`, d = .00002, b = [lat - d, lon - d, lat + d, lon + d].map(v => v.toFixed(7)).join(',');
-  // http e non https: il Ministero rimanda comunque a http (301), e il rimando conterebbe come seconda richiesta, sforando le 50 del Worker
-  const r = await chiedi(`http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_${reg}.map&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=${n}&query_layers=${n}&styles=&crs=EPSG:4326&bbox=${b}&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain`, 20000);
+  // il servizio rimanda da https a http: ogni quota conta come due richieste. Chiederla subito in http da Cloudflare non funziona (provato il 16/12/2026)
+  const r = await chiedi(`https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_${reg}.map&service=WMS&version=1.3.0&request=GetFeatureInfo&layers=${n}&query_layers=${n}&styles=&crs=EPSG:4326&bbox=${b}&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain`, 20000);
   if (!r.ok) throw new Error('laser ' + r.status);
   const t = await r.text(); if (/Exception/.test(t)) throw new Error('laser: risposta inattesa');
   const m = t.match(/Pixel Value;\s*-?\d+;(-?\d+(?:\.\d+)?);(?!\s*\d)/); return m ? +m[1] : null;
 }
 async function tetto(d, ctx) {
   const lat = +(+d.lat).toFixed(5), lon = +(+d.lon).toFixed(5), p = d.p;
-  if (!inItalia(lat, lon) || !Array.isArray(p) || p.length < 12 || p.length > 80 || p.length % 2 || !p.every(v => Number.isInteger(v) && Math.abs(v) < 1200)) return json({ ok: false, errore: 'dati non validi' }, 400);
+  if (!inItalia(lat, lon) || !Array.isArray(p) || p.length < 2 || p.length > 36 || p.length % 2 || !p.every(v => Number.isInteger(v) && Math.abs(v) < 1200)) return json({ ok: false, errore: 'dati non validi' }, 400);
   return alBrowser(await conMemoria(`tetto/${lat}/${lon}/${p.join('.')}`, 180 * GIORNO, ctx, async () => {
     const lontano = z => Math.hypot((lon - (z[2] + z[3]) / 2) / (z[3] - z[2]), (lat - (z[4] + z[5]) / 2) / (z[5] - z[4]));
     const zone = LASER.filter(z => lon > z[2] && lon < z[3] && lat > z[4] && lat < z[5]).sort((a, b) => lontano(a) - lontano(b));
