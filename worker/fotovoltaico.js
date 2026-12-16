@@ -61,6 +61,7 @@ export async function gestisciFotovoltaico(request, ctx) {
       case 'foto': return await foto(d, ctx);
       case 'tetto': return await tetto(d, ctx);
       case 'resa': return await resa(d, ctx);
+      case 'diagnosi': return await diagnosi();
       default: return json({ ok: false, errore: 'non trovato' }, 404);
     }
   } catch { return json({ ok: false, errore: 'servizio esterno non raggiungibile' }, 502); }
@@ -303,4 +304,18 @@ async function resa(d, ctx) {
     if (mesi.length !== 12 || !(anno > 0)) throw new Error('pvgis: risposta inattesa');
     return json({ ok: true, anno, mesi });
   }));
+}
+
+// temporanea: che cosa risponde il rilievo laser a Cloudflare, su un punto fisso
+async function diagnosi() {
+  const base = '://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_LAZIO.map&service=WMS&version=1.3.0&request=GetFeatureInfo', q = '&styles=&crs=EPSG:4326&bbox=41.5846820,12.6600032,41.5847220,12.6600432&width=3&height=3&i=1&j=1&format=image/png&info_format=text/plain', o = [];
+  for (const [n, u, opz] of [
+    ['https last', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q, {}],
+    ['https dtm', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DTM&query_layers=EL.LIDAR.LAZIO.1x1.DTM' + q, {}],
+    ['http last', 'http' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q, {}],
+    ['https manuale', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q, { redirect: 'manual' }],
+    ['https senza cache', 'https' + base + '&layers=EL.LIDAR.LAZIO.1x1.DSM_LAST&query_layers=EL.LIDAR.LAZIO.1x1.DSM_LAST' + q + '&z=' + Date.now(), { cache: 'no-store' }]]) {
+    try { const r = await fetch(u, { headers: { 'User-Agent': AGENTE, Accept: '*/*' }, signal: AbortSignal.timeout(15000), ...opz }); o.push({ n, stato: r.status, url: r.url.slice(0, 60), dove: (r.headers.get('location') || '').slice(0, 60), server: r.headers.get('server'), cf: r.headers.get('cf-cache-status'), eta: r.headers.get('age'), testo: (await r.text()).slice(0, 500) }); } catch (e) { o.push({ n, errore: String(e).slice(0, 200) }); }
+  }
+  return json(o);
 }
