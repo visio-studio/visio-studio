@@ -708,12 +708,18 @@ Codice **`reception26`** → `/area-rc26`, con `noindex` in `_headers`. È un pr
 curvo cannettato, ante del sottoscala, listelli oscuranti sul parapetto della scala.
 - I sorgenti non sono nel repo: modello, tavole (`tavole.html` → PDF A3 da Chrome headless), DXF e render
   sono stati fatti nella sessione di Claude del 9-12/12. Nel sito c'è solo il risultato: pagina, `3d/` col GLB,
-  `img/`, `render/`, `scarica/` (PDF 9 tavole, DXF 1:1 in mm, SKP).
+  `img/`, `render/`, `scarica/` (PDF 10 tavole, PDF viste 3D, DXF 1:1 in mm, SKP).
 - `.gitattributes` ha `*.dxf binary`, così git non tocca i fine riga del DXF.
 - Rev. 02 (12/12): ante laccate bianco opaco e 14 listelli in rovere 4 × 8 cm sulla faccia esterna del
   parapetto, ogni 16 cm, testa al soffitto e base inclinata sfalsata (tav. 06).
-- Render: Gemini sui fotoinserimenti del modello nelle foto del rilievo. Gemini disegna la scala aperta, con
-  i listelli appesi di lato: la nota sotto i render lo dice. Nella vista dal lato vetrata sbagliava la parte nascosta
+- Rev. 03 (18/12): 36 listelli. Il fondo segue una linea parallela alla rampa, 9,2 cm sopra l'intradosso
+  (circa 10 cm sopra le ante: più in basso ne bloccherebbero l'apertura). 1–14 sul parapetto, 15–18 sul muro
+  del vano scala, 19–27 da 20 cm sul bordo del pianerottolo fino al pilastro, C1–C9 all'angolo (muretto curvo
+  e sopra il lato corto del bancone, sul piano di cortesia). Tavole 06 e 07; il listello 20 sta 8 mm sopra la
+  testa dell'anta A4 (da verificare in opera). PDF «viste 3D» a parte, 17 pagine. SKP = file v4.
+- Render: Gemini sui fotoinserimenti del modello nelle foto del rilievo, sempre con una seconda immagine:
+  il modello visto dalla stessa camera. La nota sotto i render dice che scala e fondo dei listelli sono
+  indicativi. Nella vista dal lato vetrata sbagliava la parte nascosta
   dal cartellone: prima un mobile basso nel passaggio, poi ante a partire dal pilastro della bacheca, che
   chiudevano anche il passaggio del personale. Si risolve dandogli come seconda immagine il modello 3D visto
   dalla stessa camera della foto, come riferimento della geometria.
