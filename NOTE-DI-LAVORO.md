@@ -738,6 +738,18 @@ interne, sempre dallo stesso punto.
   `#atmo .chiudi{display:none}` veniva dopo quella per schermi piccoli. Il pannello, una volta aperto, non si chiudeva.
 - Blender: Smart App Control blocca lo zip 5.2 (una DLL non firmata). Si usa Blender 5.3.1 dal Microsoft Store tramite
   `script\blender.ps1` (`Blender-Esegui`).
+- Dopo la prova sul telefono (22/12 sera): con il pannello aperto non si vedeva cosa si accendeva. Ora:
+  - interruttori nella scena: un pulsante su ogni luce (sotto il punto luminoso, con un trattino) e sulla porta;
+  - la vista si gira verso la luce o la porta comandata dal pannello;
+  - la porta della zona notte si apre animata, con 10 fotogrammi ritagliati sulla porta (`s-sog__porta-00…90.jpg`,
+    90 KB in tutto). Si apre e si chiude anche toccandola nel panorama;
+  - sul telefono il pannello è una striscia bassa con i comandi in fila, al posto della tendina alta.
+  `stati.json` ha i punti degli interruttori (`p`, mm del modello) e i dati dell'animazione (`anim`).
+- Pagina area-gr26 (22/12 sera): sezioni Tour 360 e Render ridisegnate con lo stesso blocco per casa, destra e
+  sinistra affiancate su schermo largo e una sotto l'altra sul telefono. Anteprime e pulsanti arrotondati come nel tour,
+  stanze come pillole, punto oro sulle stanze con «Atmosfera». I render: il primo grande e gli altri due per riga; sul
+  telefono si scorrono di lato (la sezione passa da 5600 a 1000 px di altezza). Corretto anche lo sbordo laterale delle
+  colonne dei render sul telefono.
 - Prossimi passi: d-pra, d-cam, d-b1, d-ter, poi s-pra, s-cam, s-b2 e s-ter
   (terrazzi solo giorno/sera). Poi render fissi del soggiorno-cucina destra con luci comandabili e tre pacchetti di
   finiture, da concordare prima di renderizzare.
