@@ -11,76 +11,89 @@
 <link rel="stylesheet" href="/font/visio.css">
 <style>
 /* Tour a 360°: un panorama renderizzato per stanza; ci si guarda intorno trascinando, ci si sposta coi cerchi a terra o con l'elenco */
-:root{--bg:#0A0A0A;--panel:rgba(14,14,14,.82);--ink:#fff;--muted:#9a9a9a;--accent:#C9A96E;--on-accent:#0A0A0A;--line:rgba(255,255,255,.14);--sans:'Inter',sans-serif;color-scheme:dark}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow:hidden}
+:root{--bg:#0A0A0A;--glass:rgba(18,16,13,.72);--ink:#fff;--muted:rgba(255,255,255,.6);--accent:#C9A96E;--accent2:#E4CC9A;--on-accent:#0A0A0A;--line:rgba(201,169,110,.28);--line2:rgba(255,255,255,.1);--sans:'Inter',sans-serif;--sh:0 10px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);--bl:blur(14px) saturate(1.3);color-scheme:dark}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:grab}
 #c.giu{cursor:grabbing}
-.top{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+button{-webkit-tap-highlight-color:transparent}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.top{position:fixed;z-index:5;left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 .top>*{pointer-events:auto}
-.tit{background:var(--panel);border:1px solid var(--line);padding:10px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.tit a{color:var(--accent);text-decoration:none;font-size:12px}
-.tit p{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin:4px 0 2px}
-.tit h1{font:300 24px/1.1 'Cormorant Garamond',serif;margin:0}
-.nota{font-size:11px;color:var(--muted);max-width:300px;margin-top:6px}
-.stanze{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;overflow-x:auto;padding:0 calc(16px + env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tit{display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid var(--line2);border-radius:18px;padding:12px 18px 12px 12px;box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);max-width:380px}
+.tit .tt{min-width:0}
+.tit a.back{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);color:var(--accent);text-decoration:none;transition:background .2s,color .2s}
+.tit a.back:hover{background:var(--accent);color:var(--on-accent)}
+.tit p{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:500;letter-spacing:2.6px;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.tit p::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(201,169,110,.22);animation:live 2.4s ease-in-out infinite}
+@keyframes live{50%{box-shadow:0 0 0 6px rgba(201,169,110,0)}}
+.tit h1{font:300 30px/1.02 'Cormorant Garamond',serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nota{font-size:11.5px;color:var(--muted);line-height:1.55;max-width:280px;margin-top:6px}
+.stanze{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;overflow-x:auto;padding:6px calc(16px + env(safe-area-inset-right,0px)) 6px calc(16px + env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .stanze::-webkit-scrollbar{display:none}
-.stanze span{flex:none;align-self:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:0 4px 0 8px}
-.stanze button{flex:none;font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.stanze button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-/* le due case sono separate: il selettore in testa all'elenco cambia casa, l'elenco mostra solo le stanze di quella in cui sei */
-.stanze .case{flex:none;display:flex;border:1px solid var(--accent);margin-right:4px;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.stanze .case button{border:0;background:transparent;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;padding:9px 12px;backdrop-filter:none;-webkit-backdrop-filter:none}
-.stanze .case button[aria-pressed="false"]:hover{color:var(--accent)}
+.stanze button{flex:none;font:inherit;font-size:12.5px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);color:rgba(255,255,255,.86);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);transition:background .25s,color .25s,border-color .25s}
+.stanze button:hover{border-color:var(--line);color:#fff}
+.stanze button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent;color:var(--on-accent);font-weight:500;box-shadow:0 6px 20px rgba(201,169,110,.35)}
+/* le due case sono separate: il selettore in testa all'elenco cambia casa (su telefono sta in una riga sua, sopra le stanze) */
+.stanze .case{flex:none;display:flex;padding:3px;margin-right:6px;border-radius:999px;background:rgba(12,11,9,.88);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+.stanze .case button{border:0;background:transparent;box-shadow:none;font-size:10px;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;padding:8px 13px;color:var(--muted);backdrop-filter:none;-webkit-backdrop-filter:none}
+.stanze .case button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--on-accent);box-shadow:none}
+.stanze .case button[aria-pressed="false"]:hover{color:var(--accent2)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#hint{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:7px 12px;font-size:12px;color:#ddd;white-space:nowrap;transition:opacity .6s;pointer-events:none}
-#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:20px;background:var(--bg);transition:opacity .5s}
-#load b{display:block;font:300 28px/1.2 'Cormorant Garamond',serif;color:#fff;margin-bottom:8px}
-#spin{position:fixed;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));background:var(--panel);border:1px solid var(--line);padding:7px 11px;font-size:12px;color:#ddd}
-.et{position:fixed;left:0;top:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(10,10,10,.72);border:1px solid rgba(201,169,110,.6);padding:4px 8px;white-space:nowrap;pointer-events:none;transition:opacity .2s}
-@media (max-width:640px){.tit h1{font-size:19px}.nota{display:none}#hint{font-size:11px}.et{font-size:10px}}
+#hint{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--glass);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-size:12px;color:rgba(255,255,255,.88);white-space:nowrap;transition:opacity .6s;pointer-events:none;box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--muted);font-size:10px;letter-spacing:3px;text-transform:uppercase;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#1d1a16,#0a0a0a 70%);transition:opacity .5s}
+#load b{display:block;font:300 34px/1.15 'Cormorant Garamond',serif;letter-spacing:.5px;text-transform:none;color:#fff;margin-bottom:14px}
+#load b em{font-style:italic;color:var(--accent2)}
+#load i{display:block;width:140px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;animation:ld 1.4s linear infinite}
+@keyframes ld{from{background-position:100% 0}to{background-position:-100% 0}}
+#spin{position:fixed;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;color:#fff;backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+.et{position:fixed;left:0;top:0;font-size:10.5px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:#fff;background:rgba(14,12,10,.72);border:1px solid rgba(201,169,110,.55);border-radius:999px;padding:6px 12px;white-space:nowrap;pointer-events:none;transition:opacity .2s;box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:640px){.top{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));gap:8px}.tit{gap:10px;padding:8px 12px 8px 8px;border-radius:15px;min-width:0}.tit a.back{width:34px;height:34px;border-radius:10px}.tit p{font-size:8.5px;letter-spacing:2px}.tit h1{font-size:22px}.nota{display:none}#hint{font-size:11px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}.et{font-size:9.5px;padding:5px 10px}.stanze{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:calc(10px + env(safe-area-inset-left,0px))}.stanze button{font-size:12px;padding:9px 14px}.stanze{-webkit-mask-image:none;mask-image:none}.stanze .case{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(66px + env(safe-area-inset-bottom,0px));margin:0}#hint{bottom:calc(118px + env(safe-area-inset-bottom,0px))}}
 /* mappa della casa: piccola in alto a destra (dove sei e verso dove guardi), grande a tutto schermo con tutti i punti cliccabili */
-#mappa{position:relative;flex:none;width:228px;background:var(--panel);border:1px solid var(--line);padding:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#mappa .mt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
-#mappa .mt b{font-weight:400;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mappa .mt button{font:inherit;font-size:12px;line-height:1;padding:6px 9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none}
-#mappa .mt button:hover{border-color:var(--accent);color:var(--accent)}
+#mappa{position:relative;flex:none;width:228px;background:var(--glass);border:1px solid var(--line2);border-radius:18px;padding:10px;box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+#mappa .mt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding-left:4px}
+#mappa .mt b{font-weight:500;font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mappa .mt button{font:inherit;font-size:12px;line-height:1;padding:7px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer;flex:none;transition:background .2s,color .2s}
+#mappa .mt button:hover{background:var(--accent);color:var(--on-accent)}
 #mappa .mtipi{display:none;gap:4px;margin-left:auto}
-.mp{position:relative;background:#fff;line-height:0}
+.mp{position:relative;background:#fff;line-height:0;border-radius:10px;overflow:hidden}
 .mp img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
 #mpunti{position:absolute;inset:0}
 .mp .pt{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;line-height:1.2}
-.mp .pt i{display:block;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #7a5f30;box-shadow:0 0 0 1.5px rgba(255,255,255,.85);transition:transform .15s}
+.mp .pt i{display:block;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #7a5f30;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.3);transition:transform .15s}
 .mp .pt:hover i,.mp .pt:focus-visible i{transform:scale(1.35)}
-.mp .pt.qui i{background:var(--accent);border-color:#1a1a1a;width:12px;height:12px}
+.mp .pt.qui i{background:var(--accent);border-color:#1a1a1a;width:12px;height:12px;animation:qui 2s ease-in-out infinite}
+@keyframes qui{50%{box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 0 7px rgba(201,169,110,.35)}}
 .mp .pt span{display:none}
 .mp .cono{position:absolute;left:0;top:0;width:70px;height:70px;margin:-35px 0 0 -35px;pointer-events:none;overflow:visible}
-#mappa.grande{position:fixed;inset:0;z-index:20;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(8,8,8,.95);border:0}
+#mappa.grande{position:fixed;inset:0;z-index:20;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(8,8,8,.94);border:0;border-radius:0}
 #mappa.grande .mt{width:min(92vw,980px)}
 #mappa.grande .mt b{font-size:11px}
-#mappa.grande .mtipi{display:flex}
-#mappa.grande .mtipi button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-#mappa.grande .mp{width:fit-content}
+#mappa.grande .mtipi{display:flex;padding:3px;border-radius:999px;border:1px solid var(--line)}
+#mappa.grande .mtipi button{border:0;border-radius:999px;padding:7px 12px;font-size:10px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+#mappa.grande .mtipi button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--on-accent)}
+#mappa.grande .mp{width:fit-content;border-radius:14px}
 #mappa.grande .mp img{width:auto;max-width:min(92vw,980px);max-height:calc(100vh - 110px);max-height:calc(100svh - 110px)}
 #mappa.grande .pt{width:30px;height:30px;margin:-15px 0 0 -15px}
 #mappa.grande .pt i{width:13px;height:13px}
 #mappa.grande .pt.qui i{width:16px;height:16px}
-#mappa.grande .pt span{display:block;position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:-4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#1a1a1a;background:rgba(255,255,255,.88);padding:2px 5px;white-space:nowrap;pointer-events:none}
+#mappa.grande .pt span{display:block;position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:-2px;font-size:9.5px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#1a1a1a;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 7px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #mappa.grande .cono{width:120px;height:120px;margin:-60px 0 0 -60px}
-@media (max-width:640px){#mappa.grande .mt button{padding:9px 11px}#mappa{width:124px;padding:6px}#mappa .mt{margin-bottom:5px}#mappa .mt b{font-size:8.5px;letter-spacing:1.5px}#mappa .mt button{padding:5px 7px}#mappa.grande .pt span{font-size:9px}}
+@media (max-width:640px){#mappa.grande .mt button{padding:9px 11px}#mappa{width:118px;padding:6px;border-radius:14px}#mappa .mt{margin-bottom:5px;padding-left:2px}#mappa:not(.grande) .mt b{display:none}#mappa .mt{justify-content:flex-end}#mappa .mt button{padding:5px;border-radius:8px}#mappa .mt svg.i{width:14px;height:14px}.mp{border-radius:8px}#mappa.grande .pt span{font-size:9px}}
+@media (prefers-reduced-motion:reduce){.tit p::before,.mp .pt.qui i,#load i{animation:none}}
 </style>
 </head>
 <body>
 <main>
 <canvas id="c" tabindex="0" aria-label="Tour a 360 gradi del progetto: trascina per guardarti intorno"></canvas>
 <div class="top">
-  <div class="tit"><a class="back" href="../#tour">← Torna al progetto</a>
-    <p id="tipo">Tour 360 · progetto</p><h1 id="dove">Soggiorno</h1>
-    <div class="nota">Render del modello di progetto, lo stesso dei render: forme, arredi e materiali del progetto, luce simulata. Tessili e oggetti sono indicativi.</div></div>
+  <div class="tit"><a class="back" href="../#tour" aria-label="Torna al progetto" title="Torna al progetto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="tt">
+    <p id="tipo">Tour 360</p><h1 id="dove">Soggiorno</h1>
+    <div class="nota">Render del modello di progetto, lo stesso dei render: forme, arredi e materiali del progetto, luce simulata. Tessili e oggetti sono indicativi.</div></div></div>
   <nav id="mappa" aria-label="Mappa della casa" hidden>
     <div class="mt"><b id="mtit">Mappa</b>
       <div class="mtipi" role="group" aria-label="Tipologia mostrata sulla mappa"><button type="button" data-c="destra" aria-pressed="false">Destra</button><button type="button" data-c="sinistra" aria-pressed="false">Sinistra</button></div>
-      <button type="button" id="mgr" aria-expanded="false" aria-label="Ingrandisci la mappa" title="Ingrandisci la mappa">&#10530;</button></div>
+      <button type="button" id="mgr" aria-expanded="false" aria-label="Ingrandisci la mappa" title="Ingrandisci la mappa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
     <div class="mp"><img id="mimg" alt="" draggable="false"><svg class="cono" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="cg"><stop offset="0" stop-color="#C9A96E" stop-opacity=".85"/><stop offset="1" stop-color="#C9A96E" stop-opacity="0"/></radialGradient></defs><path d="M0 0 L-24 -44 A50 50 0 0 1 24 -44 Z" fill="url(#cg)"/></svg><div id="mpunti"></div></div>
   </nav>
 </div>
@@ -88,12 +101,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <div id="etichette"></div>
 <div class="stanze" id="stanze" role="toolbar" aria-label="Stanze del tour"></div>
 <div id="hint">Trascina per guardarti intorno · tocca i cerchi a terra per spostarti</div>
-<div id="load"><div><b>Progetto Gruppo Raggi</b>Carico il tour…</div></div>
+<div id="load"><div><b>Gruppo Raggi · <em>Tour 360</em></b>Carico il tour<i></i></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 const $=id=>document.getElementById(id);const qs=new URLSearchParams(location.search);const TOUCH=matchMedia('(pointer:coarse)').matches;
-if(qs.has('emb')){const b=document.querySelector('.back');b.textContent='Apri a schermo intero ↗';b.href=location.pathname;b.target='_top';}
+if(qs.has('emb')){const b=document.querySelector('.back');b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';b.setAttribute('aria-label','Apri a schermo intero');b.title='Apri a schermo intero';b.href=location.pathname;b.target='_top';}
 $('hint').textContent=TOUCH?'Trascina per guardarti intorno · tocca i cerchi a terra per spostarti':'Trascina per guardarti intorno · rotella per lo zoom · clic sui cerchi a terra per spostarti';
 // punti di vista (coordinate del modello, metri) e chi vede chi: generati insieme ai panorami.
 // Le porte del modello sono chiuse: le stanze si collegano comunque al corridoio o alla zona giorno (PORTE)
@@ -154,7 +167,7 @@ function mDisegna(casa){if(!MAPPE||!MAPPE[casa])return;mCasa=casa;$('mimg').src=
 function mQui(){if(!cur)return;mp.querySelectorAll('.pt').forEach(b=>{const s=b.dataset.id===cur.id;b.classList.toggle('qui',s);s?b.setAttribute('aria-current','location'):b.removeAttribute('aria-current');});mCono();}
 function mCono(){if(!MAPPE||!cur||mCasa!==cur.p){cono.style.display='none';return;}const [l,t]=mPos(cur);cono.style.display='';
  cono.style.left=l+'%';cono.style.top=t+'%';cono.style.transform=`rotate(${90-yaw*180/Math.PI}deg)`;}
-function mGrande(si){mp.classList.toggle('grande',si);$('mgr').setAttribute('aria-expanded',si);$('mgr').innerHTML=si?'&#215;':'&#10530;';
+function mGrande(si){mp.classList.toggle('grande',si);$('mgr').setAttribute('aria-expanded',si);$('mgr').innerHTML=si?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
  $('mgr').setAttribute('aria-label',si?'Chiudi la mappa':'Ingrandisci la mappa');$('mgr').title=$('mgr').getAttribute('aria-label');
  if(!si&&cur&&mCasa!==cur.p)mDisegna(cur.p);(si?(mp.querySelector('.pt.qui')||$('mgr')):$('mgr')).focus();}
 if(MAPPE){mp.hidden=false;$('mgr').onclick=()=>mGrande(!mp.classList.contains('grande'));
@@ -166,7 +179,7 @@ async function vai(q,daElenco){if(cur&&cur.id===q.id)return;
  // camminando si arriva guardando nella direzione del passo; dall'elenco si arriva verso il punto scelto dal progetto
  let nuovoYaw=Math.PI/2;
  if(cur&&!daElenco&&cur.p===q.p){const d=dirModello(q,q.x-cur.x,q.z-cur.z);if(d.length()>0.1)nuovoYaw=Math.atan2(-d.x,-d.z);}
- const prec=cur;cur=q;$('dove').textContent=q.n;$('tipo').textContent='Tour 360 · tipologia '+q.p;
+ const prec=cur;cur=q;$('dove').textContent=q.n;$('tipo').textContent='Tour 360 · '+q.p;
  // l'indirizzo segue la stanza: ricaricando o condividendo il link si resta nella stessa casa e stanza
  const u=new URL(location.href);u.searchParams.set('p',q.id);u.searchParams.delete('casa');if(prec)u.searchParams.delete('yaw');history.replaceState(null,'',u);
  if(MAPPE){if(mCasa!==q.p)mDisegna(q.p);else mQui();}

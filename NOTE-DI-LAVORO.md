@@ -743,6 +743,8 @@ riportare i crediti residui prima di generare**, anche per i lotti.
 - `nano-banana` senza suffisso **ignora le immagini di riferimento**.
 - Non esiste uno strumento per generare video: quelli li produce Matteo.
 
+Interfaccia ridisegnata il 22/12/2026, uguale nel visore 3D (`3d/index.html`) e nel tour (`3d/tour.html`): pannelli in vetro scuro arrotondati, oro in sfumatura, icone SVG. Nel visore il selettore Destra/Sinistra è sempre visibile, le viste (3D, Pianta, Soffitti, Taglio) stanno in una barra in basso, lo zoom ha anche «centra» e il caricamento mostra la percentuale. Nel tour, su telefono, il selettore delle case sta in una riga sopra le stanze. In pagina il velo touch è «Esplora in 3D»; «Fine» sta a sinistra, a metà altezza.
+
 **Il metodo che funziona**: passare come riferimento i frame della villa
 (`img/journey-2/frame-0075.jpg` per i materiali interni, `frame-0145.jpg` per
 esterni e luce), e per gli elaborati successivi passare **il precedente** —
