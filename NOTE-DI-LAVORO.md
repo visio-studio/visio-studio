@@ -712,28 +712,33 @@ Quarto giro, 5/12 sera (pubblicato con 42ff414; dettagli nel `LEGGIMI.md` di `To
 - Render del bagno padronale sinistra (`Bagno_2`): tolta la finestra finta, aggiunto il pilastro a tutta altezza tra
   doccia e sanitari.
 
-Tour, pannello «Atmosfera» (22/12, prova solo sul soggiorno destra `d-sog`, **non pubblicato**): il visitatore accende
-e spegne le luci circuito per circuito, passa dal giorno alla sera e abbassa le tapparelle, sempre dallo stesso punto.
+Tour, pannello «Atmosfera» (22/12, prova sui due soggiorni `d-sog` e `s-sog`, **non pubblicato**): il visitatore
+accende e spegne le luci circuito per circuito, passa dal giorno alla sera, abbassa le tapparelle e apre le porte
+interne, sempre dallo stesso punto.
 - Il pannello in `tour.html` è del commit 98948f5 e compare solo per i punti elencati in `tour/stati.json`. Gli altri
   punti restano come prima.
-- Per ogni punto ci sono quattro basi senza luci artificiali (`giorno`, `giorno-tapp`, `sera`, `sera-tapp`) e una
-  passata per circuito (solo quella luce, fondo nero) in `tour/stati/`.
+- Per ogni punto ci sono quattro basi senza luci artificiali (`giorno`, `giorno-tapp`, `sera`, `sera-tapp`), più
+  `porte` dove si vede una porta interna, e una passata per circuito (solo quella luce, fondo nero) in `tour/stati/`.
 - Lo shader somma in lineare la base e le passate accese, con il dimmer. Le passate si scaricano solo quando si accende
   quella luce.
 - Lo stato sta nell'indirizzo: `&ora=sera&luci=led,sospensione&tapp=1&porte=1`. Le luci con `"def":true` si accendono
   da sole passando alla sera. `"ico"` dà a un circuito l'icona di un altro (il sottopensile usa quella dei LED).
 - Render con `Tour360_Raggi\script\tour_stati.py`, tutti in vista Standard con la stessa esposizione e senza clamp.
-  La somma delle cinque passate differisce dell'1,78 % dal render unico con tutte le luci (limite 3 %).
+  La somma delle cinque passate differisce dal render unico con tutte le luci dell'1,78 % nel soggiorno destra e
+  dell'1,57 % nel sinistro (limite 3 %).
 - Le tapparelle (antracite RAL 7016) non sono nei modelli: le aggiunge `script\tapparelle.py` in Blender al momento del
   render.
-- Il soggiorno non ha la base «porte aperte»: da lì si vedono solo il portoncino d'ingresso e una vetrata fissa.
+- Porte: nel soggiorno sinistra la porta della zona notte, a filo e rivestita come la parete blu-grigia, si apre verso
+  il corridoio delle camere, con la cerniera dalla parte opposta alla maniglia (`porta_apribile()` nello script). Nel
+  soggiorno destra, nello stesso passaggio, c'è solo un vano con un vetro sottile e senza anta, e il portoncino
+  darebbe sul pianerottolo non modellato: lì niente base `porte`.
 - `_headers`: `tour/stati/*` ha cache immutable. Per rifare un punto pubblicato, i file cambiano nome (`REV` nello
   script).
 - Corretto un difetto del pannello: su telefono il pulsante di chiusura non compariva, perché la regola base
   `#atmo .chiudi{display:none}` veniva dopo quella per schermi piccoli. Il pannello, una volta aperto, non si chiudeva.
 - Blender: Smart App Control blocca lo zip 5.2 (una DLL non firmata). Si usa Blender 5.3.1 dal Microsoft Store tramite
   `script\blender.ps1` (`Blender-Esegui`).
-- Prossimi passi, dopo l'ok del cliente sulla prova: d-pra, d-cam, d-b1, d-ter, poi s-sog, s-pra, s-cam, s-b2 e s-ter
+- Prossimi passi, dopo l'ok del cliente sulla prova: d-pra, d-cam, d-b1, d-ter, poi s-pra, s-cam, s-b2 e s-ter
   (terrazzi solo giorno/sera). Poi render fissi del soggiorno-cucina destra con luci comandabili e tre pacchetti di
   finiture, da concordare prima di renderizzare.
 
