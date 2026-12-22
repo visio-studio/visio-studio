@@ -693,6 +693,7 @@ Terzo giro del 5/12, sulle osservazioni del cliente a tour e render:
   - la pipeline la usa con `aggiorna.ps1 -casa destra -modello <file>` (stessa opzione in `viste_extra.ps1`);
   - l'originale è in `modelli\copia_5dic_prima_bagno1`;
   - prima di modificare ancora la destra bisogna aprire il file modificato, o ricopiarlo su `tour_destra.skp`.
+  - Superato dal quarto giro: oggi `tour_destra_bagno1_5dic.skp` è più vecchio di `tour_destra.skp` e non va usato.
 - Render nuovi:
   - cucina sinistra (pranzo verso soggiorno), con la cornice in ceramica chiara come il top: fascia sopra i pensili e
     fianchi accanto al forno;
@@ -701,6 +702,40 @@ Terzo giro del 5/12, sulle osservazioni del cliente a tour e render:
   - secondo bagno destra con soffione, miscelatore con doccetta, accessori sul lavabo e cassetti visibili;
   - padronale destra rifatto sul modello modificato.
 - `viste_extra.rb`: senza `eye` usa la camera della scena.
+
+Quarto giro, 5/12 sera (pubblicato con 42ff414; dettagli nel `LEGGIMI.md` di `Tour360_Raggi`):
+- Bagno padronale destra: la ceramica bordeaux diventa Florim Neutra 6.0 «13 Corallo», su richiesta del cliente.
+- Il cliente ha corretto da sé i due modelli SketchUp. Da qui in poi quelli sono i modelli di riferimento:
+  `modelli\tour_destra.skp` e `tour_sinistra.skp` sono copie identiche dei suoi file. I nostri modelli di prima sono in
+  `modelli\copia_5dic_prima_modelli_cliente`. 3D, piante, DWG e panorami dei bagni rifatti con
+  `script\aggiorna_modelli_cliente.ps1`.
+- Render del bagno padronale sinistra (`Bagno_2`): tolta la finestra finta, aggiunto il pilastro a tutta altezza tra
+  doccia e sanitari.
+
+Tour, pannello «Atmosfera» (22/12, prova solo sul soggiorno destra `d-sog`, **non pubblicato**): il visitatore accende
+e spegne le luci circuito per circuito, passa dal giorno alla sera e abbassa le tapparelle, sempre dallo stesso punto.
+- Il pannello in `tour.html` è del commit 98948f5 e compare solo per i punti elencati in `tour/stati.json`. Gli altri
+  punti restano come prima.
+- Per ogni punto ci sono quattro basi senza luci artificiali (`giorno`, `giorno-tapp`, `sera`, `sera-tapp`) e una
+  passata per circuito (solo quella luce, fondo nero) in `tour/stati/`.
+- Lo shader somma in lineare la base e le passate accese, con il dimmer. Le passate si scaricano solo quando si accende
+  quella luce.
+- Lo stato sta nell'indirizzo: `&ora=sera&luci=led,sospensione&tapp=1&porte=1`. Le luci con `"def":true` si accendono
+  da sole passando alla sera. `"ico"` dà a un circuito l'icona di un altro (il sottopensile usa quella dei LED).
+- Render con `Tour360_Raggi\script\tour_stati.py`, tutti in vista Standard con la stessa esposizione e senza clamp.
+  La somma delle cinque passate differisce dell'1,78 % dal render unico con tutte le luci (limite 3 %).
+- Le tapparelle (antracite RAL 7016) non sono nei modelli: le aggiunge `script\tapparelle.py` in Blender al momento del
+  render.
+- Il soggiorno non ha la base «porte aperte»: da lì si vedono solo il portoncino d'ingresso e una vetrata fissa.
+- `_headers`: `tour/stati/*` ha cache immutable. Per rifare un punto pubblicato, i file cambiano nome (`REV` nello
+  script).
+- Corretto un difetto del pannello: su telefono il pulsante di chiusura non compariva, perché la regola base
+  `#atmo .chiudi{display:none}` veniva dopo quella per schermi piccoli. Il pannello, una volta aperto, non si chiudeva.
+- Blender: Smart App Control blocca lo zip 5.2 (una DLL non firmata). Si usa Blender 5.3.1 dal Microsoft Store tramite
+  `script\blender.ps1` (`Blender-Esegui`).
+- Prossimi passi, dopo l'ok del cliente sulla prova: d-pra, d-cam, d-b1, d-ter, poi s-sog, s-pra, s-cam, s-b2 e s-ter
+  (terrazzi solo giorno/sera). Poi render fissi del soggiorno-cucina destra con luci comandabili e tre pacchetti di
+  finiture, da concordare prima di renderizzare.
 
 ### `area-rc26` — Reception dell'atrio (12 dicembre 2026)
 

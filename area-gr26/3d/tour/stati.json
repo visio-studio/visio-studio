@@ -1,0 +1,3 @@
+{
+"d-sog":{"basi":{"giorno":"d-sog__giorno.jpg","giorno-tapp":"d-sog__giorno-tapp.jpg","sera":"d-sog__sera.jpg","sera-tapp":"d-sog__sera-tapp.jpg"},"luci":[{"id":"led","n":"Gole LED","f":"d-sog__L-led.jpg","def":true},{"id":"faretti","n":"Faretti","f":"d-sog__L-faretti.jpg"},{"id":"sospensione","n":"Sospensione sul tavolo","f":"d-sog__L-sospensione.jpg","def":true},{"id":"lampade","n":"Lampada da terra","f":"d-sog__L-lampade.jpg"},{"id":"sottopensile","n":"LED sottopensile","f":"d-sog__L-sottopensile.jpg","ico":"led"}],"tapparelle":true}
+}

@@ -60,6 +60,11 @@
 /area-gr26/*
   X-Robots-Tag: noindex, nofollow
 
+# Gruppo Raggi, tour: basi e passate luce del pannello Atmosfera. Un file pubblicato non cambia più: se si rifà un
+# punto, i file prendono un nome nuovo (REV in tour_stati.py) e tour/stati.json, che non ha cache lunga, li indica.
+/area-gr26/3d/tour/stati/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Area Reception dell'atrio: tavole per il falegname, DXF, modello SketchUp e render fuori dai motori di ricerca
 /area-rc26/*
   X-Robots-Tag: noindex, nofollow
