@@ -712,7 +712,7 @@ Quarto giro, 5/12 sera (pubblicato con 42ff414; dettagli nel `LEGGIMI.md` di `To
 - Render del bagno padronale sinistra (`Bagno_2`): tolta la finestra finta, aggiunto il pilastro a tutta altezza tra
   doccia e sanitari.
 
-Tour, pannello «Atmosfera» (22/12, prova sui due soggiorni `d-sog` e `s-sog`, **non pubblicato**): il visitatore
+Tour, pannello «Atmosfera» (22/12, prova sui due soggiorni `d-sog` e `s-sog`, pubblicata il 22/12): il visitatore
 accende e spegne le luci circuito per circuito, passa dal giorno alla sera, abbassa le tapparelle e apre le porte
 interne, sempre dallo stesso punto.
 - Il pannello in `tour.html` è del commit 98948f5 e compare solo per i punti elencati in `tour/stati.json`. Gli altri
@@ -738,7 +738,7 @@ interne, sempre dallo stesso punto.
   `#atmo .chiudi{display:none}` veniva dopo quella per schermi piccoli. Il pannello, una volta aperto, non si chiudeva.
 - Blender: Smart App Control blocca lo zip 5.2 (una DLL non firmata). Si usa Blender 5.3.1 dal Microsoft Store tramite
   `script\blender.ps1` (`Blender-Esegui`).
-- Prossimi passi, dopo l'ok del cliente sulla prova: d-pra, d-cam, d-b1, d-ter, poi s-pra, s-cam, s-b2 e s-ter
+- Prossimi passi: d-pra, d-cam, d-b1, d-ter, poi s-pra, s-cam, s-b2 e s-ter
   (terrazzi solo giorno/sera). Poi render fissi del soggiorno-cucina destra con luci comandabili e tre pacchetti di
   finiture, da concordare prima di renderizzare.
 
