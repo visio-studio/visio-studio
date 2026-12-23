@@ -196,8 +196,10 @@ function materiale(op){const u={base:{value:NERO},op:{value:op},L:{value:Array(N
    vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
    vec3 srgb(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
    void main(){vec3 c=lin(texture2D(base,vUv).rgb);
-    // porta che si apre: fra due fotogrammi del ritaglio (pm), sfumato sui bordi del rettangolo pr (in pixel ps)
-    if(pf>0.&&vUv.x>pr.x&&vUv.x<pr.z&&vUv.y>pr.y&&vUv.y<pr.w){vec2 q=(vUv-pr.xy)/(pr.zw-pr.xy);
+    // porta che si apre: fra due fotogrammi del ritaglio (pm), sfumato sui bordi del rettangolo pr (in pixel ps);
+    // se la porta sta a cavallo del bordo del panorama il rettangolo esce a destra (pr.z>1) e riprende da sinistra
+    vec2 w=vUv;if(pr.z>1.&&w.x<pr.x)w.x+=1.;
+    if(pf>0.&&w.x>pr.x&&w.x<pr.z&&w.y>pr.y&&w.y<pr.w){vec2 q=(w-pr.xy)/(pr.zw-pr.xy);
      vec3 d=mix(lin(texture2D(PA,q).rgb),lin(texture2D(PB,q).rgb),pm);vec2 e=min(q,1.-q)*ps;c=mix(c,d,pf*clamp(min(e.x,e.y)/10.,0.,1.));}
    ${[...Array(NL).keys()].map(i=>`if(k[${i}]>0.)c+=k[${i}]*lin(texture2D(L[${i}],vUv).rgb);`).join('')}
     c=c/(1.+max(0.,max(c.r,max(c.g,c.b))-1.)*.5);gl_FragColor=vec4(srgb(c),op);}`});
@@ -296,7 +298,7 @@ const rc=new THREE.Raycaster();
 function clic(e){const m=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(m,cam);
  const h=rc.intersectObjects(anelli.children,true)[0];if(h){let o=h.object;while(o&&!o.userData.q)o=o.parent;if(o)vai(o.userData.q,false);return;}
  const A=cur&&STATI[cur.id]&&STATI[cur.id].anim;if(!A)return;const s=rc.intersectObject(sfere[davanti])[0];if(!s||!s.uv)return;
- const px=s.uv.x*A.W,py=(1-s.uv.y)*A.H,[x0,y0,w,hh]=A.r;if(px>x0+16&&px<x0+w-16&&py>y0+16&&py<y0+hh-16)atPorte(false);}
+ const [x0,y0,w,hh]=A.r;let px=s.uv.x*A.W;const py=(1-s.uv.y)*A.H;if(x0+w>A.W&&px<x0)px+=A.W;if(px>x0+16&&px<x0+w-16&&py>y0+16&&py<y0+hh-16)atPorte(false);}
 let hintT=setTimeout(nascondi,7000);function nascondi(){clearTimeout(hintT);$('hint').style.opacity=0;}
 // --- Atmosfera ---------------------------------------------------------------------------------------------
 const ICO={led:'<path d="M3 7h18M5 7v3h14V7"/><path d="M7 13.5 6 15M12 13.5V16M17 13.5l1 1.5"/>',faretti:'<circle cx="12" cy="7" r="3"/><path d="M9 12l-3 8M15 12l3 8M12 12v8"/>',sospensione:'<path d="M12 3v6"/><ellipse cx="12" cy="13" rx="7" ry="2.5"/><path d="M8 18l-1 2M16 18l1 2"/>',lampade:'<path d="M8 4h8l3 7H5Z"/><path d="M12 11v9M8 20h8"/>',specchio:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M4 12h1M19 12h1"/>',tapp:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 8h16M4 12h16M4 16h16"/>',porte:'<path d="M5 21V3h9v18M14 3l5 2v16l-5-2"/><circle cx="11.5" cy="12" r=".6"/>'};

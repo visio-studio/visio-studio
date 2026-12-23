@@ -750,9 +750,25 @@ interne, sempre dallo stesso punto.
   stanze come pillole, punto oro sulle stanze con «Atmosfera». I render: il primo grande e gli altri due per riga; sul
   telefono si scorrono di lato (la sezione passa da 5600 a 1000 px di altezza). Corretto anche lo sbordo laterale delle
   colonne dei render sul telefono.
-- Prossimi passi: d-pra, d-cam, d-b1, d-ter, poi s-pra, s-cam, s-b2 e s-ter
-  (terrazzi solo giorno/sera). Poi render fissi del soggiorno-cucina destra con luci comandabili e tre pacchetti di
-  finiture, da concordare prima di renderizzare.
+- Le altre stanze (23/12): «Atmosfera» c'è ora in dieci punti, cioè soggiorno, pranzo e cucina, camera matrimoniale,
+  bagno padronale e terrazzo di ciascuna casa (`d-pra`, `d-cam`, `d-b1`, `d-ter`, `s-pra`, `s-cam`, `s-b2`, `s-ter`).
+  - Pranzi come i soggiorni (cinque circuiti); camere con gole LED e lampade dei comodini, la sinistra anche con LED
+    della testata e applique; bagni con faretti e LED sotto il mobile, il destro anche con la plafoniera; terrazzi
+    solo giorno e sera, senza tapparelle, con le gole del soggiorno che si vedono dalla vetrata.
+  - Porte animate nuove: camera e bagno di ciascuna casa, più la porta della zona notte vista dal pranzo sinistra.
+    La camera destra e i due bagni si aprono verso il corridoio: verso l'interno l'anta passerebbe sull'occhio del
+    panorama o a pochi centimetri, e coprirebbe metà della vista.
+  - La porta del bagno destra sta dietro le spalle, a cavallo della cucitura del panorama: il ritaglio dei fotogrammi
+    può ora attraversare il bordo (`cuci()` nello script, e in `tour.html` shader e tocco con il rettangolo che
+    «gira»).
+  - Lampade e applique in coppia: l'interruttore nella scena va su una delle due (`lato`), non nel vuoto in mezzo.
+  - Somma delle passate contro il render unico: tra 0,88 % e 1,70 % (limite 3 %). Esposizione −1,1 dappertutto
+    tranne la camera sinistra (−0,8), più buia di giorno.
+  - Pagina: punto oro sulle dieci stanze, «Con luci, giorno e sera» sui terrazzi; nella descrizione del tour si dice
+    che luci e porte si comandano anche toccandole nella scena.
+  - I file nuovi in `tour/stati/` sono 106, 16 MB (il più grande 450 KB).
+- Prossimi passi: render fissi del soggiorno-cucina destra con luci comandabili e tre pacchetti di finiture, da
+  concordare prima di renderizzare; PDF di presentazione delle due case.
 
 ### `area-rc26` — Reception dell'atrio (12 dicembre 2026)
 
