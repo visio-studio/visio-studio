@@ -636,7 +636,10 @@ Da fare: render nuovi (il progetto è cambiato), rilievo sovrapposto anche nel v
 `raggi 26` con lo spazio: il controllo toglie gli spazi solo ai lati, così funzionano tutti e due). Due tipologie di appartamento, destra e
 sinistra. Pagina: copertina sul soggiorno destra, modello 3D in pagina con il passaggio destra/sinistra nel pannello
 (`3d/?c=destra|sinistra`, `&top` dall'alto), planimetrie in `scarica/`: PDF A3 1:50 arredate e senza arredi e DWG
-in millimetri con layer separati. Il tour 360 (`3d/tour.html`) ha 19 panorami 4096 px (prefisso `d-` destra, `s-`
+in millimetri con layer separati; accanto, le schede delle due case (`Gruppo_Raggi_scheda_tipologia_<casa>.pdf`, A4
+orizzontale, 15 e 16 pagine), fatte con `script\schede_pdf.js` di Tour360_Raggi e stampate con Chrome (passaggi nel suo
+`LEGGIMI.md`; il 23/12/2026 i link sono stati aggiunti a mano in `index.html`: `corpo_gr26.html`, da cui
+`crea_area.js` monta la pagina, è fermo al 5/12 e rimontarla cancellerebbe le modifiche successive). Il tour 360 (`3d/tour.html`) ha 19 panorami 4096 px (prefisso `d-` destra, `s-`
 sinistra; `?p=d-sog&yaw=…`) e una mappa della casa con la posizione e la direzione dello sguardo (`mappe.json`,
 `mappa-<casa>.jpg`). In `render/` ci sono 20 render: 9 destra, 11 sinistra.
 Il materiale di partenza non è nel repo: sta in `C:\Users\PC\Tour360_Raggi` (modelli SketchUp, OBJ, scene Blender,
