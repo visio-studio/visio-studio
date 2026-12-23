@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Casa La Manna — Progetto d'interni e cucina su misura · VISIO Studio</title>
+<meta name="description" content="Casa La Manna: render degli interni, scala in marmo Patagonia, cucina a parete disegnata in esecutivo con tavole, distinta di taglio e modello SketchUp.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/font/visio.css">
+<style>
+:root { --gold:#C9A96E; --dark:#0A0A0A; --dark2:#0F0F0F; --dark3:#141414; --light:#FAFAF8; --text:#1A1A1A; --border:#E0DDD8; }
+* { margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased; }
+html { scroll-behavior:smooth;overflow-x:clip;max-width:100%; }
+body { background:var(--dark);color:#fff;font-family:'Inter',sans-serif;font-weight:300;overflow-x:clip; }
+a { color:inherit;text-decoration:none; }
+.serif { font-family:'Cormorant Garamond',serif; }
+img { display:block;max-width:100%; }
+a:focus-visible,button:focus-visible { outline:2px solid var(--gold);outline-offset:3px; }
+
+/* navbar */
+#pnav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:.5px solid rgba(255,255,255,.07); }
+#pnav .pn-name { font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:4px; }
+#pnav .pn-by { display:flex;align-items:center;gap:11px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .3s; }
+#pnav .pn-by:hover { color:rgba(255,255,255,.85); }
+#pnav .nl-logo { height:20px;width:auto;display:block; }
+#pnav .nl-logo > * { fill:none;stroke:rgba(255,255,255,.6);stroke-width:8;stroke-linejoin:round;transition:stroke .3s; }
+#pnav .pn-by:hover .nl-logo > * { stroke:var(--gold); }
+
+/* copertina */
+#hero { position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center; }
+#hero > img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+#hero::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.25) 45%,rgba(10,10,10,.85)); }
+.hero-in { position:relative;z-index:2;padding:0 24px; }
+.hero-in p.k { font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px; }
+.hero-in h1 { font-family:'Cormorant Garamond',serif;font-size:clamp(42px,8vw,86px);font-weight:300;line-height:1.02;letter-spacing:2px; }
+.hero-in p.s { font-size:12px;color:rgba(255,255,255,.75);margin-top:16px;letter-spacing:1px; }
+.hero-scroll { position:absolute;bottom:34px;left:0;right:0;z-index:2;text-align:center;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55); }
+
+/* sezioni */
+section { padding:96px 40px; }
+.wrap { max-width:1060px;margin:0 auto; }
+.slab { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
+h2.st { font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.4vw,46px);font-weight:300;line-height:1.1;margin-bottom:18px; }
+h2.st em { font-style:italic;color:var(--gold); }
+p.sd { font-size:13px;color:rgba(255,255,255,.62);line-height:1.95;max-width:640px; }
+.chiara { background:var(--light);color:var(--text); }
+.chiara .slab,.chiara h2.st em { color:#7a5f30; }
+.chiara p.sd { color:#5f5f5f; }
+figure { margin:0; }
+figcaption { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);padding:10px 0 4px;line-height:1.6; }
+.chiara figcaption { color:#5f5f5f; }
+
+/* render: colonne che rispettano il formato di ogni immagine */
+#render { background:var(--dark2); }
+.vtit { font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin:64px 0 18px; }
+.vtit em { font-style:italic;color:var(--gold); }
+/* tutti i render sono 16:10: griglia a due colonne, che si legge da sinistra a destra */
+.rcol { display:grid;grid-template-columns:1fr 1fr;column-gap:3px;row-gap:12px; }
+.rcol img { width:100%;height:auto;aspect-ratio:16/10;background:#121212;transition:opacity .3s; }
+.rcol a:hover img { opacity:.88; }
+.cnote { font-size:12px;color:rgba(255,255,255,.55);line-height:1.8;margin-top:28px;max-width:760px; }
+
+/* scelte del progetto */
+.scelte { display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:44px; }
+.scelte div { background:var(--dark3);border:.5px solid rgba(255,255,255,.07);padding:24px 22px; }
+.scelte b { display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;line-height:1.2;margin-bottom:10px; }
+.scelte span { display:block;font-size:12px;color:rgba(255,255,255,.6);line-height:1.8; }
+
+/* cucina: tavole, dati, file */
+.tdls { display:flex;flex-wrap:wrap;column-gap:28px;row-gap:0; }
+.tdl { display:inline-block;margin-top:22px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#7a5f30;border-bottom:1px solid #7a5f30;padding-bottom:3px; }
+.ptit { font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin:72px 0 12px; }
+.ptit em { font-style:italic;color:#7a5f30; }
+.pgrid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px; }
+.pgrid a { display:block;background:#fff;border:1px solid var(--border);padding:10px; }
+.pgrid img { width:100%;aspect-ratio:1.414/1;object-fit:contain; }
+.pgrid figcaption { padding-top:8px; }
+.dati { display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:44px; }
+.dati div { background:#fff;border:1px solid var(--border);padding:18px 16px; }
+.dati b { display:block;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--text);line-height:1.1; }
+.dati span { display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6f6f6f;margin-top:8px;line-height:1.6; }
+.moduli { margin-top:44px;border-top:1px solid var(--border); }
+.moduli div { display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.75;color:#4f4f4f; }
+.moduli b { font-weight:500;color:var(--text);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding-top:2px; }
+.verif { margin-top:16px;max-width:780px; }
+.verif ol { margin:18px 0 0 18px; }
+.verif li { font-size:13px;color:#4f4f4f;line-height:1.85;margin-bottom:10px; }
+.verif li b { font-weight:500;color:var(--text); }
+
+/* prossimi passi */
+#passi { background:var(--dark); }
+.plist { margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:3px; }
+.plist div { background:var(--dark3);border:.5px solid rgba(255,255,255,.07);padding:20px 22px;font-size:13px;color:rgba(255,255,255,.7);line-height:1.8; }
+.plist div b { display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:8px; }
+
+/* chiusura */
+#fine { background:var(--dark2);text-align:center;border-top:.5px solid rgba(255,255,255,.08); }
+#fine h2 { font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,42px);font-weight:300;margin-bottom:14px; }
+#fine h2 em { font-style:italic;color:var(--gold); }
+#fine p { font-size:12px;color:rgba(255,255,255,.62);line-height:1.9;max-width:460px;margin:0 auto 28px; }
+.btn { display:inline-block;border:.5px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:15px 34px;transition:background .3s,color .3s;background:rgba(10,10,10,.6); }
+.btn:hover { background:var(--gold);color:var(--dark); }
+footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.55); }
+
+/* visualizzatore a schermo intero di render e tavole: frecce, dito, tastiera, Indietro del telefono */
+#lb { position:fixed;inset:0;z-index:300;background:rgba(8,8,8,.985);display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom; }
+#lb[hidden] { display:none; }
+#lb figure { display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%; }
+#lb img { max-width:min(94vw,1800px);max-height:calc(100vh - 140px);max-height:calc(100svh - 140px);width:auto;height:auto;object-fit:contain;background:#111;user-select:none;-webkit-user-drag:none; }
+#lb.pianta img { background:#fff; }
+#lb figcaption { font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.8);text-align:center;padding:0 70px;text-transform:none; }
+#lb figcaption b { color:var(--gold);font-weight:400;letter-spacing:2.5px;text-transform:uppercase;font-size:9px;margin-right:10px; }
+#lb button { position:absolute;background:rgba(20,20,20,.7);border:.5px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:48px;height:48px;font:300 22px/1 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .25s,color .25s; }
+#lb button:hover { border-color:var(--gold);color:var(--gold); }
+#lb .x { top:18px;right:18px; }
+#lb .p { left:18px;top:50%;transform:translateY(-50%); }
+#lb .n { right:18px;top:50%;transform:translateY(-50%); }
+#lb .c { position:absolute;top:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.55);pointer-events:none; }
+
+@media(max-width:900px){
+  section { padding:64px 20px; }
+  #pnav { padding:14px 20px; }
+  .pgrid,.scelte,.plist { grid-template-columns:1fr; }
+  .dati { grid-template-columns:1fr 1fr; }
+  .moduli div { grid-template-columns:1fr;gap:4px; }
+  footer { padding:20px;justify-content:center;text-align:center; }
+}
+@media(max-width:600px){ .rcol { grid-template-columns:1fr; } }
+@media(max-width:640px){ #lb .p,#lb .n { top:auto;bottom:16px;transform:none; } #lb img { max-height:calc(100svh - 190px); } #lb figcaption { padding:0 16px; } }
+</style>
+</head>
+<body>
+<nav id="pnav">
+  <span class="pn-name serif">CASA LA MANNA</span>
+  <a href="/" class="pn-by" aria-label="a cura di VISIO Studio — vai al sito">a cura di
+    <svg class="nl-logo" viewBox="262 177 366 188" xmlns="http://www.w3.org/2000/svg" aria-label="VISIO">
+      <polygon points="330.86 351.03 309.45 351.03 273.78 187.16 302.65 188.05 336.67 345.49 330.86 351.03"/>
+      <polygon points="372.84 310.98 372.84 187.16 344.16 187.16 344.16 338.34 372.84 310.98"/>
+      <polygon points="351.46 351.13 372.84 351.4 372.84 330.72 351.46 351.13"/>
+      <polyline points="415.49 215.83 415.49 215.83 415.49 269.8 386.12 298.03 386.12 187.16 467.94 187.16 467.94 215.83 415.49 215.83"/>
+      <polyline points="438.57 322.36 438.57 268.19 467.94 240.04 467.94 351.03 386.12 351.03 386.12 322.36 438.57 322.36"/>
+      <polygon points="502.59 187.16 484.77 187.16 484.77 204.16 502.59 187.16"/>
+      <polygon points="513.44 196.54 513.44 351.4 484.77 351.03 484.77 223.9 513.44 196.54"/>
+      <polyline points="562.86 215.83 562.86 215.83 562.86 302.72 533.49 330.39 533.49 187.16 615.31 187.16 586.57 215.83 562.86 215.83"/>
+      <polyline points="585.94 323.99 585.94 323.99 585.94 237.33 615.31 209.54 615.31 352.66 533.49 352.66 562.29 323.99 585.94 323.99"/>
+    </svg></a>
+</nav>
+
+<main>
+
+<header id="hero">
+  <img src="render/cucina-isola-1280.webp" srcset="render/cucina-isola-800.webp 800w, render/cucina-isola-1280.webp 1280w" sizes="100vw" alt="La cucina vista dalla sala: isola in noce con la vetrina dai profili in ottone, cappa in ottone brunito, controsoffitto bianco e il mobile curvo in noce sulla destra" fetchpriority="high">
+  <div class="hero-in">
+    <p class="k">Progetto d'interni · cucina su misura</p>
+    <h1 class="serif">Casa La Manna</h1>
+    <p class="s">Render degli interni, scala in marmo Patagonia e cucina a parete disegnata in esecutivo</p>
+  </div>
+  <p class="hero-scroll">Scorri per vedere il progetto ↓</p>
+</header>
+
+<section id="render">
+  <div class="wrap">
+    <p class="slab">Render</p>
+    <h2 class="st">La casa, <em>stanza per stanza</em>.</h2>
+    <p class="sd">Nove viste calcolate dal modello 3D del progetto e rese fotografiche. Arredi, ante, gradini e luci sono quelli del modello, controllati vista per vista. Toccate un'immagine per vederla grande e sfogliare le altre.</p>
+
+    <h3 class="vtit">La <em>cucina</em></h3>
+    <div class="rcol">
+      <figure><a href="render/cucina-isola-1280.webp"><img src="render/cucina-isola-800.webp" alt="La cucina dalla sala: isola in noce con la vetrina e la cappa in ottone brunito sotto il controsoffitto ribassato" loading="lazy" width="800" height="500"></a><figcaption>Isola e controsoffitto, dalla sala</figcaption></figure>
+      <figure><a href="render/cucina-dal-pranzo-1280.webp"><img src="render/cucina-dal-pranzo-800.webp" alt="La cucina dal pranzo: piano dell'isola in pietra chiara, cappa in ottone, cucina a parete in noce con la nicchia in pietra e i pensili in vetro anticato" loading="lazy" width="800" height="500"></a><figcaption>La cucina dal pranzo</figcaption></figure>
+      <figure><a href="render/cucina-vetri-1280.webp"><img src="render/cucina-vetri-800.webp" alt="Particolare della cucina a parete: quattro ante in vetro anticato con telaio scuro, schienale e piano in pietra chiara con il lavello integrato, luce sotto i pensili" loading="lazy" width="800" height="500"></a><figcaption>La nicchia con i pensili in vetro anticato</figcaption></figure>
+      <figure><a href="render/cucina-ante-aperte-1280.webp"><img src="render/cucina-ante-aperte-800.webp" alt="La cucina a parete con tutte le ante e il cestone aperti: interni color tortora con i ripiani, il forno nella colonna" loading="lazy" width="800" height="500"></a><figcaption>Ante aperte: le casse e i ripiani</figcaption></figure>
+    </div>
+
+    <h3 class="vtit">Pranzo e <em>salone</em></h3>
+    <div class="rcol">
+      <figure><a href="render/pranzo-fascia-1280.webp"><img src="render/pranzo-fascia-800.webp" alt="Il pranzo: tavolo ovale in marmo Patagonia, mobile curvo in noce con la nicchia e la fascia bianca in cartongesso sopra il mobile e la finestra" loading="lazy" width="800" height="500"></a><figcaption>Il pranzo e la fascia in cartongesso</figcaption></figure>
+      <figure><a href="render/pranzo-salone-1280.webp"><img src="render/pranzo-salone-800.webp" alt="Pranzo e salone: tavolo ovale in marmo Patagonia su basi in ottone con sei sedie, sospensione lineare, sullo sfondo il camino e il divano" loading="lazy" width="800" height="500"></a><figcaption>Dal pranzo verso il salone</figcaption></figure>
+      <figure><a href="render/salone-camino-1280.webp"><img src="render/salone-camino-800.webp" alt="Il salone: camino rivestito in marmo Patagonia e intonaco, divano chiaro in tessuto, pianoforte a coda nero in primo piano" loading="lazy" width="800" height="500"></a><figcaption>Il salone e il camino</figcaption></figure>
+    </div>
+
+    <h3 class="vtit">La <em>scala</em></h3>
+    <div class="rcol">
+      <figure><a href="render/scala-disimpegno-1280.webp"><img src="render/scala-disimpegno-800.webp" alt="La scala dal disimpegno: gradini in marmo Patagonia con la luce sotto ogni gradino, stecche verticali in ferro nero e vetro a tutta altezza" loading="lazy" width="800" height="500"></a><figcaption>Dal disimpegno</figcaption></figure>
+      <figure><a href="render/scala-sala-1280.webp"><img src="render/scala-sala-800.webp" alt="La scala dalla sala: vetro a tutta altezza in primo piano, gradini in marmo Patagonia illuminati, stecche in ferro dietro e il pianoforte nero" loading="lazy" width="800" height="500"></a><figcaption>Dalla sala</figcaption></figure>
+    </div>
+
+    <p class="cnote">I render danno l'idea di materiali, luce e proporzioni. Il giardino fuori dalle finestre è uno sfondo d'esempio, non quello vero. Materiali e colori si confermano con i campioni; per la produzione fanno fede le tavole quotate.</p>
+  </div>
+</section>
+
+<section id="scelte">
+  <div class="wrap">
+    <p class="slab">Le scelte del progetto</p>
+    <h2 class="st">Cosa abbiamo <em>disegnato</em>.</h2>
+    <p class="sd">Il modello parte dal rilievo della casa e dagli arredi del file SketchUp di progetto, adattati alle misure reali.</p>
+    <div class="scelte">
+      <div><b>Cucina in noce</b><span>A parete con colonne, basi e pensili disegnati in esecutivo; isola con vetrina e cappa in ottone brunito.</span></div>
+      <div><b>Vetro anticato</b><span>I pensili della nicchia, sopra il lavello, hanno ante in vetro anticato con telaio scuro e luce LED sotto.</span></div>
+      <div><b>Controsoffitto</b><span>Ribassato sulla cucina, con un gradino netto verso la sala e i faretti sul binario alla sua quota.</span></div>
+      <div><b>Fascia in cartongesso</b><span>Sopra il mobile curvo e la finestra del pranzo la fascia è in cartongesso bianco, non in legno.</span></div>
+      <div><b>Scala in Patagonia</b><span>Gradini rivestiti in marmo Patagonia con la luce sotto ogni gradino, vetri a tutta altezza verso la sala e stecche verticali in ferro.</span></div>
+      <div><b>Luce</b><span>Faretti a incasso, binari sulla cucina e sul salone, sospensione lineare sul tavolo, LED sotto i pensili e nei gradini.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cucina" class="chiara">
+  <div class="wrap">
+    <p class="slab">Cucina a parete · esecutivo</p>
+    <h2 class="st">Ogni cassa, ogni anta, <em>quotata</em>.</h2>
+    <p class="sd">La cucina a parete è disegnata pezzo per pezzo, pronta per il falegname: cinque tavole A3 con prospetti, casse senza ante, sezioni e particolari, e la distinta di taglio con tutti i pannelli, le ante e la ferramenta. Nel modello SketchUp ogni anta e ogni cassetto è un oggetto a sé, con l'asse di rotazione già al suo posto, così le aperture si possono animare.</p>
+    <div class="tdls">
+      <a class="tdl" href="scarica/Casa_La_Manna_cucina_tavole_esecutive.pdf" download>Tavole (PDF A3, 5 tavole, 24 KB)</a>
+      <a class="tdl" href="scarica/Casa_La_Manna_cucina_distinta_di_taglio.xlsx" download>Distinta di taglio (Excel, 21 KB)</a>
+      <a class="tdl" href="scarica/Casa_La_Manna_cucina_SketchUp.skp" download>Modello della cucina (SketchUp, 5,3 MB)</a>
+    </div>
+    <div class="pgrid">
+      <figure><a href="img/tavola-01-2000.webp"><img src="img/tavola-01-800.webp" alt="Tavola 1: prospetto della cucina a parete con le ante, le sigle dei moduli e il lato delle cerniere" loading="lazy"></a><figcaption>Tav. 1 · Prospetto con ante 1:15</figcaption></figure>
+      <figure><a href="img/tavola-02-2000.webp"><img src="img/tavola-02-800.webp" alt="Tavola 2: prospetto delle casse senza ante, con ripiani, cestone e cassetto interno" loading="lazy"></a><figcaption>Tav. 2 · Casse, ante tolte 1:15</figcaption></figure>
+      <figure><a href="img/tavola-03-2000.webp"><img src="img/tavola-03-800.webp" alt="Tavola 3: sezioni verticali della colonna C1, del lavello, del cestone e della colonna forno" loading="lazy"></a><figcaption>Tav. 3 · Sezioni verticali 1:15</figcaption></figure>
+      <figure><a href="img/tavola-04-2000.webp"><img src="img/tavola-04-800.webp" alt="Tavola 4: sezioni orizzontali delle basi, dei pensili della nicchia e dei pensili superiori" loading="lazy"></a><figcaption>Tav. 4 · Sezioni orizzontali 1:15</figcaption></figure>
+      <figure><a href="img/tavola-05-2000.webp"><img src="img/tavola-05-800.webp" alt="Tavola 5: particolari della gola, dello schienale, del pensile in vetro con LED, dello zoccolo in ottone e del giunto col forno" loading="lazy"></a><figcaption>Tav. 5 · Particolari 1:2,5</figcaption></figure>
+    </div>
+
+    <div class="dati">
+      <div><b>440,5</b><span>Larghezza della parete attrezzata, cm</span></div>
+      <div><b>270</b><span>Altezza della cucina, cm, zoccolo da 10 compreso</span></div>
+      <div><b>60</b><span>Profondità di basi e colonne con l’anta, cm; dietro restano 10 cm di vuoto</span></div>
+      <div><b>163</b><span>Pezzi nella distinta di taglio</span></div>
+    </div>
+
+    <div class="moduli">
+      <div><b>Colonne</b><span>C1 dispensa, C2 con il forno da 60, C3 dispensa: ciascuna con anta bassa e anta alta.</span></div>
+      <div><b>Basi</b><span>B1 a un'anta, B2 lavello a due ante, B3 con cestone e cassetto interno.</span></div>
+      <div><b>Pensili della nicchia</b><span>P1, P2, P3 in vetro anticato con telaio brunito e LED sotto.</span></div>
+      <div><b>Pensili superiori</b><span>S1, S2, S3 in noce, sopra la nicchia.</span></div>
+      <div><b>Finiture</b><span>Ante in noce canaletto, interni in nobilitato tortora, piano e schienale in pietra chiara, zoccolo in ottone. Fuga fra le ante 3 mm, cerniere a scomparsa ammortizzate.</span></div>
+    </div>
+
+    <h3 class="ptit">Da verificare <em>prima della produzione</em></h3>
+    <div class="verif">
+      <ol>
+        <li><b>Misure in cantiere.</b> Il modello viene dal rilievo: prima di tagliare le misure vanno prese sul posto.</li>
+        <li><b>Elettrodomestici.</b> Lavello (vasca 70 × 48 cm) e forno sono ipotizzati. <b>Lavastoviglie e frigorifero non erano indicati nel progetto</b>: vanno decisi e collocati.</li>
+        <li><b>Controsoffitto.</b> È a 2,715 m, 15 mm sopra le ante alte (che arrivano a 2,70) per lasciarle aprire. Sopra la cucina a parete arriva fino al muro; cappa e colonna dell'isola lo attraversano e servono i fori e lo spazio per lo scarico.</li>
+        <li><b>Scala.</b> I 3 cm di marmo sulle pedate cambiano le alzate: la prima e l'ultima vanno ricalcolate. Vetri e stecche come parapetto vanno verificati da un tecnico, con interasse e fissaggi.</li>
+        <li><b>Canna fumaria e scarico della cappa:</b> il percorso è da definire.</li>
+        <li><b>Infissi</b> e <b>materiali</b> sono indicativi: si confermano con i campioni.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="passi">
+  <div class="wrap">
+    <p class="slab">Prossimi passi</p>
+    <h2 class="st">Gli altri mobili, <em>in esecutivo</em>.</h2>
+    <p class="sd">Dopo la cucina a parete, gli altri arredi su misura vengono disegnati allo stesso modo, con tutte le casse, tavole e distinta.</p>
+    <div class="plist">
+      <div><b>Cucina</b>Isola e colonna dell'isola, con la vetrina.</div>
+      <div><b>Pranzo</b>Mobile curvo con la nicchia.</div>
+      <div><b>Salone</b>Mobile del camino e mobile TV.</div>
+      <div><b>Armadio</b>Casse e ante dell’armadio.</div>
+    </div>
+  </div>
+</section>
+
+<section id="fine">
+  <div class="wrap">
+    <h2 class="serif">Il progetto è <em>sempre qui</em>.</h2>
+    <p>Questa pagina si aggiorna insieme al lavoro: quando arrivano i mobili nuovi o cambia qualcosa, tavole, render e file li trovate qui.</p>
+    <a href="/#contatti" class="btn">Scrivici</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Michelessi Corporation Srl · P.IVA 03294220599</span>
+  <span>info@visiorender.it · +39 342 668 4232</span>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Immagine a schermo intero" hidden>
+  <p class="c" aria-live="polite"></p>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="p" aria-label="Immagine precedente">&#8592;</button>
+  <button type="button" class="n" aria-label="Immagine successiva">&#8594;</button>
+  <button type="button" class="x" aria-label="Chiudi">&#215;</button>
+</div>
+<script>
+// Render e tavole si aprono qui sopra la pagina invece che come file a sé: si sfogliano con le frecce, col dito o
+// con la tastiera; Esc, la ×, un tocco sul fondo o il tasto Indietro del telefono chiudono e riportano dov'eri.
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cnt=lb.querySelector('.c');
+ const gruppi=[[...document.querySelectorAll('#render .rcol figure a')],[...document.querySelectorAll('#cucina .pgrid a')]];
+ let g=null,i=0,da=null,storia=false;
+ function voce(a){const f=a.closest('figure'),sez=a.closest('.rcol'),t=sez?sez.previousElementSibling:null;
+  const tipo=t?t.textContent.trim():'Cucina a parete';const did=f.querySelector('figcaption');return {src:a.getAttribute('href'),alt:a.querySelector('img').alt,tipo,testo:did?did.textContent:''};}
+ function mostra(k){i=(k+g.length)%g.length;const v=voce(g[i]);im.style.opacity=0;im.onload=()=>{im.style.opacity=1;};im.src=v.src;im.alt=v.alt;
+  cap.innerHTML='';const b=document.createElement('b');b.textContent=v.tipo;cap.append(b,v.testo);
+  cnt.textContent=(i+1)+' / '+g.length;lb.querySelectorAll('.p,.n').forEach(b=>b.hidden=g.length<2);
+  [1,-1].forEach(d=>{const n=new Image();n.src=g[(i+d+g.length)%g.length].getAttribute('href');});}
+ function apri(gr,k,a){g=gr;da=a;lb.classList.toggle('pianta',gr===gruppi[1]);lb.hidden=false;document.documentElement.style.overflow='hidden';mostra(k);
+  lb.querySelector('.x').focus();if(!storia){history.pushState({lb:1},'');storia=true;}}
+ function chiudi(daStoria){if(lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';im.removeAttribute('src');
+  if(da)da.focus({preventScroll:true});if(storia){storia=false;if(!daStoria)history.back();}}
+ gruppi.forEach(gr=>gr.forEach((a,k)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();apri(gr,k,a);})));
+ lb.querySelector('.p').onclick=()=>mostra(i-1);lb.querySelector('.n').onclick=()=>mostra(i+1);lb.querySelector('.x').onclick=()=>chiudi(false);
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')chiudi(false);});
+ addEventListener('popstate',()=>{if(!lb.hidden)chiudi(true);else storia=false;});
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')chiudi(false);else if(e.key==='ArrowLeft')mostra(i-1);else if(e.key==='ArrowRight')mostra(i+1);
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden])')];const p=f.indexOf(document.activeElement);e.preventDefault();f[(p+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+ let x0=null,y0=0;lb.addEventListener('touchstart',e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}else x0=null;},{passive:true});
+ lb.addEventListener('touchend',e=>{if(x0===null||(visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)mostra(i+(dx<0?1:-1));},{passive:true});})();
+</script>
+</body>
+</html>

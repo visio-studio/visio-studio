@@ -69,6 +69,10 @@
 /area-rc26/*
   X-Robots-Tag: noindex, nofollow
 
+# Casa La Manna: render, tavole e distinta della cucina fuori dai motori di ricerca
+/area-lm26/*
+  X-Robots-Tag: noindex, nofollow
+
 # Demo per pizzerie (/pizza/): fuori dai motori di ricerca; i font non cambiano mai
 /pizza/*
   X-Robots-Tag: noindex, nofollow
