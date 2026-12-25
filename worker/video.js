@@ -8,14 +8,33 @@ export function intervallo(testo, totale) {
   return da < totale && da <= a ? [da, a] : 'fuori';
 }
 
+// il binding ASSETS puo' non dichiarare la lunghezza: la si conta una volta sola per ogni versione del file
+const misure = new Map();
+async function lunghezza(r, chiave, rileggi) {
+  const detta = +r.headers.get('Content-Length');
+  if (detta) return detta;
+  if (misure.has(chiave)) return misure.get(chiave);
+  const lettore = (await rileggi()).body.getReader();
+  let n = 0;
+  for (;;) {
+    const { done, value } = await lettore.read();
+    if (done) break;
+    n += value.length;
+  }
+  misure.set(chiave, n);
+  return n;
+}
+
 export async function video(request, env) {
   const chiede = request.headers.get('Range');
   const h = new Headers(request.headers);
   h.delete('Range');
-  const r = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers: h }));
+  const prendi = metodo => env.ASSETS.fetch(new Request(request.url, { method: metodo, headers: h }));
+  const r = await prendi(request.method);
   if (r.status !== 200) return r;
-  const testa = new Headers(r.headers), totale = +r.headers.get('Content-Length');
+  const testa = new Headers(r.headers);
   testa.set('Accept-Ranges', 'bytes');
+  const totale = chiede ? await lunghezza(r, new URL(request.url).pathname + r.headers.get('ETag'), () => prendi('GET')) : 0;
   const k = chiede && totale ? intervallo(chiede, totale) : null;
   if (!k) return new Response(r.body, { status: 200, headers: testa });
   if (k === 'fuori') {
