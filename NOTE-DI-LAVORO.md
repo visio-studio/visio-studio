@@ -798,6 +798,26 @@ curvo cannettato, ante del sottoscala, listelli oscuranti sul parapetto della sc
 - Gli apostrofi nei testi che finiscono dentro stringhe JS a apice singolo (per esempio il `title` dell'iframe
   del visore) vanno scritti tipografici (’), altrimenti lo script della pagina si rompe.
 
+### `area-mat26` — Casa su due piani, progetto dimostrativo (25 dicembre 2026)
+
+Codice **`mat26`** → `/area-mat26`, con `noindex` in `_headers`. Pagina che presenta i servizi come se fosse di un cliente.
+- I sorgenti non sono nel repo: modello, script e scene stanno sul PC in `casa-3d`. Nel sito c'è solo il risultato.
+- `3d/`: modello interattivo, prodotto da `casa-viva/sito.mjs`: **non modificarlo a mano**. È la versione senza allarme,
+  telecamere, indirizzo e dati di consumo; prima di sostituirla controllare che lo sia ancora.
+- `tour/`: visita a 360° in WebGL scritto a mano, dodici punti nella lista `P` dentro `index.html`; immagini
+  `<punto>-giorno.webp` e `-sera.webp` (4096×2048) e `-2k.webp` per i telefoni con poca memoria.
+- `render/` (`-2000` e `-1000.webp`), `tavole/` (`-2400` e `-900.webp`), `video/`: `casa` (funzioni, con i capitoli in `capitoli.json`)
+  e `cantiere` (time-lapse della costruzione, sezione `#cantiere`), ognuno in AV1 e in H.264. Limite di Cloudflare: 25 MB per file.
+  Gli asset statici non rispondono agli intervalli di byte: senza, niente salti ai capitoli e iPhone può non far partire il video.
+  Per questo `/area-mat26/video/*` passa dal Worker (`worker/video.js`, `run_worker_first` in `wrangler.jsonc`).
+- Sezione «Collegato alla casa vera» (`#domotica`): spiega il collegamento del modello alla domotica e ha un pannello di prova
+  (luci, cancello, telecamere, allarme, clima, pannelli solari). È **tutto simulato**, con valori di esempio e senza collegamenti a
+  impianti veri: non metterci mai immagini di telecamere o dati reali.
+- La pagina è scritta da `casa-3d/strumenti/mat26/pagina.mjs`: istruzioni nel LEGGIMI di quella cartella.
+- `scarica/`: progetto esecutivo dimostrativo in PDF, DXF, IFC e CSV, preso solo da `casa-3d/progetto-da-mostrare`
+  (mai da `progetto-esecutivo`, che contiene una tavola riservata).
+- Le immagini hanno la cache lunga: se si rifanno, cambiare nome.
+
 Codice pubblico di esempio: **`visio`** → `/esempio` (Villa Ferrara), suggerito
 in chiaro nel menu stesso.
 

@@ -79,3 +79,17 @@
 
 /pizza/font/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Casa su due piani (progetto dimostrativo, codice mat26): fuori dai motori di ricerca; i file grandi restano in memoria sul dispositivo.
+# Se si rigenera il 3D cambia ?v= (sito.mjs); a panorama, render o video nuovo si cambia nome
+/area-mat26/*
+  X-Robots-Tag: noindex, nofollow
+
+/area-mat26/tour/*.webp
+  Cache-Control: public, max-age=2592000
+
+/area-mat26/render/*
+  Cache-Control: public, max-age=2592000
+
+/area-mat26/tavole/*
+  Cache-Control: public, max-age=2592000

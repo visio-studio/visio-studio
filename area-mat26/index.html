@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Casa su due piani: modello 3D, tour, render e tavole · VISIO Studio</title>
+<meta name="description" content="Progetto dimostrativo VISIO Studio: una casa completa in modello 3D interattivo, tour virtuale, render, video e progetto esecutivo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/font/visio.css">
+<style>
+:root { --gold:#C9A96E; --dark:#0A0A0A; --dark2:#0F0F0F; --dark3:#141414; --light:#FAFAF8; --text:#1A1A1A; --border:#E0DDD8; }
+* { margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased; }
+html { scroll-behavior:smooth;overflow-x:clip;max-width:100%; }
+body { background:var(--dark);color:#fff;font-family:'Inter',sans-serif;font-weight:300;overflow-x:clip; }
+a { color:inherit;text-decoration:none; }
+.serif { font-family:'Cormorant Garamond',serif; }
+img { display:block;max-width:100%; }
+a:focus-visible,button:focus-visible { outline:2px solid var(--gold);outline-offset:3px; }
+
+/* navbar */
+#pnav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:.5px solid rgba(255,255,255,.07); }
+#pnav .pn-name { font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:4px; }
+#pnav .pn-by { display:flex;align-items:center;gap:11px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .3s; }
+#pnav .pn-by:hover { color:rgba(255,255,255,.85); }
+#pnav .nl-logo { height:20px;width:auto;display:block; }
+#pnav .nl-logo > * { fill:none;stroke:rgba(255,255,255,.6);stroke-width:8;stroke-linejoin:round;transition:stroke .3s; }
+#pnav .pn-by:hover .nl-logo > * { stroke:var(--gold); }
+
+/* copertina */
+#hero { position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center; }
+#hero > img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+#hero::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.25) 45%,rgba(10,10,10,.85)); }
+.hero-in { position:relative;z-index:2;padding:0 24px; }
+.hero-in p.k { font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px; }
+.hero-in h1 { font-family:'Cormorant Garamond',serif;font-size:clamp(42px,8vw,86px);font-weight:300;line-height:1.02;letter-spacing:2px; }
+.hero-in p.s { font-size:12px;color:rgba(255,255,255,.75);margin-top:16px;letter-spacing:1px; }
+.hero-scroll { position:absolute;bottom:34px;left:0;right:0;z-index:2;text-align:center;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55); }
+
+/* sezioni */
+section { padding:96px 40px; }
+.wrap { max-width:1060px;margin:0 auto; }
+.slab { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px; }
+h2.st { font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.4vw,46px);font-weight:300;line-height:1.1;margin-bottom:18px; }
+h2.st em { font-style:italic;color:var(--gold); }
+p.sd { font-size:13px;color:rgba(255,255,255,.62);line-height:1.95;max-width:640px; }
+.chiara { background:var(--light);color:var(--text); }
+.chiara .slab,.chiara h2.st em { color:#7a5f30; }
+.chiara p.sd { color:#5f5f5f; }
+figure { margin:0; }
+figcaption { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);padding:10px 0 4px;line-height:1.6; }
+.chiara figcaption { color:#5f5f5f; }
+
+/* render: colonne che rispettano il formato di ogni immagine */
+#render { background:var(--dark2); }
+.vtit { font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin:64px 0 18px; }
+.vtit em { font-style:italic;color:var(--gold); }
+/* tutti i render sono 16:10: griglia a due colonne, che si legge da sinistra a destra */
+.rcol { display:grid;grid-template-columns:1fr 1fr;column-gap:3px;row-gap:12px; }
+.rcol img { width:100%;height:auto;aspect-ratio:16/10;background:#121212;transition:opacity .3s; }
+.rcol a:hover img { opacity:.88; }
+.cnote { font-size:12px;color:rgba(255,255,255,.55);line-height:1.8;margin-top:28px;max-width:760px; }
+
+/* scelte del progetto */
+.scelte { display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:44px; }
+.scelte div { background:var(--dark3);border:.5px solid rgba(255,255,255,.07);padding:24px 22px; }
+.scelte b { display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#fff;line-height:1.2;margin-bottom:10px; }
+.scelte span { display:block;font-size:12px;color:rgba(255,255,255,.6);line-height:1.8; }
+
+/* cucina: tavole, dati, file */
+.tdls { display:flex;flex-wrap:wrap;column-gap:28px;row-gap:0; }
+.tdl { display:inline-block;margin-top:22px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#7a5f30;border-bottom:1px solid #7a5f30;padding-bottom:3px; }
+.ptit { font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin:72px 0 12px; }
+.ptit em { font-style:italic;color:#7a5f30; }
+.pgrid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px; }
+.pgrid a { display:block;background:#fff;border:1px solid var(--border);padding:10px; }
+.pgrid img { width:100%;aspect-ratio:1.414/1;object-fit:contain; }
+.pgrid figcaption { padding-top:8px; }
+.dati { display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:44px; }
+.dati div { background:#fff;border:1px solid var(--border);padding:18px 16px; }
+.dati b { display:block;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--text);line-height:1.1; }
+.dati span { display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6f6f6f;margin-top:8px;line-height:1.6; }
+.moduli { margin-top:44px;border-top:1px solid var(--border); }
+.moduli div { display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.75;color:#4f4f4f; }
+.moduli b { font-weight:500;color:var(--text);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding-top:2px; }
+.verif { margin-top:16px;max-width:780px; }
+.verif ol { margin:18px 0 0 18px; }
+.verif li { font-size:13px;color:#4f4f4f;line-height:1.85;margin-bottom:10px; }
+.verif li b { font-weight:500;color:var(--text); }
+
+/* prossimi passi */
+#passi { background:var(--dark); }
+.plist { margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:3px; }
+.plist div { background:var(--dark3);border:.5px solid rgba(255,255,255,.07);padding:20px 22px;font-size:13px;color:rgba(255,255,255,.7);line-height:1.8; }
+.plist div b { display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:8px; }
+
+/* chiusura */
+#fine { background:var(--dark2);text-align:center;border-top:.5px solid rgba(255,255,255,.08); }
+#fine h2 { font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,42px);font-weight:300;margin-bottom:14px; }
+#fine h2 em { font-style:italic;color:var(--gold); }
+#fine p { font-size:12px;color:rgba(255,255,255,.62);line-height:1.9;max-width:460px;margin:0 auto 28px; }
+.btn { display:inline-block;border:.5px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;padding:15px 34px;transition:background .3s,color .3s;background:rgba(10,10,10,.6); }
+.btn:hover { background:var(--gold);color:var(--dark); }
+footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.55); }
+
+/* visualizzatore a schermo intero di render e tavole: frecce, dito, tastiera, Indietro del telefono */
+#lb { position:fixed;inset:0;z-index:300;background:rgba(8,8,8,.985);display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom; }
+#lb[hidden] { display:none; }
+#lb figure { display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%; }
+#lb img { max-width:min(94vw,1800px);max-height:calc(100vh - 140px);max-height:calc(100svh - 140px);width:auto;height:auto;object-fit:contain;background:#111;user-select:none;-webkit-user-drag:none; }
+#lb.pianta img { background:#fff; }
+#lb figcaption { font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.8);text-align:center;padding:0 70px;text-transform:none; }
+#lb figcaption b { color:var(--gold);font-weight:400;letter-spacing:2.5px;text-transform:uppercase;font-size:9px;margin-right:10px; }
+#lb button { position:absolute;background:rgba(20,20,20,.7);border:.5px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:48px;height:48px;font:300 22px/1 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .25s,color .25s; }
+#lb button:hover { border-color:var(--gold);color:var(--gold); }
+#lb .x { top:18px;right:18px; }
+#lb .p { left:18px;top:50%;transform:translateY(-50%); }
+#lb .n { right:18px;top:50%;transform:translateY(-50%); }
+#lb .c { position:absolute;top:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.55);pointer-events:none; }
+
+@media(max-width:900px){
+  section { padding:64px 20px; }
+  #pnav { padding:14px 20px; }
+  .pgrid,.scelte,.plist { grid-template-columns:1fr; }
+  .dati { grid-template-columns:1fr 1fr; }
+  .moduli div { grid-template-columns:1fr;gap:4px; }
+  footer { padding:20px;justify-content:center;text-align:center; }
+}
+@media(max-width:600px){ .rcol { grid-template-columns:1fr; } }
+@media(max-width:640px){ #lb .p,#lb .n { top:auto;bottom:16px;transform:none; } #lb img { max-height:calc(100svh - 190px); } #lb figcaption { padding:0 16px; } }
+
+/* casa su due piani: aggiunte alla pagina modello */
+#hero > img { object-position:50% 60%; }
+.hero-in .btn { margin-top:30px; }
+#fine .btn { margin:6px; }
+.porte { display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:44px; }
+.porte a { display:flex;flex-direction:column;background:var(--dark3);border:.5px solid rgba(255,255,255,.07);padding:26px 22px;min-height:230px;transition:border-color .3s; }
+.porte a:hover { border-color:var(--gold); }
+.porte span,.serv span { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold); }
+.porte b { font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:300;line-height:1.15;margin:12px 0 10px; }
+.porte i { font-style:normal;font-size:12px;color:rgba(255,255,255,.62);line-height:1.8; }
+.porte u { text-decoration:none;margin-top:auto;padding-top:18px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold); }
+#inizio { padding-bottom:0; }
+#numeri { padding-top:3px; }
+#numeri .dati div { padding:22px; background:var(--dark3);border:.5px solid rgba(255,255,255,.07); }
+#numeri .dati b { color:#fff; }
+#numeri .dati span { color:rgba(255,255,255,.6); }
+#video { background:var(--dark2); }
+#video video,#cantiere video { width:100%;aspect-ratio:16/9;background:#000;display:block;margin-top:36px; }
+.capitoli { display:flex;flex-wrap:wrap;gap:8px;margin-top:14px; }
+.capitoli button { font:300 12px/1.2 'Inter',sans-serif;color:rgba(255,255,255,.8);background:none;border:.5px solid rgba(255,255,255,.2);padding:13px 16px;cursor:pointer;transition:border-color .3s,color .3s; }
+.capitoli button:hover { border-color:var(--gold);color:var(--gold); }
+.apri { position:relative;display:block;margin-top:40px;overflow:hidden; }
+.apri img { width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;transition:transform .8s; }
+.apri:hover img { transform:scale(1.02); }
+.apri .btn { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(10,10,10,.78); }
+#tour { background:var(--dark2); }
+#tavole .pgrid { grid-template-columns:repeat(5,1fr); }
+#tavole .pgrid img { width:100%;height:auto;aspect-ratio:900/636;object-fit:contain; }
+.file { display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:36px;border-top:1px solid var(--border); }
+.file a { display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:15px 0;border-bottom:1px solid var(--border);font-size:14px;transition:color .3s; }
+.file a:hover { color:#7a5f30; }
+.file small { font-size:12px;color:#6f6f6f; }
+.file em { font-style:normal;font-size:11px;color:#6f6f6f;grid-row:1/3;grid-column:2;align-self:center; }
+.serv { display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:44px; }
+.serv div { background:var(--dark3);border:.5px solid rgba(255,255,255,.07);padding:24px 22px;font-size:12px;color:rgba(255,255,255,.62);line-height:1.8; }
+.serv b { display:block;font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:300;color:#fff;line-height:1.2;margin:10px 0; }
+.fonte { font-size:10px;color:rgba(255,255,255,.55);line-height:1.7;margin-top:26px; }
+#domotica { background:var(--dark2); }
+.filo { display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;margin-top:40px; }
+.filo div { border:.5px solid rgba(255,255,255,.12);background:var(--dark3);padding:20px 22px;min-height:112px; }
+.filo b { display:block;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:23px;margin-bottom:6px; }
+.filo span { font-size:12px;line-height:1.7;color:rgba(255,255,255,.65); }
+.filo svg { width:44px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.2; }
+#prova { display:grid;grid-template-columns:1.75fr 1fr;gap:3px;margin-top:44px; }
+#pr-v { position:relative;overflow:hidden;background:#000;min-height:430px; }
+#pr-v img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s; }
+#pr-v img.su { opacity:1; }
+#pr-e { position:absolute;left:18px;top:18px;z-index:2;font-size:11px;letter-spacing:.5px;background:rgba(10,10,10,.78);padding:9px 13px;color:#fff; }
+#pr-s { position:absolute;left:0;right:0;bottom:0;z-index:2;padding:80px 26px 24px;background:linear-gradient(transparent,rgba(5,5,5,.92));opacity:0;transition:opacity .5s;pointer-events:none; }
+#pr-s.su { opacity:1; }
+#pr-s svg { width:100%;max-width:560px;display:block;overflow:visible; }
+#pr-s p { font-size:13px;color:rgba(255,255,255,.85);margin-top:10px; }
+#pr-c { display:grid;grid-auto-rows:1fr;gap:3px; }
+.pr { display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:var(--dark3);border:.5px solid rgba(255,255,255,.07);padding:13px 18px; }
+.pr.qui { border-color:var(--gold); }
+.pr b { display:block;font:300 15px/1.3 'Inter',sans-serif; }
+.pr span { font-size:12px;color:rgba(255,255,255,.62); }
+.pr button { font:400 12px/1 'Inter',sans-serif;color:#fff;background:none;border:.5px solid rgba(201,169,110,.6);min-height:44px;min-width:44px;padding:0 15px;cursor:pointer;transition:background .3s,color .3s; }
+.pr button:hover,.pr button[aria-pressed=true] { background:var(--gold);color:#0a0a0a; }
+.pr button:focus-visible,.capitoli button:focus-visible { outline:2px solid #fff;outline-offset:2px; }
+.pr div:last-child { display:flex;gap:4px; }
+.noted { display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:34px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.66); }
+.noted b { display:block;font-weight:400;color:#fff;font-size:13px;margin-bottom:4px; }
+@media(max-width:900px){ .filo { grid-template-columns:1fr;gap:6px; } .filo div { min-height:0; } .filo svg { transform:rotate(90deg);margin:4px auto; } #prova { grid-template-columns:1fr; } #pr-v { min-height:0;aspect-ratio:16/11; } .noted { grid-template-columns:1fr;gap:16px; } }
+@media(max-width:900px){ .porte,.dati { grid-template-columns:1fr 1fr; } .serv,.file { grid-template-columns:1fr; } #tavole .pgrid { grid-template-columns:1fr 1fr; } }
+@media(max-width:560px){ .porte { grid-template-columns:1fr; } .porte a { min-height:0; } .apri img { aspect-ratio:4/3; } #pnav .pn-name { font-size:14px;letter-spacing:2.5px; } }
+</style>
+</head>
+<body>
+<nav id="pnav">
+  <span class="pn-name serif">CASA SU DUE PIANI</span>
+  <a href="/" class="pn-by" aria-label="a cura di VISIO Studio, vai al sito">a cura di
+    <svg class="nl-logo" viewBox="262 177 366 188" xmlns="http://www.w3.org/2000/svg" aria-label="VISIO">
+      <polygon points="330.86 351.03 309.45 351.03 273.78 187.16 302.65 188.05 336.67 345.49 330.86 351.03"/>
+      <polygon points="372.84 310.98 372.84 187.16 344.16 187.16 344.16 338.34 372.84 310.98"/>
+      <polygon points="351.46 351.13 372.84 351.4 372.84 330.72 351.46 351.13"/>
+      <polyline points="415.49 215.83 415.49 215.83 415.49 269.8 386.12 298.03 386.12 187.16 467.94 187.16 467.94 215.83 415.49 215.83"/>
+      <polyline points="438.57 322.36 438.57 268.19 467.94 240.04 467.94 351.03 386.12 351.03 386.12 322.36 438.57 322.36"/>
+      <polygon points="502.59 187.16 484.77 187.16 484.77 204.16 502.59 187.16"/>
+      <polygon points="513.44 196.54 513.44 351.4 484.77 351.03 484.77 223.9 513.44 196.54"/>
+      <polyline points="562.86 215.83 562.86 215.83 562.86 302.72 533.49 330.39 533.49 187.16 615.31 187.16 586.57 215.83 562.86 215.83"/>
+      <polyline points="585.94 323.99 585.94 323.99 585.94 237.33 615.31 209.54 615.31 352.66 533.49 352.66 562.29 323.99 585.94 323.99"/>
+    </svg></a>
+</nav>
+<main>
+<header id="hero">
+  <img src="render/est-1-sera-2000.webp" alt="La casa all’imbrunire, con le luci esterne accese" fetchpriority="high">
+  <div class="hero-in">
+    <p class="k">Progetto dimostrativo</p>
+    <h1>Casa su due piani</h1>
+    <p class="s">Modello 3D, tour virtuale, render, video e progetto esecutivo</p>
+    <a class="btn" href="3d/">Entra nel modello 3D</a>
+  </div>
+  <p class="hero-scroll">Scorri</p>
+</header>
+
+<section id="inizio">
+  <div class="wrap">
+    <p class="slab">Il progetto</p>
+    <h2 class="st">Tutto quello che consegniamo, <em>su una casa sola</em></h2>
+    <p class="sd">Questa pagina è fatta come quella che riceve un cliente. La casa è completa, dalle fondazioni ai soprammobili, con il quartiere intorno: si può visitare, accendere, aprire e costruire.</p>
+    <div class="porte">
+      <a href="3d/"><span>Da esplorare</span><b>Modello 3D</b><i>Giri intorno, entri, accendi le luci, apri ante e cassetti, guardi dentro i muri.</i><u>Apri il modello</u></a>
+      <a href="tour/"><span>Da visitare</span><b>Tour a 360°</b><i>Dodici punti fotorealistici, dentro e fuori, di giorno e di sera.</i><u>Inizia la visita</u></a>
+      <a href="#video"><span>Da guardare</span><b>Video</b><i>Le funzioni del modello e il tour in meno di tre minuti.</i><u>Guarda</u></a>
+      <a href="#file"><span>Da scaricare</span><b>Progetto esecutivo</b><i>Tavole, computo, capitolato, DXF e modello IFC.</i><u>Vai ai file</u></a>
+    </div>
+  </div>
+</section>
+
+<section id="numeri">
+  <div class="wrap"><div class="dati">
+    <div><b>10</b><span>Ambienti arredati</span></div><div><b>56</b><span>Tavole esecutive</span></div><div><b>49</b><span>Punti e linee luce</span></div><div><b>57</b><span>Prese e attacchi</span></div>
+  </div></div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <p class="slab">Video</p>
+    <h2 class="st">Il modello <em>in movimento</em></h2>
+    <p class="sd">Registrato dal modello che trovi qui sopra: quello che vedi lo puoi rifare tu.</p>
+    <video id="vid" controls playsinline preload="none" poster="video/copertina.webp"><source src="video/casa-av1.mp4" type="video/mp4; codecs=&quot;av01.0.08M.08&quot;"><source src="video/casa.mp4" type="video/mp4"></video>
+    <div class="capitoli" aria-label="Capitoli del video"><button type="button" data-t="0">La casa</button><button type="button" data-t="8">I piani</button><button type="button" data-t="20">Dentro</button><button type="button" data-t="31">Luci e scene</button><button type="button" data-t="48">Comandi</button><button type="button" data-t="58">Ante e cassetti</button><button type="button" data-t="68">Muri e impianti</button><button type="button" data-t="85.5">Il sole</button><button type="button" data-t="99.5">Domotica vera</button><button type="button" data-t="118.5">Tour 360°</button><button type="button" data-t="134.5">La costruzione</button><button type="button" data-t="154.5">Le tavole</button></div>
+  </div>
+</section>
+
+<section id="modello">
+  <div class="wrap">
+    <p class="slab">Modello 3D interattivo</p>
+    <h2 class="st">Si usa <em>come una casa vera</em></h2>
+    <p class="sd">Si apre nel browser, su computer e telefono, senza installare niente.</p>
+    <a class="apri" href="3d/"><img src="render/est-alto-2000.webp" loading="lazy" alt="La casa vista dall’alto"><span class="btn">Apri il modello 3D</span></a>
+    <div class="scelte">
+      <div><b>Luci e placche</b><span>Ogni tasto accende le sue luci. Ci sono anche le scene: cena, film, buonanotte.</span></div>
+      <div><b>Ante, cassetti, porte</b><span>Un clic e si aprono, con gli interni e le misure di ogni mobile.</span></div>
+      <div><b>Dall’alto o a piedi</b><span>Scegli il piano e come guardarlo. Se cammini, resti dentro anche cambiando piano.</span></div>
+      <div><b>Porte, finestre, cancello</b><span>Si aprono dal pannello comandi o toccandoli, finestre a vasistas comprese.</span></div>
+      <div><b>Dentro i muri</b><span>Struttura, acqua, scarichi, aria, e il cavo di ogni presa, placca e luce: uno strato alla volta.</span></div>
+      <div><b>Studio del sole</b><span>Giorno, notte, oppure il sole vero in ogni giorno e ora dell’anno.</span></div>
+      <div><b>Stanza per stanza</b><span>Dalla tendina entri in ogni ambiente, in giardino o sul tetto.</span></div>
+      <div><b>Tapparelle e clima</b><span>Si comandano dal modello, come farebbe una casa domotica.</span></div>
+      <div><b>Scheda di ogni oggetto</b><span>Tocchi un elemento e leggi misure e materiali; la scheda si salva in PDF.</span></div>
+    </div>
+    <p class="fonte">Contesto: © OpenStreetMap contributors · foto aerea Regione Lazio, AGEA 2023.</p>
+  </div>
+</section>
+
+<section id="domotica">
+  <div class="wrap">
+    <p class="slab">Collegato alla casa vera</p>
+    <h2 class="st">Tocchi l’interruttore nel modello, <em>si accende la luce in casa</em></h2>
+    <p class="sd">Il modello può collegarsi alla domotica dell’abitazione. Da quel momento non è più solo un disegno: comanda la casa e mostra in che stato si trova.</p>
+    <div class="filo">
+      <div><b>Modello 3D</b><span>Tocchi una placca, il cancello o una telecamera, dal telefono o dal computer.</span></div><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M2 8h38M34 3l6 5-6 5M42 19H4M10 14l-6 5 6 5"/></svg>
+      <div><b>Centralina domotica</b><span>Riceve il comando, controlla chi sei e lo passa all’impianto.</span></div><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M2 8h38M34 3l6 5-6 5M42 19H4M10 14l-6 5 6 5"/></svg>
+      <div><b>Casa</b><span>La luce si accende, e il modello si aggiorna. Vale anche se la accendi dal muro.</span></div>
+    </div>
+    <div id="prova">
+      <div id="pr-v">
+        <img src="render/prova-luce-spenta.webp" data-k="luce0" class="su" loading="lazy" alt="Il soggiorno di sera con le luci spente">
+        <img src="render/prova-luce-accesa.webp" data-k="luce1" loading="lazy" alt="Il soggiorno di sera con le luci accese">
+        <img src="render/prova-cancello-chiuso.webp" data-k="canc0" loading="lazy" alt="Il cancello chiuso">
+        <img src="render/prova-cancello-aperto.webp" data-k="canc1" loading="lazy" alt="Il cancello aperto">
+        <img src="render/est-3-sera-1000.webp" data-k="tele" loading="lazy" alt="Esempio di ripresa della telecamera sul vialetto">
+        <img src="render/est-1-sera-1000.webp" data-k="all" loading="lazy" alt="La casa di sera">
+        <img src="render/parete-tv-1000.webp" data-k="clima" loading="lazy" alt="La camera matrimoniale">
+        <img src="render/est-alto-1000.webp" data-k="sole" loading="lazy" alt="I pannelli solari sul tetto">
+        <span id="pr-e">Prova: accendi la luce</span>
+        <div id="pr-s"><svg viewBox="0 0 400 122" role="img" aria-label="Produzione di esempio dalle 4 alle 24, con il massimo verso le 14"><path d="M0 104H400" stroke="rgba(255,255,255,.3)" stroke-width=".7"/><path d="M0 104L20 104L40 104L60 102.2L80 95.7L100 81.9L120 62.6L140 43.3L160 27.6L180 17.5L200 13.8L220 18.4L240 29.5L260 47L280 67.2L300 85.6L320 97.6L340 103.1L360 104L380 104L400 104L400 104L0 104Z" fill="rgba(201,169,110,.22)"/><path d="M0 104L20 104L40 104L60 102.2L80 95.7L100 81.9L120 62.6L140 43.3L160 27.6L180 17.5L200 13.8L220 18.4L240 29.5L260 47L280 67.2L300 85.6L320 97.6L340 103.1L360 104L380 104L400 104" fill="none" stroke="#C9A96E" stroke-width="2"/><g fill="rgba(255,255,255,.75)" font-size="9" font-family="Inter,sans-serif"><text x="40" y="118" text-anchor="middle">6</text><text x="160" y="118" text-anchor="middle">12</text><text x="280" y="118" text-anchor="middle">18</text><text x="400" y="118" text-anchor="end">24</text></g></svg><p>2,4 kW in questo momento, 1,6 kW verso la batteria o la rete. Valori di esempio.</p></div>
+      </div>
+      <div id="pr-c">
+        <div class="pr" id="d-luce"><div><b>Luci del soggiorno</b><span aria-live="polite">Spente</span></div><div><button type="button" aria-pressed="false">Accendi</button></div></div>
+        <div class="pr" id="d-canc"><div><b>Cancello</b><span aria-live="polite">Chiuso</span></div><div><button type="button">Apri</button></div></div>
+        <div class="pr" id="d-tele"><div><b>Telecamere</b><span aria-live="polite">In diretta sul modello</span></div><div><button type="button">Guarda</button></div></div>
+        <div class="pr" id="d-all"><div><b>Allarme</b><span aria-live="polite">Disinserito</span></div><div><button type="button">Inserisci</button></div></div>
+        <div class="pr" id="d-clima"><div><b>Clima</b><span aria-live="polite">21,5° in camera</span></div><div><button type="button" aria-label="Abbassa di mezzo grado">−</button><button type="button" aria-label="Alza di mezzo grado">+</button></div></div>
+        <div class="pr" id="d-sole"><div><b>Pannelli solari</b><span aria-live="polite">2,4 kW, esempio</span></div><div><button type="button">Vedi</button></div></div>
+      </div>
+    </div>
+    <div class="noted">
+      <div><b>Con quali sistemi</b>Con i più diffusi: Home Assistant, KNX, BTicino e Netatmo, Shelly, dispositivi Zigbee e Matter. Prima di iniziare verifichiamo l’impianto e diciamo cosa si può collegare.</div>
+      <div><b>Sicurezza</b>Cancello e allarme chiedono sempre conferma. Telecamere e comandi si aprono solo con l’accesso di chi abita la casa.</div>
+      <div><b>In questa pagina</b>I comandi sono una simulazione e i valori sono di esempio: nessuna casa vera è collegata.</div>
+    </div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <p class="slab">Tour virtuale</p>
+    <h2 class="st">Una visita <em>prima dei lavori</em></h2>
+    <p class="sd">Guardati intorno in ogni stanza, passa da una all’altra dai cerchi sul pavimento e cambia dal giorno alla sera.</p>
+    <a class="apri" href="tour/"><img src="render/divano-2000.webp" loading="lazy" alt="Il soggiorno"><span class="btn">Inizia il tour</span></a>
+  </div>
+</section>
+
+<section id="render">
+  <div class="wrap">
+    <p class="slab">Render</p>
+    <h2 class="st">Gli ambienti, <em>uno per uno</em></h2>
+    <p class="sd">Tocca un’immagine per vederla a schermo intero.</p>
+    <h3 class="vtit">Fuori</h3>
+    <div class="rcol">
+      <figure><a href="render/est-1-2000.webp"><img src="render/est-1-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="La casa dal vialetto, con la strada e le case intorno"></a><figcaption>La casa dal vialetto, con la strada e le case intorno</figcaption></figure>
+      <figure><a href="render/est-alto-2000.webp"><img src="render/est-alto-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Dall’alto: tetto con i pannelli, giardino e parcheggio"></a><figcaption>Dall’alto: tetto con i pannelli, giardino e parcheggio</figcaption></figure>
+      <figure><a href="render/est-1-sera-2000.webp"><img src="render/est-1-sera-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="La stessa vista all’imbrunire"></a><figcaption>La stessa vista all’imbrunire</figcaption></figure>
+      <figure><a href="render/est-3-sera-2000.webp"><img src="render/est-3-sera-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Luci esterne accese"></a><figcaption>Luci esterne accese</figcaption></figure>
+    </div>
+    <h3 class="vtit">Soggiorno e cucina</h3>
+    <div class="rcol">
+      <figure><a href="render/divano-2000.webp"><img src="render/divano-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Soggiorno: divano, ingresso e scala"></a><figcaption>Soggiorno: divano, ingresso e scala</figcaption></figure>
+      <figure><a href="render/tv-2000.webp"><img src="render/tv-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="La parete della TV"></a><figcaption>La parete della TV</figcaption></figure>
+      <figure><a href="render/carta-sala-2000.webp"><img src="render/carta-sala-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Carta da parati che copre anche la porta filo muro"></a><figcaption>Carta da parati che copre anche la porta filo muro</figcaption></figure>
+      <figure><a href="render/pranzo-2000.webp"><img src="render/pranzo-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Zona pranzo"></a><figcaption>Zona pranzo</figcaption></figure>
+      <figure><a href="render/cucina-2000.webp"><img src="render/cucina-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Cucina a penisola"></a><figcaption>Cucina a penisola</figcaption></figure>
+      <figure><a href="render/divano-sera-2000.webp"><img src="render/divano-sera-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Il soggiorno di sera, con i punti luce del progetto elettrico"></a><figcaption>Il soggiorno di sera, con i punti luce del progetto elettrico</figcaption></figure>
+    </div>
+    <h3 class="vtit">Camere</h3>
+    <div class="rcol">
+      <figure><a href="render/camera-2000.webp"><img src="render/camera-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Camera matrimoniale"></a><figcaption>Camera matrimoniale</figcaption></figure>
+      <figure><a href="render/specchio-2000.webp"><img src="render/specchio-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Specchio a mezza luna in due pezzi, sopra e sotto il mobile"></a><figcaption>Specchio a mezza luna in due pezzi, sopra e sotto il mobile</figcaption></figure>
+      <figure><a href="render/parete-tv-2000.webp"><img src="render/parete-tv-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Parete della TV, quadri e lampada da terra"></a><figcaption>Parete della TV, quadri e lampada da terra</figcaption></figure>
+      <figure><a href="render/specchio-sera-2000.webp"><img src="render/specchio-sera-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="La retroilluminazione dello specchio di sera"></a><figcaption>La retroilluminazione dello specchio di sera</figcaption></figure>
+      <figure><a href="render/cameretta-1-2000.webp"><img src="render/cameretta-1-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Camera 2"></a><figcaption>Camera 2</figcaption></figure>
+      <figure><a href="render/studio-2000.webp"><img src="render/studio-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Studio con letto"></a><figcaption>Studio con letto</figcaption></figure>
+    </div>
+    <h3 class="vtit">Bagni</h3>
+    <div class="rcol">
+      <figure><a href="render/giu-3-lavabo-2000.webp"><img src="render/giu-3-lavabo-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Bagno del piano terra: lavabo"></a><figcaption>Bagno del piano terra: lavabo</figcaption></figure>
+      <figure><a href="render/giu-4-angolo-2000.webp"><img src="render/giu-4-angolo-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Bagno del piano terra: vasca"></a><figcaption>Bagno del piano terra: vasca</figcaption></figure>
+      <figure><a href="render/su-2-lavabo-2000.webp"><img src="render/su-2-lavabo-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Bagno del primo piano: lavabo"></a><figcaption>Bagno del primo piano: lavabo</figcaption></figure>
+      <figure><a href="render/su-4-specchio-2000.webp"><img src="render/su-4-specchio-1000.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Specchio retroilluminato"></a><figcaption>Specchio retroilluminato</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cantiere">
+  <div class="wrap">
+    <p class="slab">La costruzione</p>
+    <h2 class="st">Dal terreno alla casa, <em>in quaranta secondi</em></h2>
+    <p class="sd">Scavo, platea, vespaio, solai, muri, tetto, facciate e giardino: ogni pezzo compare dove lo mettono i disegni, nella settimana prevista dal cronoprogramma.</p>
+    <video controls playsinline muted loop preload="none" poster="video/cantiere-copertina.webp" aria-label="Time-lapse della costruzione, dallo scavo alla casa finita"><source src="video/cantiere-av1.mp4" type="video/mp4; codecs=&quot;av01.0.08M.08&quot;"><source src="video/cantiere.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<section id="tavole" class="chiara">
+  <div class="wrap">
+    <p class="slab">Progetto esecutivo</p>
+    <h2 class="st">I disegni <em>per costruirla</em></h2>
+    <p class="sd">Una scelta delle tavole. Le altre sono nel fascicolo completo, qui sotto.</p>
+    <div class="pgrid">
+      <figure><a href="tavole/t01-2400.webp"><img src="tavole/t01-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Pianta del piano terra"></a><figcaption>Pianta del piano terra</figcaption></figure>
+      <figure><a href="tavole/t02-2400.webp"><img src="tavole/t02-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Pianta del primo piano"></a><figcaption>Pianta del primo piano</figcaption></figure>
+      <figure><a href="tavole/t03-2400.webp"><img src="tavole/t03-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Prospetti verso strada e giardino"></a><figcaption>Prospetti verso strada e giardino</figcaption></figure>
+      <figure><a href="tavole/t04-2400.webp"><img src="tavole/t04-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Sezione A-A"></a><figcaption>Sezione A-A</figcaption></figure>
+      <figure><a href="tavole/t05-2400.webp"><img src="tavole/t05-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Le otto fasi del cantiere"></a><figcaption>Le otto fasi del cantiere</figcaption></figure>
+      <figure><a href="tavole/t06-2400.webp"><img src="tavole/t06-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Esploso della casa"></a><figcaption>Esploso della casa</figcaption></figure>
+      <figure><a href="tavole/t07-2400.webp"><img src="tavole/t07-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Platea di fondazione"></a><figcaption>Platea di fondazione</figcaption></figure>
+      <figure><a href="tavole/t08-2400.webp"><img src="tavole/t08-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Scala"></a><figcaption>Scala</figcaption></figure>
+      <figure><a href="tavole/t09-2400.webp"><img src="tavole/t09-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Attacco a terra"></a><figcaption>Attacco a terra</figcaption></figure>
+      <figure><a href="tavole/t10-2400.webp"><img src="tavole/t10-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Tetto"></a><figcaption>Tetto</figcaption></figure>
+      <figure><a href="tavole/t11-2400.webp"><img src="tavole/t11-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Bagni: doccia, vasca, rivestimenti"></a><figcaption>Bagni: doccia, vasca, rivestimenti</figcaption></figure>
+      <figure><a href="tavole/t12-2400.webp"><img src="tavole/t12-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Luci del piano terra"></a><figcaption>Luci del piano terra</figcaption></figure>
+      <figure><a href="tavole/t13-2400.webp"><img src="tavole/t13-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Quadro elettrico"></a><figcaption>Quadro elettrico</figcaption></figure>
+      <figure><a href="tavole/t14-2400.webp"><img src="tavole/t14-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Impianto dell’acqua"></a><figcaption>Impianto dell’acqua</figcaption></figure>
+      <figure><a href="tavole/t15-2400.webp"><img src="tavole/t15-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Attacchi dei bagni"></a><figcaption>Attacchi dei bagni</figcaption></figure>
+      <figure><a href="tavole/t16-2400.webp"><img src="tavole/t16-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Climatizzazione"></a><figcaption>Climatizzazione</figcaption></figure>
+      <figure><a href="tavole/t17-2400.webp"><img src="tavole/t17-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Ventilazione meccanica"></a><figcaption>Ventilazione meccanica</figcaption></figure>
+      <figure><a href="tavole/t18-2400.webp"><img src="tavole/t18-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Fotovoltaico"></a><figcaption>Fotovoltaico</figcaption></figure>
+      <figure><a href="tavole/t19-2400.webp"><img src="tavole/t19-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Cucina, pianta"></a><figcaption>Cucina, pianta</figcaption></figure>
+      <figure><a href="tavole/t20-2400.webp"><img src="tavole/t20-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Cucina, prospetti"></a><figcaption>Cucina, prospetti</figcaption></figure>
+      <figure><a href="tavole/t21-2400.webp"><img src="tavole/t21-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Tavolo da pranzo"></a><figcaption>Tavolo da pranzo</figcaption></figure>
+      <figure><a href="tavole/t22-2400.webp"><img src="tavole/t22-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Parete TV"></a><figcaption>Parete TV</figcaption></figure>
+      <figure><a href="tavole/t23-2400.webp"><img src="tavole/t23-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Scrivania su misura, sezione"></a><figcaption>Scrivania su misura, sezione</figcaption></figure>
+      <figure><a href="tavole/t24-2400.webp"><img src="tavole/t24-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Letto e testiera"></a><figcaption>Letto e testiera</figcaption></figure>
+      <figure><a href="tavole/t25-2400.webp"><img src="tavole/t25-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Specchio, carta e quadri"></a><figcaption>Specchio, carta e quadri</figcaption></figure>
+      <figure><a href="tavole/t26-2400.webp"><img src="tavole/t26-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Impianto elettrico, piano terra"></a><figcaption>Impianto elettrico, piano terra</figcaption></figure>
+      <figure><a href="tavole/t27-2400.webp"><img src="tavole/t27-900.webp" width="900" height="636" loading="lazy" decoding="async" alt="Tavola: Impianto elettrico, primo piano"></a><figcaption>Impianto elettrico, primo piano</figcaption></figure>
+    </div>
+    <h3 class="ptit" id="file">I file <em>da scaricare</em></h3>
+    <div class="file">
+      <a href="scarica/00-Fascicolo-completo.pdf" download><span>Fascicolo completo</span><em>22,5 MB</em><small>56 tavole in A3, dallo scavo agli arredi</small></a>
+      <a href="scarica/01-Architettonico.pdf" download><span>Architettonico</span><em>13,0 MB</em><small>Piante, prospetti, sezioni, fasi</small></a>
+      <a href="scarica/02-Strutture.pdf" download><span>Strutture</span><em>2,2 MB</em><small>Fondazione, solai, tetto, scala</small></a>
+      <a href="scarica/03-Dettagli-costruttivi.pdf" download><span>Dettagli costruttivi</span><em>2,3 MB</em><small>Nodi in scala fino a 1:2</small></a>
+      <a href="scarica/04-Abachi-e-finiture.pdf" download><span>Abachi e finiture</span><em>233 KB</em><small>Porte, finestre, materiali stanza per stanza</small></a>
+      <a href="scarica/05-Impianti.pdf" download><span>Impianti</span><em>5,4 MB</em><small>Elettrico, dati, acqua, clima, ventilazione</small></a>
+      <a href="scarica/06-Arredi-e-schede-delle-stanze.pdf" download><span>Arredi e stanze</span><em>3,2 MB</em><small>45 tavole di mobili e prospetti</small></a>
+      <a href="scarica/07-Relazione-tecnica.pdf" download><span>Relazione tecnica</span><em>65 KB</em></a>
+      <a href="scarica/08-Come-si-realizza-la-casa.pdf" download><span>Come si realizza</span><em>65 KB</em><small>La guida, dal terreno alle chiavi</small></a>
+      <a href="scarica/09-Capitolato.pdf" download><span>Capitolato</span><em>72 KB</em></a>
+      <a href="scarica/10-Computo-metrico.pdf" download><span>Computo metrico</span><em>188 KB</em></a>
+      <a href="scarica/11-Cronoprogramma.pdf" download><span>Cronoprogramma</span><em>44 KB</em></a>
+      <a href="scarica/12-Permessi-e-controlli.pdf" download><span>Permessi e controlli</span><em>53 KB</em></a>
+      <a href="scarica/13-Piano-di-manutenzione.pdf" download><span>Piano di manutenzione</span><em>79 KB</em></a>
+      <a href="scarica/14-Materiali-e-ordini.pdf" download><span>Materiali e ordini</span><em>68 KB</em></a>
+      <a href="scarica/15-Isolamento-termico.pdf" download><span>Isolamento termico</span><em>83 KB</em></a>
+      <a href="scarica/16-Analisi-dei-carichi.pdf" download><span>Analisi dei carichi</span><em>89 KB</em></a>
+      <a href="scarica/disegni-dxf.zip" download><span>Disegni DXF</span><em>362 KB</em><small>50 file per AutoCAD e simili</small></a>
+      <a href="scarica/casa.ifc" download><span>Modello IFC</span><em>138 KB</em><small>Per i programmi BIM</small></a>
+      <a href="scarica/elenchi-csv.zip" download><span>Elenchi per Excel</span><em>4 KB</em><small>Luci, prese, comandi, porte, stanze</small></a>
+    </div>
+    <p class="sd" style="margin-top:28px">Elaborati dimostrativi: in un progetto reale calcoli, pratiche e firme spettano ai tecnici abilitati.</p>
+  </div>
+</section>
+
+<section id="servizi">
+  <div class="wrap">
+    <p class="slab">Per la tua casa</p>
+    <h2 class="st">Cosa possiamo fare <em>per te</em></h2>
+    <div class="serv">
+      <div><span>1</span><b>Rilievo</b>Partiamo da scansione LiDAR, foto o disegni esistenti e ricostruiamo la casa in scala.</div>
+      <div><span>2</span><b>Render e tour</b>Vedi materiali, colori e luci prima di comprare, di giorno e di sera.</div>
+      <div><span>3</span><b>Modello interattivo</b>Una pagina come questa, da aprire dal telefono e mandare a chi lavora in casa.</div>
+      <div><span>4</span><b>Arredi su misura</b>Disegni quotati per falegname, marmista e fabbro.</div>
+      <div><span>5</span><b>Impianti e domotica</b>Prese, luci e clima al posto giusto, e il modello collegato ai comandi di casa.</div>
+      <div><span>6</span><b>Documenti</b>Tavole, computo ed elenchi in formati che i tecnici possono riusare.</div>
+    </div>
+  </div>
+</section>
+
+<section id="fine">
+  <div class="wrap">
+    <h2 class="serif">La prossima può essere <em>la tua</em>.</h2>
+    <p>Mandaci una pianta o due foto: ti diciamo cosa si può fare e quanto costa.</p>
+    <a href="/preventivo.html" class="btn">Calcola un preventivo</a>
+    <a href="https://wa.me/393426684232" class="btn" rel="noopener">Scrivici su WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Michelessi Corporation Srl · P.IVA 03294220599</span>
+  <span>info@visiorender.it · +39 342 668 4232</span>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Immagine a schermo intero" hidden>
+  <p class="c" aria-live="polite"></p>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="p" aria-label="Immagine precedente">&#8592;</button>
+  <button type="button" class="n" aria-label="Immagine successiva">&#8594;</button>
+  <button type="button" class="x" aria-label="Chiudi">&#215;</button>
+</div>
+<script>
+// Render e tavole si aprono qui sopra la pagina invece che come file a sé: si sfogliano con le frecce, col dito o
+// con la tastiera; Esc, la ×, un tocco sul fondo o il tasto Indietro del telefono chiudono e riportano dov'eri.
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cnt=lb.querySelector('.c');
+ const gruppi=[[...document.querySelectorAll('#render .rcol figure a')],[...document.querySelectorAll('#tavole .pgrid a')]];
+ let g=null,i=0,da=null,storia=false;
+ function voce(a){const f=a.closest('figure'),sez=a.closest('.rcol'),t=sez?sez.previousElementSibling:null;
+  const tipo=t?t.textContent.trim():'Tavola';const did=f.querySelector('figcaption');return {src:a.getAttribute('href'),alt:a.querySelector('img').alt,tipo,testo:did?did.textContent:''};}
+ function mostra(k){i=(k+g.length)%g.length;const v=voce(g[i]);im.style.opacity=0;im.onload=()=>{im.style.opacity=1;};im.src=v.src;im.alt=v.alt;
+  cap.innerHTML='';const b=document.createElement('b');b.textContent=v.tipo;cap.append(b,v.testo);
+  cnt.textContent=(i+1)+' / '+g.length;lb.querySelectorAll('.p,.n').forEach(b=>b.hidden=g.length<2);
+  [1,-1].forEach(d=>{const n=new Image();n.src=g[(i+d+g.length)%g.length].getAttribute('href');});}
+ function apri(gr,k,a){g=gr;da=a;lb.classList.toggle('pianta',gr===gruppi[1]);lb.hidden=false;document.documentElement.style.overflow='hidden';mostra(k);
+  lb.querySelector('.x').focus();if(!storia){history.pushState({lb:1},'');storia=true;}}
+ function chiudi(daStoria){if(lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';im.removeAttribute('src');
+  if(da)da.focus({preventScroll:true});if(storia){storia=false;if(!daStoria)history.back();}}
+ gruppi.forEach(gr=>gr.forEach((a,k)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();apri(gr,k,a);})));
+ lb.querySelector('.p').onclick=()=>mostra(i-1);lb.querySelector('.n').onclick=()=>mostra(i+1);lb.querySelector('.x').onclick=()=>chiudi(false);
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')chiudi(false);});
+ addEventListener('popstate',()=>{if(!lb.hidden)chiudi(true);else storia=false;});
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')chiudi(false);else if(e.key==='ArrowLeft')mostra(i-1);else if(e.key==='ArrowRight')mostra(i+1);
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden])')];const p=f.indexOf(document.activeElement);e.preventDefault();f[(p+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+ let x0=null,y0=0;lb.addEventListener('touchstart',e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}else x0=null;},{passive:true});
+ lb.addEventListener('touchend',e=>{if(x0===null||(visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)mostra(i+(dx<0?1:-1));},{passive:true});})();
+// capitoli del video
+(function(){const v=document.getElementById('vid');document.querySelectorAll('.capitoli button').forEach(b=>b.addEventListener('click',()=>{const t=+b.dataset.t,vai=()=>{v.currentTime=t;v.play();};if(v.readyState)vai();else{v.addEventListener('loadedmetadata',vai,{once:true});v.load();}v.scrollIntoView({behavior:'smooth',block:'center'});}));})();
+// pannello di prova della domotica: tutto simulato, non parla con nessun impianto
+(function(){const q=x=>document.getElementById(x),im=[...document.querySelectorAll('#pr-v img')];let luce=0,canc=0,all=0,gradi=21.5;
+const st=(id,x)=>{q(id).querySelector('span').textContent=x},bt=(id,i)=>q(id).querySelectorAll('button')[i||0],mostra=(id,k,e)=>{im.forEach(i=>i.classList.toggle('su',i.dataset.k===k));document.querySelectorAll('.pr').forEach(p=>p.classList.toggle('qui',p.id===id));q('pr-e').textContent=e;q('pr-s').classList.toggle('su',k==='sole')};
+const conferma=(b,x,f)=>{if(b.dataset.ok){clearTimeout(+b.dataset.ok);delete b.dataset.ok;f()}else{const p=b.textContent;b.textContent=x;b.dataset.ok=setTimeout(()=>{delete b.dataset.ok;b.textContent=p},4000)}};
+bt('d-luce').onclick=function(){luce=1-luce;this.setAttribute('aria-pressed',!!luce);this.textContent=luce?'Spegni':'Accendi';st('d-luce',luce?'Accese':'Spente');mostra('d-luce','luce'+luce,luce?'Luci accese':'Luci spente')};
+bt('d-canc').onclick=function(){mostra('d-canc','canc'+canc,canc?'Cancello aperto':'Cancello chiuso');conferma(this,'Confermi?',()=>{canc=1-canc;this.textContent=canc?'Chiudi':'Apri';st('d-canc',canc?'Aperto':'Chiuso');mostra('d-canc','canc'+canc,canc?'Cancello aperto':'Cancello chiuso')})};
+bt('d-tele').onclick=()=>mostra('d-tele','tele','Telecamera del vialetto, immagine di esempio');
+bt('d-all').onclick=function(){mostra('d-all','all',all?'Allarme inserito':'Allarme disinserito');conferma(this,'Confermi?',()=>{all=1-all;this.textContent=all?'Disinserisci':'Inserisci';st('d-all',all?'Inserito':'Disinserito');mostra('d-all','all',all?'Allarme inserito: se qualcosa si muove, avvisa sul telefono':'Allarme disinserito')})};
+const cl=d=>{gradi=Math.min(26,Math.max(16,gradi+d));const g=gradi.toFixed(1).replace('.',',').replace(',0','')+'°';st('d-clima',g+' in camera');mostra('d-clima','clima','Camera: temperatura a '+g)};bt('d-clima').onclick=()=>cl(-.5);bt('d-clima',1).onclick=()=>cl(.5);
+bt('d-sole').onclick=()=>mostra('d-sole','sole','Produzione di oggi, esempio');q('d-luce').classList.add('qui')})();
+</script>
+</body>
+</html>

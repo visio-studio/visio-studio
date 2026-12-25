@@ -1,6 +1,6 @@
 // Configurazione del Worker "visio-studio" che pubblica visiorender.it.
 // Cloudflare (Workers Builds) esegue "npx wrangler deploy" a ogni push su main.
-// Le pagine sono asset statici della cartella del repo; il codice in worker/ gestisce solo /api/*.
+// Le pagine sono asset statici della cartella del repo; il codice in worker/ gestisce /api/* e i video di area-mat26 (letti a pezzi, vedi worker/video.js).
 {
   "name": "visio-studio",
   "main": "worker/index.js",
@@ -9,7 +9,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/area-mat26/video/*"]
   },
   // Demo per pizzerie (/pizza/): un Durable Object con SQLite tiene ordini e chiamate.
   // Le classi SQLite sono comprese nel piano gratuito; la migrazione la applica "wrangler deploy".
