@@ -85,6 +85,13 @@
 /area-mat26/*
   X-Robots-Tag: noindex, nofollow
 
+# Luce calcolata del 3D e foto di cantiere: se si rigenera la luce si cambia il numero della cartella (CART in casa-3d/strumenti/luce-fissa/pubblica.mjs)
+/area-mat26/3d/luce-1/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/area-mat26/3d/cantiere/*
+  Cache-Control: public, max-age=2592000
+
 /area-mat26/tour/*.webp
   Cache-Control: public, max-age=2592000
 
