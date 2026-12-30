@@ -95,7 +95,7 @@
 /area-mat26/tour/*.webp
   Cache-Control: public, max-age=2592000
 
-/area-mat26/scena/*
+/area-mat26/scena-2/*
   Cache-Control: public, max-age=2592000
 
 /area-mat26/render/*
