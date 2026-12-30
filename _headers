@@ -103,3 +103,6 @@
 
 /area-mat26/tavole/*
   Cache-Control: public, max-age=2592000
+
+/img/casa-demo/*
+  Cache-Control: public, max-age=31536000, immutable

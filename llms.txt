@@ -15,6 +15,7 @@ VISIO Studio realizza render fotorealistici, scansioni LiDAR, tour VR/AR e siti 
 - Progettazione di aree esterne, giardini e illuminotecnica
 - Studio dell'esposizione solare: orientamento dell'edificio, ombre sul contesto e posizionamento dei pannelli solari (strumento 3D gratuito su https://visiorender.it/sole/)
 - Calcolo del fotovoltaico gratuito nella pagina iniziale (https://visiorender.it/#fotovoltaico): dall'indirizzo alla casa in 3D con le falde lette dal rilievo laser o dalla foto aerea e i pannelli già disposti (se la casa è nuova si carica il suo modello 3D), produzione annua da PVGIS (Commissione Europea), schema elettrico di massima e anni di rientro; è una stima, non un progetto
+- App della casa: con le chiavi il cliente riceve il modello 3D della sua casa, con impianti scansionati prima di chiudere i muri, comandi, garanzie e scadenze (anteprima su https://visiorender.it/#casa-demo)
 
 ## Come lavoriamo
 

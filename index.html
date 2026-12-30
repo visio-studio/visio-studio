@@ -944,6 +944,54 @@ footer { background:var(--dark);padding:20px 48px;border-top:.5px solid rgba(255
    colori restano quelli di prima. */
 :root { --gold-t:#7a5f30; --muted-c:#6a6a6a; --muted-s:#7e7e7e; }
 
+/* ── CASA DIMOSTRATIVA: anteprima di /area-mat26/ (filmato in img/casa-demo, si scarica solo avvicinandosi) ── */
+#casa-demo { position:relative;background:var(--dark2);padding:120px 48px 110px;border-top:.5px solid rgba(255,255,255,.06); }
+.cd-in { max-width:1180px;margin:0 auto; }
+.cd-head { display:grid;grid-template-columns:1.1fr 1fr;gap:28px 72px;align-items:end;margin-bottom:44px; }
+.cd-head h2 { font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4.6vw,60px);font-weight:300;line-height:1.06;color:#fff;text-wrap:balance; }
+.cd-head h2 em { font-style:italic;color:var(--gold); }
+.cd-head>p { font-size:15px;line-height:1.75;color:rgba(255,255,255,.68);max-width:480px; }
+.cd-vid { position:relative;display:block;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#111;cursor:none;isolation:isolate;box-shadow:0 0 0 .5px rgba(255,255,255,.16),0 40px 90px -30px rgba(0,0,0,.9); }
+.cd-vid img,.cd-vid video { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.cd-vid video { opacity:0;transition:opacity .5s; } .cd-vid.va video { opacity:1; }
+.cd-vid::after { content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(0,0,0,.5));pointer-events:none; }
+.cd-w { position:absolute;z-index:2;left:24px;bottom:24px;display:flex;flex-wrap:wrap;gap:7px;max-width:calc(100% - 48px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s;pointer-events:none; }
+.cd-w.on { opacity:1;transform:none; }
+.cd-w span { padding:9px 16px;border-radius:99px;font-size:14px;line-height:1.2;color:rgba(255,255,255,.8);background:rgba(18,20,24,.42);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28);transition:background .35s,color .35s; }
+.cd-w span.on { background:rgba(255,255,255,.92);color:#15171b; }
+.cd-w .cd-set { display:flex;align-items:baseline;gap:12px;padding:10px 20px;border-radius:18px;color:#fff; } .cd-set b { font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;line-height:1;min-width:1.1em;font-variant-numeric:lining-nums tabular-nums; }
+.cd-go { position:absolute;z-index:2;right:20px;top:20px;padding:10px 18px;border-radius:99px;font-size:14px;color:#fff;background:rgba(18,20,24,.42);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28);transition:background .3s,color .3s; }
+.cd-vid:hover .cd-go { background:var(--gold);color:var(--dark); }
+.cd-tabs { display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:26px; }
+.cd-t { align-self:start;position:relative;padding:18px 0 0;border:0;background:none;color:#fff;text-align:left;font:inherit;cursor:none; }
+.cd-t::before,.cd-t i { content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:rgba(255,255,255,.16); }
+.cd-t i { background:var(--gold);transform:scaleX(var(--k,0));transform-origin:0 0; }
+.cd-t b { display:block;font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:400;line-height:1.1;margin-bottom:7px;color:rgba(255,255,255,.66);transition:color .3s; }
+.cd-t span { display:block;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.52);transition:color .3s; }
+.cd-t:hover b,.cd-t[aria-pressed=true] b { color:#fff; } .cd-t[aria-pressed=true] span { color:rgba(255,255,255,.8); }
+.cd-act { display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:44px; }
+.cd-act .so-cta { font-size:12px;letter-spacing:1.6px;min-height:52px; } .cd-act .pieno { background:var(--gold);color:var(--dark); } .cd-act .pieno:hover { background:#dcc08a; }
+.cd-act p { font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.58);margin-left:14px;max-width:330px; }
+.cd-t:focus-visible,.cd-vid:focus-visible { outline:2px solid var(--gold);outline-offset:5px; }
+@media(max-width:900px){
+  #casa-demo { padding:76px 20px 72px; } .cd-head { grid-template-columns:1fr;gap:16px;margin-bottom:26px; }
+  .cd-vid { aspect-ratio:4/5;border-radius:20px;cursor:pointer; } .cd-w { left:14px;bottom:14px;gap:5px;max-width:calc(100% - 28px); } .cd-w span { font-size:12.5px;padding:7px 12px; } .cd-w .cd-set { padding:8px 15px;gap:9px; } .cd-set b { font-size:27px; } .cd-go { right:13px;top:13px;font-size:13px;padding:9px 15px; }
+  .cd-tabs { gap:0 8px;margin-top:16px;padding-bottom:74px;position:relative; } .cd-t { position:static;padding:0;min-height:46px;cursor:pointer; }
+  .cd-t em { position:relative;display:block;height:46px; } .cd-t b { font-family:Inter,sans-serif;font-size:12.5px;font-weight:500;padding-top:13px;margin:0;text-align:center; }
+  .cd-t span { position:absolute;left:0;right:0;top:54px;font-size:15px;opacity:0;visibility:hidden;transition:opacity .35s; } .cd-t[aria-pressed=true] span { opacity:1;visibility:visible; }
+  .cd-act { margin-top:14px;gap:10px; } .cd-act .so-cta { width:100%;justify-content:center;cursor:pointer; } .cd-act p { margin:8px 0 0;max-width:none; }
+}
+@media(min-width:901px){ .cd-t em { display:block; } }
+.cd-t em { font-style:normal; }
+
+.cd-due { display:grid;grid-template-columns:1.62fr 1fr;gap:22px;margin-top:72px; } .cd-due h3 { font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;line-height:1.1;color:#fff;margin:26px 0 10px; } .cd-due p { font-size:15px;line-height:1.7;color:rgba(255,255,255,.66);max-width:560px; }
+.cd-muro,.cd-tel { position:relative;height:clamp(300px,34vw,440px);border-radius:22px;overflow:hidden;box-shadow:0 0 0 .5px rgba(255,255,255,.16); }
+.cd-muro { touch-action:pan-y;--x:66%;--y:58%;--r:clamp(74px,9vw,118px); } .cd-muro img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none; } .cd-muro .sotto { clip-path:circle(var(--r) at var(--x) var(--y)); }
+.cd-muro i { position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1);border-radius:50%;box-shadow:0 0 0 3px #E4CC9A,0 18px 40px rgba(0,0,0,.45);pointer-events:none; }
+.cd-tel { background:radial-gradient(circle at 60% 10%,#34302a,#171614); } .cd-fon { position:absolute;left:50%;top:34px;width:236px;height:510px;margin-left:-118px;border-radius:38px;overflow:hidden;box-shadow:0 0 0 7px #1b1b1d,0 0 0 8.5px #57534b,0 30px 60px rgba(0,0,0,.6); } .cd-fon img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.cd-avv { position:absolute;left:50%;bottom:26px;translate:-50% 0;width:min(330px,88%);display:grid;gap:8px; } .cd-avv span { padding:12px 18px;border-radius:18px;font-size:14px;line-height:1.35;color:#17191d;background:rgba(255,255,255,.88);box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s; } .cd-avv b { display:block;font-weight:600; } .cd-tel.in .cd-avv span { opacity:1;transform:none; } .cd-tel.in .cd-avv span:nth-child(2) { transition-delay:.5s; } .cd-tel.in .cd-avv span:nth-child(3) { transition-delay:1s; }
+@media(max-width:900px){ .cd-due { grid-template-columns:1fr;gap:44px;margin-top:34px; } .cd-muro { height:300px; } .cd-tel { height:430px; } .cd-due h3 { font-size:30px;margin-top:20px; } }
+
 /* ── FOTOVOLTAICO (chiaro): il programma sta in /fotovoltaico/app.js e si scarica solo all'uso ── */
 #fotovoltaico { --fv-uso:#B0792A;--fv-rete:#3F83C0;position:relative;background:var(--light);color:var(--text);padding:110px 0 100px;border-top:.5px solid var(--border); }
 .fv-in { max-width:1360px;margin:0 auto;padding:0 48px; }
@@ -1734,6 +1782,50 @@ ancora non esiste.</p>
   </div><!-- fine render-strip -->
     <div id="render-progress-wrap"><div id="render-progress-bar"></div></div>
   </div><!-- fine render-sticky -->
+</section>
+
+<!-- ══ CASA DIMOSTRATIVA — anteprima di /area-mat26/ ══ -->
+<section id="casa-demo">
+  <div class="cd-in">
+    <div class="cd-head">
+      <div><p class="slabel rev">Progetto dimostrativo</p><h2 class="rev">Guarda una casa <em>nascere</em>, poi entraci.</h2></div>
+      <p class="rev">Abbiamo preparato una casa intera per farti vedere come possiamo seguire la tua: dal terreno vuoto ai disegni, dagli impianti nei muri all&rsquo;app con cui la comandi. Scorri tutto il racconto e prova il modello 3D.</p>
+    </div>
+    <a class="cd-vid rev" id="cd-vid" href="/area-mat26/" aria-label="Sfoglia il progetto della casa dimostrativa">
+      <picture><source media="(max-width:900px)" srcset="img/casa-demo/copertina-1-v.webp"><img src="img/casa-demo/copertina-1-o.webp" alt="La casa dimostrativa disegnata in 3D sul suo terreno" width="1280" height="720" loading="lazy"></picture>
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <span class="cd-go" aria-hidden="true">Apri il progetto</span>
+      <div class="cd-w" aria-hidden="true"><span>Il terreno</span><span>Il disegno in 3D</span></div>
+      <div class="cd-w" aria-hidden="true"><span>Togli il tetto</span><span>Dall&rsquo;alto</span><span>Entra</span></div>
+      <div class="cd-w" aria-hidden="true"><span>Struttura</span><span>Elettrico</span><span>Acqua</span><span>Scarichi</span><span>Clima</span></div>
+      <div class="cd-w" aria-hidden="true"><span class="cd-set">Settimana <b>1</b><u style="text-decoration:none"></u></span></div>
+      <div class="cd-w" aria-hidden="true"><span>Soffitto</span><span>Binario</span><span>Tavolo</span><span>Cucina</span></div>
+    </a>
+    <div class="cd-tabs rev" role="group" aria-label="I momenti del progetto">
+      <button type="button" class="cd-t" aria-pressed="true"><em><i></i><b>Progetto</b></em><span>Si parte dal terreno e la casa prende forma, in scala.</span></button>
+      <button type="button" class="cd-t" aria-pressed="false"><em><i></i><b>Stanze</b></em><span>Togli il tetto, guardi dall&rsquo;alto e poi entri.</span></button>
+      <button type="button" class="cd-t" aria-pressed="false"><em><i></i><b>Impianti</b></em><span>Struttura, cavi, tubi e clima, strato per strato.</span></button>
+      <button type="button" class="cd-t" aria-pressed="false"><em><i></i><b>Cantiere</b></em><span>Ogni lavoro ha la sua settimana, dallo scavo alla consegna.</span></button>
+      <button type="button" class="cd-t" aria-pressed="false"><em><i></i><b>App</b></em><span>A casa finita accendi le luci e ritrovi ogni documento.</span></button>
+    </div>
+    <div class="cd-due">
+      <div class="rev">
+        <div class="cd-muro" id="cd-muro" role="img" aria-label="La cucina finita e, dentro la lente, i tubi e i cavi che passano nel muro"><img src="img/casa-demo/muro-1.webp" alt="" loading="lazy" draggable="false"><img class="sotto" src="img/casa-demo/muro-dentro-1.webp" alt="" loading="lazy" draggable="false"><i></i></div>
+        <h3>Sai sempre che cosa c&rsquo;&egrave; nel muro</h3>
+        <p>Prima di chiudere le pareti scansioniamo gli impianti. Ogni tubo e ogni cavo resta nel modello, nella sua posizione: anche dopo anni sai dove puoi forare. Muovi la lente.</p>
+      </div>
+      <div class="rev">
+        <div class="cd-tel" id="cd-tel" aria-hidden="true"><div class="cd-fon"><img src="img/casa-demo/app-dentro-1.webp" alt="" loading="lazy"></div><div class="cd-avv"><span><b>Luci del soggiorno</b>Accese, le spegni da qui</span><span><b>Forno</b>In garanzia, scheda e ricambi</span><span><b>Filtri del clima</b>Da pulire questo mese</span></div></div>
+        <h3>Con le chiavi ricevi la sua app</h3>
+        <p>Comandi luci, clima e cancello, ritrovi garanzie e scadenze e, se si guasta qualcosa, sai subito che cosa fare.</p>
+      </div>
+    </div>
+    <div class="cd-act rev">
+      <a class="so-cta pieno" href="/area-mat26/">Sfoglia tutto il progetto <i>&#8594;</i></a>
+      <a class="so-cta" href="/area-mat26/3d/">Prova il modello 3D <i>&#8594;</i></a>
+      <p>Si apre dal browser, su telefono e computer. Niente da installare.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ══ LIDAR — scansione 3D interattiva ══ -->
@@ -3287,7 +3379,7 @@ let mx=0,my=0,rx=0,ry=0;
 if(HA_MOUSE){
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
 (function animC(){cd.style.left=mx+'px';cd.style.top=my+'px';rx+=(mx-rx)*.13;ry+=(my-ry)*.13;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(animC);})();
-document.querySelectorAll('button,.ncta,.chi-link,.st-cta,.path-link,.sbtn,.so-cta').forEach(el=>{
+document.querySelectorAll('button,.ncta,.chi-link,.st-cta,.path-link,.sbtn,.so-cta,.cd-t,.cd-vid').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cr.style.transform='translate(-50%,-50%) scale(1.7)';cr.style.borderColor='rgba(201,169,110,.8)';});
   el.addEventListener('mouseleave',()=>{cr.style.transform='translate(-50%,-50%) scale(1)';cr.style.borderColor='rgba(201,169,110,.5)';});
 });
@@ -3432,6 +3524,44 @@ jSize();
   if(m&&m.text){
     if(stxt.textContent!==m.text||!stxt.classList.contains('v')){stag.textContent=m.tag;stxt.textContent=m.text;stag.classList.add('v');stxt.classList.add('v');}
   } else { stag.classList.remove('v');stxt.classList.remove('v'); }
+})();
+
+// ── CASA DIMOSTRATIVA: filmato a capitoli con le interfacce che seguono le immagini
+(function(){
+  const box=document.getElementById('cd-vid'); if(!box) return;
+  const v=box.querySelector('video'),T=[...document.querySelectorAll('.cd-t')],W=[...box.querySelectorAll('.cd-w')],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // inizio di ogni capitolo nel filmato e momento in cui si accende ogni etichetta (secondi dal capitolo)
+  const C=[0,3.1,8.3,12.9,17.1,22.08],E=[[0,.6],[0,1.6,2.6],[0,1,2,3,4],[],[.75,1.5,2.25,3]];
+  const /* stesso calendario di /area-mat26/: settimana di ogni momento del filmato e lavoro in corso */SET=[0,1.1,3.4,6,8.6,12.8,16.8,21.4,26.2,31,34.8],WK=[1,1,2,5,6,9,12,16,18,34,46],LAV=[[1,'Scavo'],[2,'Platea'],[5,'Vespaio e cordoli'],[6,'Pilastri e primo solaio'],[9,'Secondo solaio'],[12,'Muri esterni e tramezzi'],[14,'Tetto e gronde'],[17,'Controtelai e finestre'],[18,'Impianti a muro e a pavimento'],[23,'Intonaci interni'],[26,'Massetti'],[27,'Asciugatura'],[30,'Cartongessi'],[32,'Bagni e pavimenti'],[36,'Pitture'],[38,'Porte e sanitari'],[39,'Clima'],[40,'Cucina e arredi su misura'],[43,'Collaudi']],set=box.querySelector('.cd-set b'),lav=box.querySelector('.cd-set u');
+  let cap=-1,vedo=false,carico=null,gira=0;
+  function segna(){const t=v.currentTime;let c=0;while(c<4&&t>=C[c+1])c++;
+    if(c!==cap){cap=c;T.forEach((b,i)=>b.setAttribute('aria-pressed',i===c));W.forEach((w,i)=>w.classList.toggle('on',i===c));}
+    T.forEach((b,i)=>b.style.setProperty('--k',i<c?1:i>c?0:Math.min(1,(t-C[c])/(C[c+1]-C[c])).toFixed(3)));
+    const d=t-C[c],s=[...W[c].children];
+    if(c===3){const x=Math.max(0,Math.min(34.8,(t-12.68)/4.6*34.8));let k=0;while(k<9&&x>=SET[k+1])k++;const n=Math.min(45,Math.round(WK[k]+(WK[k+1]-WK[k])*(x-SET[k])/(SET[k+1]-SET[k])));set.textContent=n;lav.textContent=LAV.filter(l=>l[0]<=n).pop()[1];}
+    else{const q=E[c].filter(x=>x<=d).length;s.forEach((e,i)=>e.classList.toggle('on',c===4?i<q:i===q-1));}}
+  function passo(){segna();gira=vedo&&!v.paused?requestAnimationFrame(passo):0;}
+  // si scarica intero: così si può saltare ai capitoli anche dove il server non serve i file a pezzi
+  const prendi=()=>carico??=fetch('img/casa-demo/anteprima-1-'+(innerWidth<=900?'v':'o')+'.mp4').then(r=>{if(!r.ok)throw r.status;return r.blob();}).then(b=>new Promise((si,no)=>{v.onloadeddata=si;v.onerror=no;v.src=URL.createObjectURL(b);v.load();})).then(()=>box.classList.add('va')).catch(e=>{carico=null;throw e;});
+  const vai=()=>v.play().catch(()=>{});
+  v.addEventListener('playing',()=>{if(!gira)passo();}); v.addEventListener('seeked',segna);
+  T.forEach((b,i)=>b.addEventListener('click',()=>prendi().then(()=>{v.currentTime=C[i]+(calmo?(C[i+1]-C[i])*.7:.02);if(!calmo)vai();}).catch(()=>{})));
+  segna();
+  if(calmo||navigator.connection?.saveData||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver((en,o)=>{if(en.some(e=>e.isIntersecting)){o.disconnect();prendi().then(()=>{if(vedo)vai();}).catch(()=>{});}},{rootMargin:'900px 0px'}).observe(box);
+  new IntersectionObserver(en=>{vedo=en[en.length-1].isIntersecting;if(!box.classList.contains('va'))return;if(vedo)vai();else v.pause();},{threshold:.25}).observe(box);
+})();
+
+// ── CASA DIMOSTRATIVA: la lente sul muro (gira da sola finche' non la muovi) e gli avvisi dell'app
+(function(){
+  const m=document.getElementById('cd-muro'),f=document.getElementById('cd-tel'); if(!m||!('IntersectionObserver' in window)){f&&f.classList.add('in');return;}
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;let mia=calmo,vis=false,t=0,u=0;
+  const metti=(x,y)=>{m.style.setProperty('--x',x+'%');m.style.setProperty('--y',y+'%');};
+  const muovi=e=>{const r=m.getBoundingClientRect();mia=true;metti(Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100)),Math.max(6,Math.min(94,(e.clientY-r.top)/r.height*100)));};
+  m.addEventListener('pointermove',muovi);m.addEventListener('pointerdown',muovi);
+  const giro=n=>{if(mia||!vis)return;t+=Math.min(50,n-u);u=n;metti(56+26*Math.cos(t/2600),52+15*Math.sin(t/1700));requestAnimationFrame(giro);};
+  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!vis){vis=true;u=performance.now();requestAnimationFrame(giro);}vis=v;}).observe(m);
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.classList.add('in');o.disconnect();}},{threshold:.5}).observe(f);
 })();
 
 // ── REVEAL ON SCROLL
