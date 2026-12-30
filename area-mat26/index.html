@@ -49,7 +49,7 @@ h1{font-size:clamp(46px,8.4vw,116px);line-height:.98;letter-spacing:-.045em}h2{f
 .gs{position:absolute;z-index:3;display:flex;gap:6px;padding:6px;left:50%;translate:-50% 0;bottom:calc(112px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
 .gs button{min-height:46px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:500;white-space:nowrap;transition:background .3s,transform .4s var(--m)}.gs button:active{transform:scale(.93)}.gs button[aria-pressed=true]{background:rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.65)}
 .gs.lato{left:auto;right:max(5vw,20px);translate:none}
-.cl{gap:12px!important;padding:12px 14px!important}.cl button{width:46px;height:46px;min-height:0;padding:0;background:var(--c);box-shadow:inset 0 3px 7px rgba(255,255,255,.45),inset 0 -4px 9px rgba(0,0,0,.24)}.cl button[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.95),inset 0 3px 7px rgba(255,255,255,.45);transform:scale(.9)}.cl button.fg{background:url(scena-2/foglie.webp) center/cover}
+.cl{gap:12px!important;padding:12px 14px!important}.cl button{width:46px;height:46px;min-height:0;padding:0;background:var(--c);box-shadow:inset 0 3px 7px rgba(255,255,255,.45),inset 0 -4px 9px rgba(0,0,0,.24)}.cl button[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.95),inset 0 3px 7px rgba(255,255,255,.45);transform:scale(.9)}.cl button.fg{background:url(scena-3/foglie.webp) center/cover}
 /* cursore del sole */
 .sl{position:absolute;z-index:3;right:max(5vw,20px);bottom:calc(112px + env(safe-area-inset-bottom));width:min(480px,calc(100vw - 40px));padding:20px 24px 16px;border-radius:var(--r)}.sl .ora{font:600 54px/1 -apple-system,"SF Pro Display","Inter",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.sl .ora small{font-size:16px;font-weight:400;letter-spacing:0;margin-left:12px;color:var(--t2)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:none;display:block;cursor:grab;touch-action:pan-y}input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#26385e,#ffb45c 14%,#fff2cf 50%,#ffa34d 88%,#26385e);box-shadow:inset 0 1px 3px #0006}input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#26385e,#ffb45c 14%,#fff2cf 50%,#ffa34d 88%,#26385e)}
@@ -195,7 +195,7 @@ dialog{margin:auto;border:0;background:none;max-width:none;max-height:none;width
 </div></section>
 
 <section class="at int" id="app" data-a="casa" style="--h:4.2"><div class="pa">
-<div class="tf"><div class="sm"><img src="scena-2/tel-dentro.webp" alt="L’app della casa: il soggiorno"><img src="scena-2/tel-sera.webp" alt="L’app della casa: la vista da fuori, di sera"><img src="scena-2/tel-raggi.webp" alt="L’app della casa: i tubi dentro i muri"></div></div>
+<div class="tf"><div class="sm"><img src="scena-3/tel-dentro.webp" alt="L’app della casa: il soggiorno"><img src="scena-3/tel-sera.webp" alt="L’app della casa: la vista da fuori, di sera"><img src="scena-3/tel-raggi.webp" alt="L’app della casa: i tubi dentro i muri"></div></div>
 <div class="tx v sc" data-t="0,.45"><p class="ps">13. L’app della casa</p><h2>Con le chiavi ricevi la sua app</h2><p>Il modello non si butta quando finiscono i lavori. Diventa la casa sul tuo telefono.</p></div>
 <div class="tx v sc" data-t=".52,1"><h2>Ti avvisa lei</h2><p>Scadenze, filtri, garanzie e consumi: trovi tutto in un posto solo.</p><p class="ric"><b>Ricevi</b>l’app della tua casa, per telefono e computer</p></div>
 </div></section>
@@ -274,12 +274,12 @@ const coda=[];let vivi=0;const carica=(u,peso,fatto)=>{coda.push({u,peso,fatto})
 function avanti(){while(vivi<6&&coda.length){let k=0;for(let i=1;i<coda.length;i++)if(coda[i].peso()<coda[k].peso())k=i;const c=coda.splice(k,1)[0];vivi++;fetch(c.u).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(c.fatto).catch(()=>{}).finally(()=>{vivi--;avanti()})}}
 const ordine=n=>{const o=[],v=new Set;for(const s of [n-1,16,8,4,2,1])for(let i=0;i<n;i+=Math.max(1,s))if(!v.has(i)){v.add(i);o.push(i)}return o};
 class Seq{constructor(nome){this.n=N[nome];this.nome=nome;this.b=[];this.m=new Map;this.at=new Set;this.i=0}
- parti(peso){if(this.via)return;this.via=true;ordine(this.n).forEach((i,k)=>carica(`scena-2/${this.nome}-${K}/${String(i+1).padStart(3,'0')}.webp`,()=>peso()*1e3+k,b=>{this.b[i]=b;if(Math.abs(i-this.i)<9)this.dec(i);sporco=true}))}
+ parti(peso){if(this.via)return;this.via=true;ordine(this.n).forEach((i,k)=>carica(`scena-3/${this.nome}-${K}/${String(i+1).padStart(3,'0')}.webp`,()=>peso()*1e3+k,b=>{this.b[i]=b;if(Math.abs(i-this.i)<9)this.dec(i);sporco=true}))}
  dec(i){if(!this.b[i]||this.m.has(i)||this.at.has(i)||this.at.size>5)return;this.at.add(i);createImageBitmap(this.b[i]).then(m=>{this.m.set(i,m);sporco=true;const lim=TOCCO?12:22;while(this.m.size>lim){let l=-1,d=-1;for(const k of this.m.keys())if(Math.abs(k-this.i)>d){d=Math.abs(k-this.i);l=k}this.m.get(l).close();this.m.delete(l)}}).catch(()=>{}).finally(()=>this.at.delete(i))}
  dai(p){const t=Math.round(cl(p)*(this.n-1)),dir=t>=this.i?1:-1;this.i=t;let v=t;if(!this.b[t])for(let d=1;d<this.n;d++){if(this.b[t-d]){v=t-d;break}if(this.b[t+d]){v=t+d;break}}this.dec(v);for(let d=1;d<5;d++)this.dec(t+d*dir);this.dec(t-dir);let q=null,d=1e9;for(const [k,m] of this.m)if(Math.abs(k-t)<d){d=Math.abs(k-t);q=m;this.visto=k}if(d>0)sporco=true;return q}
  molla(){for(const m of this.m.values())m.close();this.m.clear()}}
 const seq={};for(const k in N)seq[k]=new Seq(k);
-const ferme={};const fer=u=>{let f=ferme[u];if(!f){f=ferme[u]=new Image;f.decoding='async';f.onload=()=>{f.ok=true;sporco=true};f.src='scena-2/'+u+'.webp'}return f.ok?f:null},fk=u=>fer(u+'-'+K);
+const ferme={};const fer=u=>{let f=ferme[u];if(!f){f=ferme[u]=new Image;f.decoding='async';f.onload=()=>{f.ok=true;sporco=true};f.src='scena-3/'+u+'.webp'}return f.ok?f:null},fk=u=>fer(u+'-'+K);
 /* ---- disegno ---- */
 let Z=1;const area=(iw,ih,z=1)=>{const s=Math.max(W/iw,H/ih)*z*1.03;return[(W-iw*s)/2+px*W*.012,(H-ih*s)/2+py*H*.012,iw*s,ih*s]};
 const copri=(m,a=1,z=1)=>{if(!m||a<=0)return;g.globalAlpha=a;const w=m.naturalWidth||m.width,h=m.naturalHeight||m.height;g.drawImage(m,...area(w,h,z));g.globalAlpha=1};
@@ -371,7 +371,7 @@ function posti(){const w=K==='o'?1600:720,h=K==='o'?900:1440,s=Math.max(W/w,H/h)
 function scheda(){const k=E.s;sk.classList.toggle('on',!!k);PT.forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===k));sporco=true;if(!k)return;const [t,d]=ED[k];sk.innerHTML=`<h2>${t}</h2><button class="x" aria-label="Chiudi">×</button><div class="sg" role="group">${Object.keys(d).map(n=>`<button aria-pressed="${n===vs}">${n}</button>`).join('')}</div><dl>${d[vs].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>Dati di esempio</p>`;$('.x',sk).onclick=()=>{E.s=null;scheda()};$$('.sg button',sk).forEach(b=>b.onclick=()=>{vs=b.textContent;scheda()})}
 PT.forEach(b=>b.onclick=()=>{E.s=E.s===b.dataset.e?null:b.dataset.e;scheda()});
 /* mobili in 3D: il programma (three.js) si scarica solo avvicinandosi */
-let ST=null,stA=false;const s3=$('#stanza3d');function stanza3d(){if(stA)return;stA=true;import('./scena-2/stanza-41a48433.js').then(m=>{ST=m.crea(s3,$('#mn'),$('#qt'),K,()=>sporco=true);window.__ST=ST}).catch(()=>{stA=false})}
+let ST=null,stA=false;const s3=$('#stanza3d');function stanza3d(){if(stA)return;stA=true;import('./scena-3/stanza-41a48433.js').then(m=>{ST=m.crea(s3,$('#mn'),$('#qt'),K,()=>sporco=true);window.__ST=ST}).catch(()=>{stA=false})}
 $$('#mob .gs button').forEach(b=>b.onclick=()=>{if(!ST)return;const m=b.dataset.m;if(m==='g')ST.gira();else{ST.scegli(+m);premi($$('#mob .gs button:not([data-m=g])'),b)}});
 function mobili(a,b,m){const o=a.t==='stanza'?(b?m:1):b?.t==='stanza'?1-m:0,q=a.t==='stanza'?a:b;s3.style.opacity=o;if(o>0&&ST){const s=seq.stanza;if(s.visto!=null)ST.disegna(W,H,area(K==='o'?1600:720,K==='o'?900:1440),s.visto/(s.n-1),innerWidth/W)}}
 /* guasto */
