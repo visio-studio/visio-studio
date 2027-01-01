@@ -11,54 +11,163 @@
 <link rel="stylesheet" href="/font/visio.css">
 <style>
 /* Tour a 360°: un panorama renderizzato per stanza; ci si guarda intorno trascinando, ci si sposta coi cerchi a terra o con l'elenco */
-:root{--bg:#0A0A0A;--panel:rgba(14,14,14,.82);--ink:#fff;--muted:#9a9a9a;--accent:#C9A96E;--on-accent:#0A0A0A;--line:rgba(255,255,255,.14);--sans:'Inter',sans-serif;color-scheme:dark}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow:hidden}
+:root{--bg:#0A0A0A;--glass:rgba(18,16,13,.72);--ink:#fff;--muted:rgba(255,255,255,.6);--accent:#C9A96E;--accent2:#E4CC9A;--on-accent:#0A0A0A;--line:rgba(201,169,110,.28);--line2:rgba(255,255,255,.1);--sans:'Inter',sans-serif;--sh:0 10px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);--bl:blur(14px) saturate(1.3);color-scheme:dark}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:grab}
 #c.giu{cursor:grabbing}
-.top{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+button{-webkit-tap-highlight-color:transparent}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.top{position:fixed;z-index:5;left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 .top>*{pointer-events:auto}
-.tit{background:var(--panel);border:1px solid var(--line);padding:10px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.tit a{color:var(--accent);text-decoration:none;font-size:12px}
-.tit p{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin:4px 0 2px}
-.tit h1{font:300 24px/1.1 'Cormorant Garamond',serif;margin:0}
-.nota{font-size:11px;color:var(--muted);max-width:300px;margin-top:6px}
-.stanze{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;overflow-x:auto;padding:0 calc(16px + env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tit{display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid var(--line2);border-radius:18px;padding:12px 18px 12px 12px;box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);max-width:380px}
+.tit .tt{min-width:0}
+.tit a.back{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);color:var(--accent);text-decoration:none;transition:background .2s,color .2s}
+.tit a.back:hover{background:var(--accent);color:var(--on-accent)}
+.tit p{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:500;letter-spacing:2.6px;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.tit p::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(201,169,110,.22);animation:live 2.4s ease-in-out infinite}
+@keyframes live{50%{box-shadow:0 0 0 6px rgba(201,169,110,0)}}
+.tit h1{font:300 30px/1.02 'Cormorant Garamond',serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nota{font-size:11.5px;color:var(--muted);line-height:1.55;max-width:280px;margin-top:6px}
+.stanze{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;overflow-x:auto;padding:6px calc(16px + env(safe-area-inset-right,0px)) 6px calc(16px + env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .stanze::-webkit-scrollbar{display:none}
-.stanze span{flex:none;align-self:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:0 4px 0 8px}
-.stanze button{flex:none;font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.stanze button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.stanze button{flex:none;font:inherit;font-size:12.5px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);color:rgba(255,255,255,.86);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);transition:background .25s,color .25s,border-color .25s}
+.stanze button:hover{border-color:var(--line);color:#fff}
+.stanze button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent;color:var(--on-accent);font-weight:500;box-shadow:0 6px 20px rgba(201,169,110,.35)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#hint{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:7px 12px;font-size:12px;color:#ddd;white-space:nowrap;transition:opacity .6s;pointer-events:none}
-#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:20px;background:var(--bg);transition:opacity .5s}
-#load b{display:block;font:300 28px/1.2 'Cormorant Garamond',serif;color:#fff;margin-bottom:8px}
-#spin{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));background:var(--panel);border:1px solid var(--line);padding:7px 11px;font-size:12px;color:#ddd}
-.et{position:fixed;left:0;top:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(10,10,10,.72);border:1px solid rgba(201,169,110,.6);padding:4px 8px;white-space:nowrap;pointer-events:none;transition:opacity .2s}
-@media (max-width:640px){.tit h1{font-size:19px}.nota{display:none}#hint{font-size:11px}.et{font-size:10px}}
+#hint{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--glass);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-size:12px;line-height:1.6;text-align:center;color:rgba(255,255,255,.88);white-space:nowrap;transition:opacity .6s;pointer-events:none;box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--muted);font-size:10px;letter-spacing:3px;text-transform:uppercase;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#1d1a16,#0a0a0a 70%);transition:opacity .5s}
+#load b{display:block;font:300 34px/1.15 'Cormorant Garamond',serif;letter-spacing:.5px;text-transform:none;color:#fff;margin-bottom:14px}
+#load b em{font-style:italic;color:var(--accent2)}
+#load i{display:block;width:140px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;animation:ld 1.4s linear infinite}
+@keyframes ld{from{background-position:100% 0}to{background-position:-100% 0}}
+#spin{position:fixed;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;color:#fff;backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+.et{position:fixed;left:0;top:0;font-size:10.5px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:#fff;background:rgba(14,12,10,.72);border:1px solid rgba(201,169,110,.55);border-radius:999px;padding:6px 12px;white-space:nowrap;pointer-events:none;transition:opacity .2s;box-shadow:0 6px 18px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:640px){.top{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));gap:8px}.tit{gap:10px;padding:8px 12px 8px 8px;border-radius:15px;min-width:0}.tit a.back{width:34px;height:34px;border-radius:10px}.tit p{font-size:8.5px;letter-spacing:2px}.tit h1{font-size:22px}.nota{display:none}#hint{font-size:11px;bottom:calc(70px + env(safe-area-inset-bottom,0px));white-space:normal;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box}.et{font-size:9.5px;padding:5px 10px}.stanze{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:calc(10px + env(safe-area-inset-left,0px))}.stanze button{font-size:12px;padding:9px 14px}.stanze{-webkit-mask-image:none;mask-image:none}}
+/* mappa della casa: piccola in alto a destra (dove sei e verso dove guardi), grande a tutto schermo con tutti i punti cliccabili */
+#mappa{position:relative;flex:none;width:228px;background:var(--glass);border:1px solid var(--line2);border-radius:18px;padding:10px;box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+#mappa .mt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding-left:4px}
+#mappa .mt b{font-weight:500;font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mappa .mt button{font:inherit;font-size:12px;line-height:1;padding:7px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer;flex:none;transition:background .2s,color .2s}
+#mappa .mt button:hover{background:var(--accent);color:var(--on-accent)}
+.mp{position:relative;background:#fff;line-height:0;border-radius:10px;overflow:hidden}
+.mp img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+#mpunti{position:absolute;inset:0}
+.mp .pt{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;line-height:1.2}
+.mp .pt i{display:block;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #7a5f30;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.3);transition:transform .15s}
+.mp .pt:hover i,.mp .pt:focus-visible i{transform:scale(1.35)}
+.mp .pt.qui i{background:var(--accent);border-color:#1a1a1a;width:12px;height:12px;animation:qui 2s ease-in-out infinite}
+@keyframes qui{50%{box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 0 7px rgba(201,169,110,.35)}}
+.mp .pt span{display:none}
+.mp .cono{position:absolute;left:0;top:0;width:70px;height:70px;margin:-35px 0 0 -35px;pointer-events:none;overflow:visible}
+#mappa.grande{position:fixed;inset:0;z-index:20;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(8,8,8,.94);border:0;border-radius:0}
+#mappa.grande .mt{width:min(92vw,980px)}
+#mappa.grande .mt b{font-size:11px}
+#mappa.grande .mp{width:fit-content;border-radius:14px}
+#mappa.grande .mp img{width:auto;max-width:min(92vw,980px);max-height:calc(100vh - 110px);max-height:calc(100svh - 110px)}
+#mappa.grande .pt{width:30px;height:30px;margin:-15px 0 0 -15px}
+#mappa.grande .pt i{width:13px;height:13px}
+#mappa.grande .pt.qui i{width:16px;height:16px}
+#mappa.grande .pt span{display:block;position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:-2px;font-size:9.5px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#1a1a1a;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 7px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#mappa.grande .cono{width:120px;height:120px;margin:-60px 0 0 -60px}
+@media (max-width:640px){#mappa.grande .mt button{padding:9px 11px}#mappa{width:118px;padding:6px;border-radius:14px}#mappa .mt{margin-bottom:5px;padding-left:2px}#mappa:not(.grande) .mt b{display:none}#mappa .mt{justify-content:flex-end}#mappa .mt button{padding:5px;border-radius:8px}#mappa .mt svg.i{width:14px;height:14px}.mp{border-radius:8px}#mappa.grande .pt span{font-size:9px}}
+/* Atmosfera: luci per circuito e giorno/sera (tour/stati.json). Comandi sempre in vista; «Atmosfera» apre le luci una per una */
+#rail{position:fixed;z-index:6;left:calc(16px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:20px;background:var(--glass);border:1px solid var(--line2);box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl)}
+#rail button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:68px;padding:10px 0 8px;border-radius:15px;border:1px solid transparent;background:none;color:rgba(255,255,255,.9);font:inherit;font-size:10.5px;font-weight:500;letter-spacing:.2px;line-height:1.1;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,border-color .25s}
+#rail button:hover{border-color:var(--line)}
+#rail svg{width:22px;height:22px;color:var(--accent2)}
+#rail button[aria-pressed="true"],#rail #atb[aria-expanded="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--on-accent);box-shadow:0 0 18px rgba(228,204,154,.45)}
+#rail button[aria-pressed="true"] svg,#rail #atb[aria-expanded="true"] svg{color:var(--on-accent)}
+#rail #atb{margin-top:4px}
+#rail #atb::before{content:'';position:absolute;left:12px;right:12px;top:-5px;height:1px;background:var(--line2)}
+#atmo{position:fixed;left:calc(106px + env(safe-area-inset-left,0px));top:50%;z-index:6;width:300px;max-height:calc(100vh - 300px);max-height:calc(100svh - 300px);overflow-y:auto;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--line2);box-shadow:var(--sh);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);opacity:0;transform:translate(-10px,-50%);pointer-events:none;transition:opacity .25s,transform .25s}
+#atmo.si{opacity:1;transform:translateY(-50%);pointer-events:auto}
+#atmo h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font:300 24px/1 'Cormorant Garamond',serif}
+#atmo h2 small{font:500 9.5px/1 var(--sans);letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
+#atmo .gr{font-size:9.5px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
+#atmo .sw{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-top:6px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#fff;font:inherit;font-size:13px;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+#atmo .sw:hover{border-color:var(--line)}
+#atmo .sw b{flex:1;font-weight:400}
+#atmo .sw em{position:relative;flex:none;width:36px;height:20px;border-radius:999px;background:rgba(255,255,255,.14);transition:background .3s}
+#atmo .sw em::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.6,.05,.2,1)}
+#atmo .sw[aria-pressed="true"]{background:rgba(201,169,110,.12);border-color:var(--line)}
+#atmo .sw[aria-pressed="true"] em{background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 0 14px rgba(228,204,154,.6)}
+#atmo .sw[aria-pressed="true"] em::after{transform:translateX(16px)}
+#atmo .sw svg{width:18px;height:18px;color:var(--accent2)}
+#atmo .tutte{width:100%;margin-top:12px;padding:10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--accent2);font:inherit;font-size:10.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+#atmo .tutte:hover{background:var(--accent);color:var(--on-accent)}
+#atmo .chiudi{display:none;position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--accent);cursor:pointer}
+/* interruttori nella scena: un pulsante su ogni luce, sempre visibile; l'onda attorno si ferma dopo qualche secondo */
+#interr{position:fixed;inset:0;z-index:4;pointer-events:none}
+#interr button{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(228,204,154,.6);background:rgba(14,12,10,.62);color:var(--accent2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:auto;cursor:pointer;transition:opacity .25s,background .3s,color .3s,box-shadow .3s}
+#interr button::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(228,204,154,.5);animation:pulsa 2.4s ease-out infinite;pointer-events:none}
+#interr button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--on-accent);box-shadow:0 0 24px rgba(228,204,154,.8)}
+#interr button[aria-pressed="true"]::after{border-color:rgba(255,236,190,.8)}
+#interr button svg{width:20px;height:20px}
+/* sulle luci il pulsante sta un po' sotto, legato con un trattino al punto luminoso, così non copre la luce accesa */
+#interr button.luce{margin-top:26px}
+#interr button.luce::before{content:'';position:absolute;left:50%;bottom:100%;width:7px;height:47px;margin-left:-3.5px;background:radial-gradient(circle at 50% 3.5px,#E4CC9A 2.5px,rgba(228,204,154,0) 3.5px) top/7px 7px no-repeat,linear-gradient(rgba(228,204,154,.85),rgba(228,204,154,.25)) center bottom/1px 40px no-repeat;pointer-events:none}
+#interr.calmo button::after{animation:none;opacity:0}
+@keyframes pulsa{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+/* schermo basso e largo (telefono in orizzontale): mappa più piccola, nota nascosta, i comandi in fila in basso a sinistra sopra le stanze */
+@media (max-height:560px) and (min-width:641px){#mappa{width:150px}.nota{display:none}#rail{top:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:none;flex-direction:row}#rail button{width:64px;padding:7px 0 6px;font-size:10px;gap:4px}#rail svg{width:19px;height:19px}
+ #rail #atb{margin:0 0 0 4px}#rail #atb::before{left:-5px;right:auto;top:12px;bottom:12px;width:1px;height:auto}
+ #hint{bottom:calc(140px + env(safe-area-inset-bottom,0px))}#atmo{left:calc(16px + env(safe-area-inset-left,0px));top:auto;transform:translateY(10px);bottom:calc(140px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 156px);max-height:calc(100svh - 156px)}#atmo.si{transform:none}}
+@media (max-width:640px){#rail{left:auto;right:calc(8px + env(safe-area-inset-right,0px));top:calc(50% + 24px);padding:4px;gap:2px;border-radius:17px}#rail button{width:60px;padding:9px 0 7px;font-size:9.5px;gap:4px;border-radius:13px}#rail svg{width:21px;height:21px}#rail #atb::before{left:10px;right:10px;top:-4px}
+ #atmo{max-height:none}
+ /* sul telefono il pannello è una striscia bassa: titolo, giorno/sera e una fila di comandi da scorrere; la scena resta visibile */
+ #atmo{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:22px 22px 0 0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:7;transform:translateY(100%)}
+ #atmo.si{transform:none}#atmo .chiudi{display:block;top:9px;right:12px}
+ #atmo h2{margin:0 16px;height:36px;align-items:center;font-size:20px}#atmo h2 small{display:none}
+ #atmo .fila{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none;overscroll-behavior-x:contain}#atmo .fila::-webkit-scrollbar{display:none}
+ #atmo .fila .gr{display:none}#atluci{display:contents}
+ #atmo .sw{flex:none;width:78px;flex-direction:column;justify-content:center;gap:6px;margin:0;padding:10px 4px 9px;border-radius:16px;text-align:center}
+ #atmo .sw b{flex:none;font-size:10.5px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+ #atmo .sw em{display:none}#atmo .sw svg{width:22px;height:22px}
+ #atmo .sw[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent;color:var(--on-accent)}#atmo .sw[aria-pressed="true"] svg{color:var(--on-accent)}
+ #atmo .tutte{flex:none;width:78px;margin:0;padding:10px 6px;border-radius:16px;font-size:9px;letter-spacing:1.4px;line-height:1.4;white-space:normal}
+ #interr button{width:46px;height:46px;margin:-23px 0 0 -23px}#interr button.luce{margin-top:26px}}
+@media (prefers-reduced-motion:reduce){.tit p::before,.mp .pt.qui i,#load i{animation:none}}
 </style>
 </head>
 <body>
 <main>
 <canvas id="c" tabindex="0" aria-label="Tour a 360 gradi del progetto: trascina per guardarti intorno"></canvas>
 <div class="top">
-  <div class="tit"><a class="back" href="../">← Torna al progetto</a>
-    <p>Tour 360 · progetto</p><h1 id="dove">Soggiorno</h1>
-    <div class="nota">Render del modello di progetto: forme, arredi e materiali del progetto, luce simulata. Tessili e oggetti sono indicativi.</div></div>
+  <div class="tit"><a class="back" href="../#tour" aria-label="Torna al progetto" title="Torna al progetto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="tt">
+    <p id="tipo">Tour 360</p><h1 id="dove">Soggiorno</h1>
+    <div class="nota">Render del modello di progetto, con luce simulata. Prese, interruttori, tessili, oggetti e vista sulla città sono indicativi.</div></div></div>
+  <nav id="mappa" aria-label="Mappa della casa" hidden>
+    <div class="mt"><b id="mtit">Mappa</b>
+      <button type="button" id="mgr" aria-expanded="false" aria-label="Ingrandisci la mappa" title="Ingrandisci la mappa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+    <div class="mp"><img id="mimg" alt="" draggable="false"><svg class="cono" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="cg"><stop offset="0" stop-color="#C9A96E" stop-opacity=".85"/><stop offset="1" stop-color="#C9A96E" stop-opacity="0"/></radialGradient></defs><path d="M0 0 L-24 -44 A50 50 0 0 1 24 -44 Z" fill="url(#cg)"/></svg><div id="mpunti"></div></div>
+  </nav>
 </div>
 <div id="spin" hidden>Carico…</div>
+<div id="rail" role="toolbar" aria-label="Luci e sera" hidden>
+  <button type="button" id="rLuci" aria-pressed="false" title="Accendi o spegni tutte le luci della stanza"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>Luci</button>
+  <button type="button" id="rSera" aria-pressed="false" title="Passa dal giorno alla sera e ritorno"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>Sera</button>
+  <button type="button" id="atb" aria-expanded="false" aria-controls="atmo" title="Le luci una per una"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Atmosfera</button>
+</div>
+<section id="atmo" aria-label="Atmosfera: le luci una per una" hidden><button type="button" class="chiudi" aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="margin:auto"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2>Atmosfera <small id="atst"></small></h2>
+  <div class="fila"><p class="gr">Luci</p><div id="atluci"></div>
+  <button type="button" class="tutte" id="attutte">Accendi tutto</button></div>
+</section>
+<div id="interr"></div>
 <div id="etichette"></div>
 <div class="stanze" id="stanze" role="toolbar" aria-label="Stanze del tour"></div>
 <div id="hint">Trascina per guardarti intorno · tocca i cerchi a terra per spostarti</div>
-<div id="load"><div><b>Progetto Mario</b>Carico il tour…</div></div>
+<div id="load"><div><b>Progetto Mario · <em>Tour 360</em></b>Carico il tour<i></i></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 const $=id=>document.getElementById(id);const qs=new URLSearchParams(location.search);const TOUCH=matchMedia('(pointer:coarse)').matches;
-if(qs.has('emb')){const b=document.querySelector('.back');b.textContent='Apri a schermo intero ↗';b.href=location.pathname;b.target='_top';}
+if(qs.has('emb')){const b=document.querySelector('.back');b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';b.setAttribute('aria-label','Apri a schermo intero');b.title='Apri a schermo intero';b.href=location.pathname;b.target='_top';}
 $('hint').textContent=TOUCH?'Trascina per guardarti intorno · tocca i cerchi a terra per spostarti':'Trascina per guardarti intorno · rotella per lo zoom · clic sui cerchi a terra per spostarti';
 // punti di vista (coordinate del modello, metri) e chi vede chi: generati insieme ai panorami.
 // Le porte del modello sono chiuse: le stanze si collegano comunque al corridoio o alla zona giorno (PORTE)
-const [PUNTI,VIS]=await Promise.all([fetch('tour/punti.json').then(r=>r.json()),fetch('tour/visibili.json').then(r=>r.json())]);
+const [PUNTI,VIS]=await Promise.all([fetch('tour/punti.json?v=4').then(r=>r.json()),fetch('tour/visibili.json?v=4').then(r=>r.json())]);
 const PORTE=[['sog','pra'],['sog','dis'],['pra','cuc'],['cuc','cmt'],['cuc','b1'],['dis','cam'],['dis','stu'],['dis','b2'],['pra','ter'],['sog','ter2'],['pra','ter2']];
 for(const [a,b] of PORTE){(VIS[a]=VIS[a]||[]).includes(b)||VIS[a].push(b);(VIS[b]=VIS[b]||[]).includes(a)||VIS[b].push(a);}
 const OCCHI=1.55;
@@ -69,10 +178,40 @@ const fovBase=()=>cam.aspect<1?88:75;
 function size(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=fovBase();cam.updateProjectionMatrix();kick();}addEventListener('resize',size);size();
 // due sfere per la dissolvenza fra un panorama e il successivo; il centro dell'immagine guarda verso -X
 const geo=new THREE.SphereGeometry(50,96,64);geo.scale(-1,1,1);
-const sfere=[0,1].map(i=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({transparent:true,opacity:i?0:1,depthWrite:false}));m.renderOrder=i;sc.add(m);return m;});
+// ogni sfera somma in luce lineare il giorno e i gruppi di luci accesi (tour/stati.json), poi passa dal filtro AgX degli
+// stessi render (tour/agx.png, 32×32×32). Di sera il giorno si abbassa e si fa blu, l'esposizione sale un po'
+const NL=5,NERO=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);NERO.needsUpdate=true;
+const LUT=await new THREE.TextureLoader().loadAsync('tour/agx.png');LUT.colorSpace=THREE.NoColorSpace;LUT.generateMipmaps=false;LUT.minFilter=LUT.magFilter=THREE.LinearFilter;
+const SERA={value:0};
+function materiale(op){const u={base:{value:NERO},sb:{value:1},NO:{value:NERO},sn:{value:0},op:{value:op},L:{value:Array(NL).fill(NERO)},k:{value:Array(NL).fill(0)},LUT:{value:LUT},sera:SERA,eg:{value:1},es:{value:1}};
+ const m=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`uniform sampler2D base;uniform sampler2D L[${NL}];uniform sampler2D LUT;uniform sampler2D NO;uniform float k[${NL}];uniform float op,sb,sn,sera,eg,es;varying vec2 vUv;
+   vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+   vec3 agx(vec3 c){vec3 u=clamp((log2(c+.0009765625)+10.)/16.,0.,1.)*31.;float b=min(floor(u.b),30.);vec2 p=vec2(u.r+.5,1.-(u.g+.5)/32.);
+    return mix(texture2D(LUT,vec2((b*32.+p.x)/1024.,p.y)).rgb,texture2D(LUT,vec2(((b+1.)*32.+p.x)/1024.,p.y)).rgb,u.b-b);}
+   void main(){vec3 c=lin(texture2D(base,vUv).rgb)*sb;
+    // notte: colori spenti verso il blu, cielo e città restano appena leggibili
+    vec3 n=mix(vec3(dot(c,vec3(.25,.6,.15))),c,.55)*vec3(.007,.011,.022);c=mix(c,n,sera);if(sera*sn>0.)c+=sera*sn*lin(texture2D(NO,vUv).rgb);
+   ${[...Array(NL).keys()].map(i=>`if(k[${i}]>0.)c+=k[${i}]*lin(texture2D(L[${i}],vUv).rgb);`).join('')}
+    gl_FragColor=vec4(agx(c*mix(eg,es,sera)),op);}`});
+ Object.defineProperty(m,'opacity',{get:()=>u.op.value,set:v=>{if(u)u.op.value=v;}});
+ Object.defineProperty(m,'map',{get:()=>u.base.value,set:v=>{u.base.value=v||NERO;}});return m;}
+const sfere=[0,1].map(i=>{const m=new THREE.Mesh(geo,materiale(i?0:1));m.renderOrder=i;sc.add(m);return m;});
 let davanti=0;
 const tl=new THREE.TextureLoader();const cache={};
-function tex(id){return cache[id]||(cache[id]=new Promise((res,rej)=>tl.load('tour/'+id+'.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();res(t);},undefined,rej)));}
+function texF(f){return cache[f]||(cache[f]=new Promise((res,rej)=>tl.load('tour/'+f,t=>{t.colorSpace=THREE.NoColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();res(t);},undefined,rej)));}
+const STATI=await fetch('tour/stati.json?v=3').then(r=>r.ok?r.json():{}).catch(()=>({}));
+// ogni stanza si apre con tutte le sue luci accese, come nei render. Le luci si ricordano stanza per stanza (mem) appena chi guarda le tocca;
+// luci= nell'indirizzo vale per la stanza dell'indirizzo, luci=0 = tutte spente
+const AT={ora:qs.get('ora')==='sera'?'sera':'giorno',luci:new Set(),k:{},mem:{}};
+SERA.value=AT.ora==='sera'?1:0;
+if(qs.has('luci'))AT.mem[qs.get('p')]=new Set(qs.get('luci').split(',').filter(x=>x&&x!=='0'));
+const V='?v=2';// da alzare se si rifanno i panorami
+function tex(id){const S=STATI[id];return texF(S?'stati/'+S.base.f+V:id+'.jpg'+V);}
+function scala(m){const S=STATI[m.userData.q.id];const u=m.material.uniforms;u.sb.value=S?S.base.s:1;u.eg.value=S&&S.eg||1;u.es.value=S&&S.es||1;notteSfera(m);}
+// le finestre accese della città si scaricano solo quando si passa alla sera
+function notteSfera(m){const q=m.userData.q,S=q&&STATI[q.id],u=m.material.uniforms;u.sn.value=0;if(S&&S.notte&&AT.ora==='sera')texF('stati/'+S.notte.f+V).then(t=>{if(m.userData.q===q){u.NO.value=t;u.sn.value=S.notte.s;dirty=true;}});}
 // cerchi a terra verso le stanze collegate
 const anelli=new THREE.Group();sc.add(anelli);
 const gA=new THREE.RingGeometry(0.2,0.27,48),gD=new THREE.CircleGeometry(0.2,48);
@@ -89,21 +228,50 @@ function anelliPer(q){anelli.clear();etBox.textContent='';etich=[];
   g.add(c,a);g.userData.q=t;anelli.add(g);
   const e=document.createElement('div');e.className='et';e.textContent=t.n;etBox.append(e);etich.push([e,g]);}}
 // stanze
-const box=$('stanze');let pp='';
-for(const q of PUNTI){const gr=q.esterno?'Terrazzi':'Casa';if(gr!==pp){const s=document.createElement('span');s.textContent=gr;box.append(s);pp=gr;}
- const b=document.createElement('button');b.type='button';b.textContent=q.n;b.dataset.id=q.id;b.setAttribute('aria-pressed','false');b.onclick=()=>vai(q,true);box.append(b);}
+const box=$('stanze');const CASE=[...new Set(PUNTI.map(q=>q.p))];let stCasa=null;
+function stanzeDi(casa){if(stCasa===casa)return;stCasa=casa;box.textContent='';
+ for(const q of PUNTI.filter(p=>p.p===casa)){const b=document.createElement('button');b.type='button';b.textContent=q.n;b.dataset.id=q.id;
+  b.setAttribute('aria-pressed','false');b.onclick=()=>vai(q,true);box.append(b);}
+ box.scrollLeft=0;}
 let yaw=Math.PI/2,pitch=-0.08,cur=null,fade=null;
-function vista(){cam.rotation.set(pitch,yaw,0);kick();}
+function vista(){cam.rotation.set(pitch,yaw,0);kick();mCono();}
+// mappa: pianta arredata (mappe.json dà l'inquadratura in mm). yaw è anche la direzione di vista sulla pianta,
+// in radianti da +X verso +Y del modello: sullo schermo +Y è in alto, quindi il cono ruota di 90° - yaw
+const MAPPE=await fetch('tour/mappe.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const mp=$('mappa'),cono=mp.querySelector('.cono');let mCasa=null;
+function mPos(q){const M=MAPPE[q.p];return [(q.x*1000-(M.cx-M.w/2))/M.w*100,(M.cy+M.h/2+q.z*1000)/M.h*100];}
+function mDisegna(casa){if(!MAPPE||!MAPPE[casa])return;mCasa=casa;$('mimg').src='tour/'+MAPPE[casa].img;$('mimg').alt='Pianta arredata della casa';
+ $('mtit').textContent='Mappa';const pb=$('mpunti');pb.textContent='';
+ for(const q of PUNTI.filter(p=>p.p===casa)){const [l,t]=mPos(q);const b=document.createElement('button');b.type='button';b.className='pt';
+  b.style.left=l+'%';b.style.top=t+'%';b.dataset.id=q.id;b.title=q.n;b.setAttribute('aria-label','Vai a: '+q.n);
+  const s=document.createElement('span');s.textContent=q.n;b.append(document.createElement('i'),s);
+  b.onclick=()=>{if(mp.classList.contains('grande'))mGrande(false);vai(q,true);};pb.append(b);}
+ mQui();}
+function mQui(){if(!cur)return;mp.querySelectorAll('.pt').forEach(b=>{const s=b.dataset.id===cur.id;b.classList.toggle('qui',s);s?b.setAttribute('aria-current','location'):b.removeAttribute('aria-current');});mCono();}
+function mCono(){if(!MAPPE||!cur||mCasa!==cur.p){cono.style.display='none';return;}const [l,t]=mPos(cur);cono.style.display='';
+ cono.style.left=l+'%';cono.style.top=t+'%';cono.style.transform=`rotate(${90-yaw*180/Math.PI}deg)`;}
+function mGrande(si){mp.classList.toggle('grande',si);$('mgr').setAttribute('aria-expanded',si);$('mgr').innerHTML=si?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+ $('mgr').setAttribute('aria-label',si?'Chiudi la mappa':'Ingrandisci la mappa');$('mgr').title=$('mgr').getAttribute('aria-label');
+ if(!si&&cur&&mCasa!==cur.p)mDisegna(cur.p);(si?(mp.querySelector('.pt.qui')||$('mgr')):$('mgr')).focus();}
+if(MAPPE){mp.hidden=false;$('mgr').onclick=()=>mGrande(!mp.classList.contains('grande'));
+ mp.addEventListener('click',e=>{if(e.target===mp&&mp.classList.contains('grande'))mGrande(false);});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&mp.classList.contains('grande'))mGrande(false);});}
 async function vai(q,daElenco){if(cur&&cur.id===q.id)return;
- $('spin').hidden=false;let t;try{t=await tex(q.id);}catch(e){$('spin').textContent='Panorama non disponibile';return;}$('spin').hidden=true;
+ // si entra quando sono arrivate la base e le luci che saranno accese, così la stanza non si accende a pezzi
+ const lq=STATI[q.id]?new Set(AT.mem[q.id]||luciDef(q)):AT.luci;
+ $('spin').hidden=false;let t;try{[t]=await Promise.all([tex(q.id),...luciDi(q).filter(l=>lq.has(l.id)).map(l=>texF('stati/'+l.f+V))]);}catch(e){$('spin').textContent='Panorama non disponibile';return;}$('spin').hidden=true;
+ AT.luci=lq;if(!cur)for(const id of lq)AT.k[id]=1;
  // camminando si arriva guardando nella direzione del passo; dall'elenco si arriva verso il punto scelto dal progetto
- let nuovoYaw=Math.PI/2;
+ let nuovoYaw=Math.PI/2+(STATI[q.id]&&STATI[q.id].ini||0);
  if(cur&&!daElenco&&cur.p===q.p){const d=dirModello(q,q.x-cur.x,q.z-cur.z);if(d.length()>0.1)nuovoYaw=Math.atan2(-d.x,-d.z);}
- const prec=cur;cur=q;$('dove').textContent=q.n;
- box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===q.id));
+ const prec=cur;cur=q;$('dove').textContent=q.n;$('tipo').textContent='Tour 360';
+ // l'indirizzo segue la stanza: ricaricando o condividendo il link si resta nella stessa casa e stanza
+ const u=new URL(location.href);u.searchParams.set('p',q.id);u.searchParams.delete('casa');u.searchParams.delete('luci');if(AT.mem[q.id])u.searchParams.set('luci',[...AT.mem[q.id]].join(',')||'0');if(prec)u.searchParams.delete('yaw');history.replaceState(null,'',u);
+ if(MAPPE){if(mCasa!==q.p)mDisegna(q.p);else mQui();}
+ stanzeDi(q.p);box.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===q.id));
  const bt=box.querySelector(`[data-id="${q.id}"]`);if(bt)bt.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
- const dietro=sfere[1-davanti],avanti=sfere[davanti];dietro.material.map=t;dietro.material.needsUpdate=true;
- if(!prec){avanti.material.map=t;avanti.material.needsUpdate=true;yaw=nuovoYaw;pitch=-0.08;anelliPer(q);vista();for(const id of VIS[q.id]||[])tex(id);return;}
+ const dietro=sfere[1-davanti],avanti=sfere[davanti];dietro.material.map=t;dietro.userData.q=q;scala(dietro);luciSfera(dietro);atPannello();interrPer(q);
+ if(!prec){avanti.material.map=t;avanti.userData.q=q;scala(avanti);luciSfera(avanti);yaw=nuovoYaw;pitch=-0.08;anelliPer(q);vista();for(const id of VIS[q.id]||[])tex(id);return;}
  anelli.visible=false;etich.forEach(([e])=>e.style.opacity=0);
  const t0=performance.now(),D=650;dietro.material.opacity=0;dietro.renderOrder=1;avanti.renderOrder=0;
  fade=now=>{const k=Math.min(1,(now-t0)/D);dietro.material.opacity=k;cam.fov=fovBase()-6*Math.sin(k*Math.PI);cam.updateProjectionMatrix();
@@ -111,7 +279,7 @@ async function vai(q,daElenco){if(cur&&cur.id===q.id)return;
    size();anelliPer(q);anelli.visible=true;vista();for(const id of VIS[q.id]||[])tex(id);}};}
 // trascinamento e zoom
 const pts=new Map();let mosso=0,dist0=0,fov0=75;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;cv.classList.add('giu');
+cv.addEventListener('pointerdown',e=>{gira=null;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;cv.classList.add('giu');
  if(pts.size===2){const [p,q]=[...pts.values()];dist0=Math.hypot(p[0]-q[0],p[1]-q[1]);fov0=cam.fov;}nascondi();});
 cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const pr=pts.get(e.pointerId);const dx=e.clientX-pr[0],dy=e.clientY-pr[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size===2){const [p,q]=[...pts.values()];const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(dist0>0){cam.fov=THREE.MathUtils.clamp(fov0*dist0/d,30,100);cam.updateProjectionMatrix();kick();}mosso=99;return;}
@@ -124,14 +292,74 @@ const rc=new THREE.Raycaster();
 function clic(e){const m=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(m,cam);
  const h=rc.intersectObjects(anelli.children,true)[0];if(h){let o=h.object;while(o&&!o.userData.q)o=o.parent;if(o)vai(o.userData.q,false);}}
 let hintT=setTimeout(nascondi,7000);function nascondi(){clearTimeout(hintT);$('hint').style.opacity=0;}
+// --- Atmosfera ---------------------------------------------------------------------------------------------
+const ICO={led:'<path d="M3 7h18M5 7v3h14V7"/><path d="M7 13.5 6 15M12 13.5V16M17 13.5l1 1.5"/>',faretti:'<circle cx="12" cy="7" r="3"/><path d="M9 12l-3 8M15 12l3 8M12 12v8"/>',sospensione:'<path d="M12 3v6"/><ellipse cx="12" cy="13" rx="7" ry="2.5"/><path d="M8 18l-1 2M16 18l1 2"/>',lampade:'<path d="M8 4h8l3 7H5Z"/><path d="M12 11v9M8 20h8"/>',specchio:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M4 12h1M19 12h1"/>',fuoco:'<path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1.6-4 .6 1.400 1.400 1.800 2 1.600C12 8.500 10.500 6 12 3Z"/>'};
+const svg=d=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(ICO[d]||ICO.lampade)+'</svg>';
+function luciDi(q){return (q&&STATI[q.id]&&STATI[q.id].luci)||[];}
+function luciDef(q){return luciDi(q).map(l=>l.id);}
+// le passate luce si scaricano solo quando servono (luce accesa); intanto la sfera usa il nero, cioè luce spenta
+function luciSfera(m){const u=m.material.uniforms,q=m.userData.q;const ls=luciDi(q);
+ for(let i=0;i<NL;i++){const l=ls[i];u.L.value[i]=NERO;if(!l)continue;
+  if(AT.luci.has(l.id)||(AT.k[l.id]||0)>0)texF('stati/'+l.f+V).then(t=>{if(m.userData.q===q){u.L.value[i]=t;dirty=true;}});}}
+let dt0=0;function dimmer(t){let mov=false;const dt=Math.min(.1,(t-(dt0||t))/1000);dt0=t;
+ const ids=new Set([...Object.keys(AT.k),...AT.luci]);for(const id of ids){const to=AT.luci.has(id)?1:0,k=AT.k[id]||0;if(k!==to){AT.k[id]=to>k?Math.min(1,k+dt/.4):Math.max(0,k-dt/.4);mov=true;}}
+ for(const m of sfere){const ls=luciDi(m.userData.q),u=m.material.uniforms;for(let i=0;i<NL;i++)u.k.value[i]=ls[i]?(AT.k[ls[i].id]||0)*ls[i].s:0;}
+ const so=AT.ora==='sera'?1:0;if(SERA.value!==so){SERA.value=so>SERA.value?Math.min(1,SERA.value+dt/.9):Math.max(0,SERA.value-dt/.9);mov=true;}
+ return mov;}
+function atURL(){const u=new URL(location.href);AT.ora==='sera'?u.searchParams.set('ora','sera'):u.searchParams.delete('ora');
+ cur&&AT.mem[cur.id]?u.searchParams.set('luci',[...AT.luci].join(',')||'0'):u.searchParams.delete('luci');
+ history.replaceState(null,'',u);}
+function atPannello(){const S=cur&&STATI[cur.id];$('rail').hidden=$('atmo').hidden=!S;if(!S){atApri(false);return;}
+ $('atst').textContent=cur.n;const ls=luciDi(cur),box=$('atluci');box.textContent='';
+ for(const l of ls){const b=document.createElement('button');b.type='button';b.className='sw';b.setAttribute('aria-pressed',AT.luci.has(l.id));b.innerHTML=svg(l.ico||l.id)+'<b></b><em></em>';b.querySelector('b').textContent=l.n;
+  b.onclick=()=>{atLuce(l);b.setAttribute('aria-pressed',AT.luci.has(l.id));if(l.p)guarda(vecMm(l.p));};box.append(b);}
+ $('atluci').previousElementSibling.hidden=!ls.length;
+ atTutte();interrStato();}
+function atTutte(){const ls=luciDi(cur);const tutte=ls.length&&ls.every(l=>AT.luci.has(l.id));$('attutte').textContent=tutte?'Spegni tutto':'Accendi tutto';$('attutte').hidden=!ls.length;railStato();}
+$('attutte').onclick=()=>{const ls=luciDi(cur);const tutte=ls.every(l=>AT.luci.has(l.id));ls.forEach(l=>tutte?AT.luci.delete(l.id):AT.luci.add(l.id));AT.mem[cur.id]=new Set(AT.luci);sfere.forEach(luciSfera);atPannello();atURL();};
+function atOra(o){if(AT.ora===o)return;AT.ora=o;if(o==='sera'&&!AT.luci.size)luciDi(cur).forEach(l=>AT.luci.add(l.id));// di sera almeno una luce
+ sfere.forEach(luciSfera);sfere.forEach(notteSfera);atPannello();atURL();kick();}
+// la colonna a destra: stato dei pulsanti (si vedono solo quelli che la stanza ha) e comandi
+function railStato(){const S=cur&&STATI[cur.id];if(!S)return;const ls=luciDi(cur);
+ $('rLuci').hidden=!ls.length;$('rLuci').setAttribute('aria-pressed',ls.some(l=>AT.luci.has(l.id)));
+ $('rSera').hidden=!S.sera;$('rSera').setAttribute('aria-pressed',AT.ora==='sera');}
+$('rLuci').onclick=()=>{const ls=luciDi(cur),acc=ls.some(l=>AT.luci.has(l.id));ls.forEach(l=>acc?AT.luci.delete(l.id):AT.luci.add(l.id));AT.mem[cur.id]=new Set(AT.luci);sfere.forEach(luciSfera);atPannello();atURL();};
+$('rSera').onclick=()=>atOra(AT.ora==='sera'?'giorno':'sera');
+function atApri(si){$('atmo').classList.toggle('si',si);$('atb').setAttribute('aria-expanded',si);$('interr').classList.toggle('si',si);kick();if(si)nascondi();}
+function atLuce(l){AT.luci.has(l.id)?AT.luci.delete(l.id):AT.luci.add(l.id);AT.mem[cur.id]=new Set(AT.luci);sfere.forEach(luciSfera);atTutte();atURL();interrStato();
+ const b=[...$('atluci').children][luciDi(cur).indexOf(l)];if(b)b.setAttribute('aria-pressed',AT.luci.has(l.id));}
+// punto del modello (mm, come in stati.json) → direzione nel panorama della stanza in cui sei
+function vecMm(p){const d=dirModello(cur,p[0]/1000-cur.x,-p[1]/1000-cur.z);return new THREE.Vector3(d.x,p[2]/1000-OCCHI,d.z);}
+// la vista si gira verso ciò che si accende o si apre dal pannello, se non è già davanti
+let gira=null;function guarda(v){const w=v.clone().project(cam);if(w.z<1&&Math.abs(w.x)<.55&&Math.abs(w.y)<.45)return;
+ const ty=Math.atan2(-v.x,-v.z);let tp=Math.atan2(v.y,Math.hypot(v.x,v.z));
+ if(innerWidth<=640&&$('atmo').classList.contains('si'))tp-=cam.fov*Math.PI/180*.14;// sul telefono un po' più in alto, sopra la striscia
+ tp=THREE.MathUtils.clamp(tp,-1.3,1.3);const dy=((ty-yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,y0=yaw,p0=pitch,t0=performance.now();
+ gira=now=>{const k=Math.min(1,(now-t0)/750),e=1-Math.pow(1-k,3);yaw=y0+dy*e;pitch=p0+(tp-p0)*e;vista();if(k>=1)gira=null;};}
+// interruttori nella scena
+let interr=[],calmoT=0;const vv=new THREE.Vector3();
+function interrPer(q){const box=$('interr');box.textContent='';interr=[];box.classList.remove('calmo');clearTimeout(calmoT);calmoT=setTimeout(()=>box.classList.add('calmo'),9000);
+ const S=q&&STATI[q.id];if(!S)return;
+ const mk=(ico,n,p,on,f,cl)=>{const b=document.createElement('button');b.type='button';if(cl)b.className=cl;b.innerHTML=svg(ico);b.title=n;b.style.display='none';b.onclick=f;box.append(b);interr.push({b,v:vecMm(p),on,n});};
+ for(const l of luciDi(q))if(l.p)mk(l.ico||l.id,l.n,l.p,()=>AT.luci.has(l.id),()=>atLuce(l),'luce');
+ interrStato();}
+function interrStato(){for(const i of interr){const on=i.on();i.b.setAttribute('aria-pressed',on);i.b.setAttribute('aria-label',(on?'Spegni: ':'Accendi: ')+i.n);}kick();}
+function interrPos(){if(fade)return;
+ for(const i of interr){vv.copy(i.v).project(cam);const vis=vv.z<1&&Math.abs(vv.x)<1.05&&Math.abs(vv.y)<1.05;i.b.style.display=vis?'':'none';
+  if(vis)i.b.style.transform=`translate(${(vv.x+1)/2*innerWidth}px,${(1-vv.y)/2*innerHeight}px)`;}}
+$('atb').onclick=()=>atApri(!$('atmo').classList.contains('si'));$('atmo').querySelector('.chiudi').onclick=()=>atApri(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')atApri(false);});
 const v=new THREE.Vector3();
-(function loop(t){requestAnimationFrame(loop);if(fade){fade(t);dirty=true;}
- if(dirty){r.render(sc,cam);dirty=false;
+(function loop(t){requestAnimationFrame(loop);if(fade){fade(t);dirty=true;}if(gira)gira(t);if(dimmer(t))dirty=true;
+ if(dirty){r.render(sc,cam);dirty=false;interrPos();
   for(const [e,g] of etich){g.getWorldPosition(v);v.y+=0.25;v.project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1&&anelli.visible;
    e.style.opacity=vis?1:0;if(vis)e.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`;}}})(0);
 const p0=PUNTI.find(q=>q.id===qs.get('p'))||PUNTI[0];await vai(p0,true);
 if(qs.get('yaw')){yaw=Math.PI/2+THREE.MathUtils.degToRad(+qs.get('yaw'));vista();}
-if(qs.has('nui'))for(const e of document.querySelectorAll('.top,.stanze,#hint,#etichette'))e.hidden=true;
+// nelle stanze con le luci il suggerimento dice anche come accenderle
+if(STATI[p0.id]){const h=$('hint');h.style.opacity=1;h.append(document.createElement('br'),(TOUCH?'Tocca':'Clic su')+' una luce per accenderla o spegnerla');h.style.borderRadius='18px';clearTimeout(hintT);hintT=setTimeout(nascondi,9000);}
+if(qs.has('nui'))for(const e of document.querySelectorAll('.top,.stanze,#hint,#etichette,#rail,#interr'))e.hidden=true;
+if(qs.has('nui'))Object.assign(window,{TOUR:{r,sc,cam,guarda:(y,p)=>{yaw=y;pitch=p;vista();}}});
 $('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);window.PRONTO=true;
 </script>
 </main>

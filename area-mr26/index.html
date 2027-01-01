@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Progetto Mario — Il vostro progetto · VISIO Studio</title>
-<meta name="description" content="Progetto Mario: il modello 3D del progetto definitivo e il rilievo Polycam della casa com'è oggi.">
+<meta name="description" content="Progetto Mario: la casa arredata in 3D e com'è oggi, le piante ante e post operam, i render e il tour a 360° con le luci da accendere.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/font/visio.css">
 <style>
@@ -56,9 +56,18 @@ p.sd { font-size:13px;color:rgba(255,255,255,.62);line-height:1.95;max-width:600
 #m3box { position:relative;margin-top:44px;height:min(720px,78vh);height:min(720px,78svh);overflow:hidden;border-top:.5px solid rgba(255,255,255,.08);background:#121212; }
 #m3box > img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
 #m3f { position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#121212; }
-#m3tap { position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22%;background:transparent;border:0;cursor:pointer;font:inherit; }
-#m3tap span { font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);background:rgba(10,10,10,.82);border:.5px solid var(--gold);padding:13px 22px; }
-#m3fine { position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;z-index:2;font:inherit;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(10,10,10,.85);border:.5px solid var(--gold);padding:10px 14px;cursor:pointer; }
+#m3tap { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding-bottom:max(22%,90px);background:linear-gradient(180deg,rgba(10,10,10,0) 35%,rgba(10,10,10,.55));border:0;cursor:pointer;font:inherit;color:#fff;-webkit-tap-highlight-color:transparent; }
+#m3tap .ring { position:relative;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:rgba(18,16,13,.7);border:1px solid rgba(201,169,110,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--gold); }
+#m3tap .ring::before,#m3tap .ring::after { content:'';position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold);animation:m3p 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
+#m3tap .ring::after { animation-delay:1.2s; }
+@keyframes m3p { from { transform:scale(1);opacity:.7; } to { transform:scale(1.7);opacity:0; } }
+#m3tap svg { width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round; }
+#m3tap b { font-family:'Cormorant Garamond',serif;font-weight:300;font-size:26px;letter-spacing:.5px;text-shadow:0 2px 14px rgba(0,0,0,.6); }
+#m3tap b em { font-style:italic;color:var(--gold); }
+#m3tap small { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 8px rgba(0,0,0,.7); }
+@media (prefers-reduced-motion:reduce) { #m3tap .ring::before,#m3tap .ring::after { animation:none;opacity:0; } }
+#m3fine { position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:8.5px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);background:rgba(18,16,13,.72);border:1px solid rgba(201,169,110,.45);border-radius:14px;padding:10px 9px 8px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(0,0,0,.45); }
+#m3fine svg { width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round; }
 .m3cta { position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(10,10,10,.1),rgba(10,10,10,.6)); }
 .m3cta p { font-size:11px;color:rgba(255,255,255,.8);text-align:center;padding:0 20px; }
 .m3bar { margin-top:18px;font-size:11px;color:rgba(255,255,255,.55);line-height:1.8; }
@@ -93,17 +102,19 @@ figcaption { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rg
 .pair { display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:40px; }
 .pair img { width:100%;aspect-ratio:4/3;object-fit:cover;background:#121212; }
 
-/* render: colonne che rispettano il formato di ogni immagine */
 #render { background:var(--dark2); }
 .vtit { font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin:64px 0 18px; }
 .vtit em { font-style:italic;color:var(--gold); }
-.rcol { columns:3 260px;column-gap:3px; }
-.rcol.r2 { columns:2 300px; }
-.rcol figure { break-inside:avoid;margin-bottom:12px; }
-.rcol img { width:100%;height:auto;background:#121212;transition:opacity .3s; }
-.rcol a:hover img { opacity:.88; }
 
-/* confronto ante scure / chiare */
+/* confronto oggi / progetto */
+#ba { position:relative;margin:28px auto 0;overflow:hidden;aspect-ratio:4/3;max-width:none;border-radius:18px;background:#121212; }
+#ba img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+#ba-top { position:absolute;inset:0; }
+#ba-line { position:absolute;top:0;bottom:0;width:2px;background:var(--gold);transform:translateX(-1px);pointer-events:none; }
+#ba-r { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0; }
+.ba-l,.ba-r { position:absolute;top:14px;font-size:9px;letter-spacing:3px;text-transform:uppercase;background:rgba(10,10,10,.7);padding:7px 12px;pointer-events:none; }
+.ba-l { left:14px; } .ba-r { right:14px;color:var(--gold); }
+.cnote { font-size:12px;color:rgba(255,255,255,.55);line-height:1.8;margin:14px auto 0;max-width:none; }
 
 /* chiusura */
 #fine { background:var(--dark2);text-align:center;border-top:.5px solid rgba(255,255,255,.08); }
@@ -122,6 +133,96 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   .vgrid { padding-bottom:64px; }
   footer { padding:20px;justify-content:center;text-align:center; }
 }
+</style>
+<style>
+/* anteprime e piante affiancate */
+.vgrid.v2 { grid-template-columns:repeat(2,1fr); }
+.vgrid.v2 img { aspect-ratio:auto;height:auto; }
+.pdue { display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start; }
+.pdue .ptit { margin-top:48px; }
+.pdue .pfig { margin-top:0; }
+@media(max-width:900px){ .pdue,.vgrid.v2 { grid-template-columns:1fr; } }
+.tdls { display:flex;flex-wrap:wrap;column-gap:28px;row-gap:0; }
+/* zona giorno e zona notte: lo stesso blocco nel tour e nei render, affiancati su schermo largo, uno sotto
+   l'altro sul telefono. Pillole e vetro come nel tour e nel modello 3D. */
+.case2 { display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;margin-top:48px; }
+.casa { min-width:0; }
+.chead { display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:.5px solid rgba(201,169,110,.3); }
+.chead .vtit { margin:0;font-size:28px;line-height:1.1; }
+.cmeta { margin-left:auto;font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap; }
+.tprev { position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:18px;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 44px rgba(0,0,0,.5);background:#121212; }
+.tprev img { width:100%;height:100%;object-fit:cover;transition:transform .7s ease; }
+.tprev:hover img { transform:scale(1.035); }
+.tprev::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 55%,rgba(10,10,10,.55));pointer-events:none; }
+.tchip { position:absolute;z-index:1;top:14px;left:14px;font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#E4CC9A;background:rgba(12,11,9,.72);border:1px solid rgba(201,169,110,.3);border-radius:999px;padding:7px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px); }
+.tcta { position:absolute;z-index:1;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#E4CC9A,var(--gold));color:#0A0A0A;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s; }
+.tcta i { width:28px;height:28px;border-radius:50%;background:#0A0A0A;display:grid;place-items:center; }
+.tcta svg { width:10px;height:10px;fill:var(--gold);margin-left:2px; }
+.tprev:hover .tcta { transform:translateY(-2px); }
+.tsn { font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin:22px 0 11px;display:flex;flex-wrap:wrap;gap:6px 14px; }
+.tsn .leg { color:rgba(255,255,255,.42);text-transform:none;letter-spacing:.3px;font-size:11px; }
+.tsn .leg::before,.tstanze a.atm::after { content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(201,169,110,.8);vertical-align:middle; }
+.tsn .leg::before { margin-right:7px; }
+.tstanze a.atm::after { margin-left:8px; }
+.tstanze { display:flex;flex-wrap:wrap;gap:7px; }
+.tstanze a { font-size:12px;color:rgba(255,255,255,.88);text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 15px;transition:border-color .25s,color .25s,background .25s; }
+.tstanze a:hover { border-color:rgba(201,169,110,.55);color:#E4CC9A;background:rgba(201,169,110,.08); }
+/* render: la prima immagine grande, le altre due per riga; sul telefono si scorrono di lato */
+.rgal { display:grid;grid-template-columns:1fr 1fr;gap:12px 10px; }
+.rgal figure { margin:0;min-width:0; }
+.rgal figure:first-child { grid-column:1/-1; }
+.rgal a { display:block;overflow:hidden;border-radius:14px;aspect-ratio:16/10;background:#121212;border:1px solid rgba(255,255,255,.06); }
+.rgal figure:first-child a { border-radius:18px; }
+.rgal img { width:100%;height:100%;object-fit:cover;transition:transform .7s ease,opacity .3s; }
+.rgal a:hover img { transform:scale(1.035); }
+.rgal figcaption { padding:9px 2px 0;font-size:9px;letter-spacing:1.8px; }
+.scorri { display:none; }
+@media(max-width:900px){
+  .case2 { grid-template-columns:1fr;gap:64px;margin-top:40px; }
+  .rgal { display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain; }
+  .rgal::-webkit-scrollbar { display:none; }
+  .rgal figure,.rgal figure:first-child { flex:0 0 84%;scroll-snap-align:start; }
+  .rgal figure:first-child a { border-radius:14px; }
+  .scorri { display:inline; }
+}
+/* visualizzatore a schermo intero di render e piante: frecce, dito, tastiera, Indietro del telefono */
+#lb { position:fixed;inset:0;z-index:300;background:rgba(8,8,8,.985);display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom; }
+#lb[hidden] { display:none; }
+#lb figure { margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%; }
+#lb img { max-width:min(94vw,1800px);max-height:calc(100vh - 140px);max-height:calc(100svh - 140px);width:auto;height:auto;object-fit:contain;background:#111;user-select:none;-webkit-user-drag:none; }
+#lb.pianta img { background:#fff; }
+#lb figcaption { font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.8);text-align:center;padding:0 70px; }
+#lb figcaption b { color:var(--gold);font-weight:400;letter-spacing:2.5px;text-transform:uppercase;font-size:9px;margin-right:10px; }
+#lb button { position:absolute;background:rgba(20,20,20,.7);border:.5px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:48px;height:48px;font:300 22px/1 'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .25s,color .25s; }
+#lb button:hover { border-color:var(--gold);color:var(--gold); }
+#lb .x { top:18px;right:18px; }
+#lb .p { left:18px;top:50%;transform:translateY(-50%); }
+#lb .n { right:18px;top:50%;transform:translateY(-50%); }
+#lb .c { position:absolute;top:30px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.55);pointer-events:none; }
+@media(max-width:640px){ #lb .p,#lb .n { top:auto;bottom:16px;transform:none; } #lb img { max-height:calc(100svh - 190px); } #lb figcaption { padding:0 16px; } }
+/* render della zona giorno a tutta larghezza: la prima grande, le altre tre per riga */
+.casa.larga { margin-top:48px; }
+.casa.larga .rgal { grid-template-columns:repeat(3,1fr); }
+.casa.larga + .case2 { margin-top:72px; }
+.case2 .rgal figure:last-child:nth-child(even) { grid-column:1/-1; }
+.case2 .rgal figure:last-child:nth-child(even) a { aspect-ratio:21/10; }
+/* sul telefono il puntino sotto le immagini dice a che punto sei */
+.rdots { display:none; }
+.ba-l { color:#fff; } #ba-r { touch-action:pan-y; }
+#ba-r:focus-visible ~ #ba-line { box-shadow:0 0 0 3px rgba(201,169,110,.6); }
+#ba-line::after { content:'';position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(18,16,13,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat;border:1px solid var(--gold); }
+.chiara .cnote { color:#5f5f5f; }
+@media(max-width:900px){
+  .casa.larga .rgal { display:flex; }
+  .case2 .rgal figure:last-child:nth-child(even) a { aspect-ratio:16/10; }
+  .rdots { display:flex;justify-content:center;gap:6px;margin-top:14px; }
+  .rdots i { width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .25s,width .25s; }
+  .rdots i.qui { width:18px;border-radius:3px;background:var(--gold); }
+}
+/* comparsa morbida delle sezioni mentre si scorre (solo con JavaScript e senza riduzione del movimento) */
+.js .entra { opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .entra.v { opacity:1;transform:none; }
+@media (prefers-reduced-motion:reduce) { .js .entra { opacity:1;transform:none;transition:none; } }
 </style>
 </head>
 <body>
@@ -148,43 +249,29 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="hero-in">
     <p class="k">Proposta di progetto</p>
     <h1 class="serif">Progetto Mario</h1>
-    <p class="s">I render della casa, il progetto definitivo in 3D e il rilievo di com'è oggi</p>
+    <p class="s">La casa arredata: modello 3D, piante, render e tour a 360° con le luci da accendere</p>
   </div>
   <p class="hero-scroll">Scorri per vedere il progetto ↓</p>
 </header>
 
 <section id="rilievo">
   <div class="wrap">
-    <p class="slab">Modello 3D · progetto e rilievo</p>
+    <p class="slab">Modello 3D</p>
     <h2 class="st">La casa <em>in 3D</em>, com'è oggi e come sarà.</h2>
-    <p class="sd">Si apre sul modello SketchUp della versione definitiva del progetto, con le stanze, gli arredi, i controsoffitti e il terrazzo: si apre già tagliato sotto i controsoffitti, si gira, si guarda dall'alto, e con «Tutto» si vedono anche i soffitti. Nello stesso pannello c'è la scansione Polycam fatta in casa, cioè la casa com'è oggi con i terrazzi e il locale accanto, sovrapposta al progetto: passando dall'uno all'altra la casa resta nello stesso punto. Le misure definitive si confermano al rilievo.</p>
+    <p class="sd">Il modello SketchUp definitivo, con le stanze, gli arredi, le luci e il terrazzo. Si gira, si guarda dall'alto e si taglia all'altezza che si preferisce: si apre già tagliato sotto le travi, con «Soffitti» si vedono anche quelli. Nel pannello si passa dal progetto alla casa di oggi, cioè alla scansione Polycam: sono sovrapposti, quindi la vista resta nello stesso punto. Le misure si confermano al rilievo.</p>
   </div>
   <div id="m3box">
-    <img src="img/progetto-alto.jpg" alt="Il modello 3D del progetto visto dall'alto, tagliato sotto il soffitto: le stanze arredate e il terrazzo" loading="lazy">
+    <img src="img/progetto-3d.jpg" alt="Il modello 3D del progetto visto in prospettiva, tagliato sotto le travi: zona giorno, cucina, camere e bagni arredati" loading="lazy">
     <div class="m3cta">
       <a class="btn" href="3d/">Apri il modello 3D</a>
-      <p>Il modello si carica qui quando arrivi a questa sezione (circa 21 MB).</p>
+      <p>Il modello si carica qui quando arrivi a questa sezione (circa 22 MB).</p>
     </div>
   </div>
   <div class="wrap">
-    <p class="m3bar">Progetto e rilievo di oggi si scelgono nel pannello del modello. <a href="3d/">Apri a schermo intero ↗</a></p>
-    <div class="vgrid">
-      <figure><a href="3d/?top"><img src="img/progetto-alto.jpg" alt="Pianta del progetto definitivo ricavata dal modello 3D, tagliata sotto il soffitto" loading="lazy"></a><figcaption>Il progetto, dall'alto</figcaption></figure>
-      <figure><a href="3d/?s=sr&amp;top"><img src="img/rilievo-alto.jpg" alt="La casa com'è oggi vista dall'alto, dalla scansione Polycam: il terrazzo dove andrà il pranzo, il locale grande, il soggiorno, il bagno e la camera" loading="lazy"></a><figcaption>La casa oggi, dall'alto</figcaption></figure>
-      <figure><a href="#pianta"><img src="img/confronto.jpg" alt="Il rilievo di oggi sovrapposto al progetto: muri esistenti in grigio, nuovi in rosso, da demolire in giallo" loading="lazy"></a><figcaption>Oggi e progetto sovrapposti</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="tour">
-  <div class="wrap">
-    <p class="slab">Tour 360</p>
-    <h2 class="st">Dentro la casa, <em>stanza per stanza</em>.</h2>
-    <p class="sd">Un panorama a 360° per stanza, renderizzato dal modello di progetto con la luce del pomeriggio e le luci di casa accese, LED nei controsoffitti e fra le travi: si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra. Forme, arredi e materiali sono quelli del progetto, con il parquet a spina di pesce; tessili e oggetti sono indicativi. Undici punti: soggiorno, pranzo, cucina, disimpegno, camera, cameretta, studio, i due bagni e i due terrazzi.</p>
-    <div class="tgrid">
-      <a href="3d/tour.html?p=pra"><img src="img/tour-pranzo.jpg" alt="Tour 360: il pranzo con il tavolo in marmo, il camino passante e il giardino interno, render del progetto" loading="lazy"><div class="play"><b>Entra nel tour 360</b></div></a>
-      <a href="3d/tour.html?p=sog"><img src="img/tour-soggiorno.jpg" alt="Tour 360: il soggiorno con il soffitto a travi di legno, il divano e la parete TV, render del progetto" loading="lazy"><span>Soggiorno</span></a>
-      <a href="3d/tour.html?p=cmt"><img src="img/tour-cameretta.jpg" alt="Tour 360: la cameretta con il letto e la scrivania, render del progetto" loading="lazy"><span>Cameretta</span></a>
+    <p class="m3bar">Progetto e casa di oggi si scelgono nel pannello del modello. <a href="3d/">Apri a schermo intero ↗</a></p>
+    <div class="vgrid v2">
+      <figure><a href="3d/?top"><img src="img/progetto-alto.jpg" alt="Il progetto visto dall'alto nel modello 3D, tagliato sotto le travi, con le stanze arredate e i terrazzi" loading="lazy"></a><figcaption>Il progetto, dall'alto</figcaption></figure>
+      <figure><a href="3d/?s=sr&amp;top"><img src="img/rilievo-alto.jpg" alt="La casa com'è oggi vista dall'alto, dalla scansione Polycam" loading="lazy"></a><figcaption>La casa oggi, dall'alto</figcaption></figure>
     </div>
   </div>
 </section>
@@ -194,12 +281,12 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
     <p class="slab">Piante · arredata, ante e post operam</p>
     <h2 class="st">La casa <em>vista dall'alto</em>, con gli arredi.</h2>
     <p class="sd">La pianta del progetto definitivo, tagliata a 1,20 m dal pavimento: muri in nero, parquet a spina di pesce, arredi e superfici delle stanze. Si scarica in PDF, in scala 1:50 su foglio A2; la scala grafica la rende leggibile anche stampata più piccola. Misure e spessori dei muri si confermano al rilievo.</p>
-    <figure class="pfig"><a href="scarica/Progetto_Mario_pianta_arredata.pdf"><img src="img/pianta-arredata.jpg" alt="Pianta arredata del progetto: zona giorno con pranzo, soggiorno e cucina, cameretta, camera, studio, due bagni e i terrazzi, con il parquet a spina di pesce e gli arredi visti dall'alto" loading="lazy"></a></figure>
+    <figure class="pfig"><a href="img/pianta-arredata.jpg"><img src="img/pianta-arredata.jpg" alt="Pianta arredata del progetto: zona giorno con pranzo, soggiorno e cucina, cameretta, camera, studio, due bagni e i terrazzi, con il parquet a spina di pesce e gli arredi visti dall'alto" loading="lazy"></a></figure>
     <a class="tdl" href="scarica/Progetto_Mario_pianta_arredata.pdf" download>Scarica la pianta arredata (PDF, 1,3 MB)</a>
 
     <h3 class="ptit">Ante e post <em>operam</em></h3>
     <p class="sd">Il rilievo Polycam di oggi è sovrapposto al progetto, allineato sui muri. Tre tavole in scala 1:50: lo stato attuale dalla scansione, il progetto e il confronto, con i muri che restano in grigio, quelli nuovi in rosso e quelli da demolire in giallo. Il confronto è indicativo: le demolizioni si verificano in sopralluogo, e misure e spessori si confermano al rilievo metrico.</p>
-    <div class="pgrid">
+    <div class="pgrid pfig3">
       <figure><a href="img/ante.jpg"><img src="img/ante.jpg" alt="Stato attuale dalla scansione Polycam vista dall'alto: il terrazzo dove oggi c'è il pranzo, il locale grande dove andranno cucina e cameretta, il soggiorno, il bagno e la camera, con i muri in nero" loading="lazy"></a><figcaption>Stato attuale · ante operam</figcaption></figure>
       <figure><a href="img/post.jpg"><img src="img/post.jpg" alt="Pianta di progetto arredata: muri in nero, parquet a spina di pesce e arredi" loading="lazy"></a><figcaption>Progetto · post operam</figcaption></figure>
       <figure><a href="img/confronto.jpg"><img src="img/confronto.jpg" alt="Confronto fra rilievo e progetto: muri esistenti in grigio, muri nuovi in rosso, parti da demolire in giallo" loading="lazy"></a><figcaption>Demolizioni e costruzioni</figcaption></figure>
@@ -208,42 +295,64 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   </div>
 </section>
 
+<section id="tour">
+  <div class="wrap">
+    <p class="slab">Tour 360</p>
+    <h2 class="st">Dentro la casa, <em>stanza per stanza</em>.</h2>
+    <p class="sd">Un panorama a 360° per stanza, renderizzato dal modello di progetto. Si entra dalla zona giorno o direttamente nella stanza che interessa; dentro si trascina per guardarsi intorno e si toccano i cerchi a terra per spostarsi. La mappa in alto a destra mostra dove sei e verso dove guardi. Si entra con le luci accese: si spengono e si riaccendono toccandole nella scena, di lato c'è la sera e «Atmosfera» le regola una per una. Prese, interruttori e accessori danno l'idea della casa finita ma sono indicativi, non un progetto elettrico; lo è anche la città fuori dalle finestre.</p>
+    <div class="case2">
+      <div class="casa">
+        <div class="chead"><h3 class="vtit">Zona <em>giorno</em></h3><span class="cmeta">6 stanze</span></div>
+        <a class="tprev" href="3d/tour.html?p=pra"><img src="img/tour-pranzo.jpg" alt="Tour 360: il pranzo con il tavolo in marmo, il camino passante acceso e il giardino interno" loading="lazy"><span class="tchip">Tour 360° · zona giorno</span><span class="tcta"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg></i>Entra nel tour</span></a>
+        <p class="tsn"><span>Vai direttamente a</span><span class="leg">luci, giorno e sera</span></p>
+        <nav class="tstanze" aria-label="Stanze del tour, zona giorno"><a href="3d/tour.html?p=sog" class="atm" title="Con luci, giorno e sera">Soggiorno</a><a href="3d/tour.html?p=pra" class="atm" title="Con luci, giorno e sera">Pranzo</a><a href="3d/tour.html?p=cuc" class="atm" title="Con luci, giorno e sera">Cucina</a><a href="3d/tour.html?p=dis" class="atm" title="Con luci, giorno e sera">Disimpegno</a><a href="3d/tour.html?p=ter" class="atm" title="Con luci, giorno e sera">Terrazzo</a><a href="3d/tour.html?p=ter2" class="atm" title="Con luci, giorno e sera">Terrazzo sul soggiorno</a></nav>
+      </div>
+      <div class="casa">
+        <div class="chead"><h3 class="vtit">Zona <em>notte</em></h3><span class="cmeta">5 stanze</span></div>
+        <a class="tprev" href="3d/tour.html?p=cam"><img src="img/tour-camera.jpg" alt="Tour 360: la camera matrimoniale con il camino in mattoncini bianchi acceso" loading="lazy"><span class="tchip">Tour 360° · zona notte</span><span class="tcta"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg></i>Entra nel tour</span></a>
+        <p class="tsn"><span>Vai direttamente a</span><span class="leg">luci, giorno e sera</span></p>
+        <nav class="tstanze" aria-label="Stanze del tour, zona notte"><a href="3d/tour.html?p=cam" class="atm" title="Con luci, giorno e sera">Camera matrimoniale</a><a href="3d/tour.html?p=cmt" class="atm" title="Con luci, giorno e sera">Cameretta</a><a href="3d/tour.html?p=stu" class="atm" title="Con luci, giorno e sera">Studio</a><a href="3d/tour.html?p=b1" class="atm" title="Con luci, giorno e sera">Bagno</a><a href="3d/tour.html?p=b2" class="atm" title="Con luci, giorno e sera">Secondo bagno</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="render">
   <div class="wrap">
     <p class="slab">Render</p>
-    <h2 class="st">La casa, <em>stanza per stanza</em>.</h2>
-    <p class="sd">Le immagini del progetto: forme, arredi su misura, materiali e luci sono quelli proposti; tessili, quadri, oggetti e il panorama fuori dalle finestre sono indicativi. Toccate un'immagine per vederla grande.</p>
+    <h2 class="st">La casa, <em>come sarà</em>.</h2>
+    <p class="sd">Le immagini del progetto, rifatte sul modello aggiornato: forme, arredi su misura, materiali e luci sono quelli proposti. Tessili, quadri, piante, oggetti e la città fuori dalle finestre sono indicativi. Toccate un'immagine per vederla grande.</p>
 
-    <h3 class="vtit">Zona <em>giorno</em></h3>
-    <div class="rcol">
-      <figure><a href="render/vista-soggiorno.jpg"><img src="render/vista-soggiorno.jpg" alt="Il soggiorno con le travi in legno chiaro e la luce LED fra le travi, la parete TV, il divano grigio e le vetrate sulla veranda" loading="lazy"></a><figcaption>Il soggiorno, con la parete TV</figcaption></figure>
-      <figure><a href="render/vista-soggiorno-giardino.jpg"><img src="render/vista-soggiorno-giardino.jpg" alt="Dal divano verso il giardino interno dietro il vetro e la zona pranzo" loading="lazy"></a><figcaption>Dal soggiorno al pranzo, con il giardino interno</figcaption></figure>
-      <figure><a href="render/vista-camino.jpg"><img src="render/vista-camino.jpg" alt="Il camino passante bianco visto dalle poltrone, con il tavolo da pranzo dall'altra parte" loading="lazy"></a><figcaption>Il camino passante, dal lato delle poltrone</figcaption></figure>
-      <figure><a href="render/vista-camino-pranzo.jpg"><img src="render/vista-camino-pranzo.jpg" alt="Il camino passante visto dalla zona pranzo, con il tavolo in marmo e le vetrate sui terrazzi" loading="lazy"></a><figcaption>Il camino dal pranzo</figcaption></figure>
-      <figure><a href="render/vista-disimpegno.jpg"><img src="render/vista-disimpegno.jpg" alt="La zona giorno vista dal disimpegno: divano, tavolo da pranzo e camino in fondo" loading="lazy"></a><figcaption>La zona giorno dal disimpegno</figcaption></figure>
-      <figure><a href="render/vista-veranda.jpg"><img src="render/vista-veranda.jpg" alt="La veranda coperta davanti al soggiorno, con la parete che la separa dall'altra" loading="lazy"></a><figcaption>La veranda, con la parete nuova</figcaption></figure>
-      <figure><a href="render/vista-cucina.jpg"><img src="render/vista-cucina.jpg" alt="La cucina con le ante chiare a tutta altezza, la nicchia e il piano in marmo bianco, il bancone con gli sgabelli neri e la parete a listelli di legno" loading="lazy"></a><figcaption>La cucina, con il bancone in marmo</figcaption></figure>
-    </div>
-
-    <h3 class="vtit">Le <em>camere</em> e lo studio</h3>
-    <div class="rcol">
-      <figure><a href="render/vista-camera-letto.jpg"><img src="render/vista-camera-letto.jpg" alt="La camera matrimoniale con il letto, la parete in pannelli color cuoio, lo specchio e la porta finestra sul balcone" loading="lazy"></a><figcaption>La camera matrimoniale</figcaption></figure>
-      <figure><a href="render/vista-camera.jpg"><img src="render/vista-camera.jpg" alt="La camera vista dal letto: armadio bianco, specchio sopra la panca, parete in marmo con la nicchia" loading="lazy"></a><figcaption>La camera, con la parete in marmo</figcaption></figure>
-      <figure><a href="render/vista-cameretta.jpg"><img src="render/vista-cameretta.jpg" alt="La cameretta con la scrivania lunga e le mensole verde salvia, la TV e la porta finestra" loading="lazy"></a><figcaption>La cameretta, con la scrivania</figcaption></figure>
-      <figure><a href="render/vista-studio.jpg"><img src="render/vista-studio.jpg" alt="Lo studio con la libreria bianca e antracite, la scrivania in vetro e la fascia in marmo" loading="lazy"></a><figcaption>Lo studio, con la libreria</figcaption></figure>
-    </div>
-
-    <h3 class="vtit">I <em>bagni</em></h3>
-    <div class="rcol r2">
-      <figure><a href="render/vista-bagno-lavabo.jpg"><img src="render/vista-bagno-lavabo.jpg" alt="Il bagno con il lavabo in appoggio sul piano in marmo, lo specchio a tutta altezza accanto alla porta e la finestra sul giardino interno" loading="lazy"></a><figcaption>Il bagno con la finestra sul giardino interno</figcaption></figure>
-      <figure><a href="render/vista-bagno-sanitari.jpg"><img src="render/vista-bagno-sanitari.jpg" alt="Lo stesso bagno dal lato dei sanitari: pannello in marmo, termoarredo nero e doccia in vetro" loading="lazy"></a><figcaption>Lo stesso bagno, sanitari e doccia</figcaption></figure>
-      <figure><a href="render/vista-bagno2.jpg"><img src="render/vista-bagno2.jpg" alt="Il secondo bagno con il mobile sospeso bianco, lo specchio e la doccia in marmo" loading="lazy"></a><figcaption>Il secondo bagno</figcaption></figure>
-    </div>
-
-    <h3 class="vtit">La casa <em>dall'alto</em></h3>
-    <div class="rcol r2">
-      <figure><a href="render/vista-assonometria.jpg"><img src="render/vista-assonometria.jpg" alt="Assonometria della casa arredata, senza soffitti: zona giorno, cucina, camere, bagni e terrazzi" loading="lazy"></a><figcaption>Tutta la casa arredata</figcaption></figure>
-      <figure><a href="img/pianta-arredata.jpg"><img src="img/pianta-arredata.jpg" alt="Pianta arredata della casa, con il soggiorno, il pranzo, le camere, i bagni e i terrazzi" loading="lazy"></a><figcaption>La pianta arredata</figcaption></figure>
+      <div class="casa larga">
+        <div class="chead"><h3 class="vtit">Zona <em>giorno</em></h3><span class="cmeta">7 render<span class="scorri"> · scorri</span></span></div>
+        <div class="rgal">
+          <figure><a href="render/vista-soggiorno.jpg"><img src="render/vista-soggiorno.jpg" alt="Il soggiorno con le travi in legno chiaro e la luce LED fra le travi, la parete TV, il divano grigio e le vetrate sulla veranda" loading="lazy"></a><figcaption>Il soggiorno, con la parete TV</figcaption></figure>
+          <figure><a href="render/vista-soggiorno-giardino.jpg"><img src="render/vista-soggiorno-giardino.jpg" alt="Dal divano verso il giardino interno dietro il vetro e la zona pranzo" loading="lazy"></a><figcaption>Dal soggiorno al pranzo, con il giardino interno</figcaption></figure>
+          <figure><a href="render/vista-camino.jpg"><img src="render/vista-camino.jpg" alt="Il camino passante bianco visto dalle poltrone, con il tavolo da pranzo dall'altra parte" loading="lazy"></a><figcaption>Il camino passante, dal lato delle poltrone</figcaption></figure>
+          <figure><a href="render/vista-camino-pranzo.jpg"><img src="render/vista-camino-pranzo.jpg" alt="Il camino passante visto dalla zona pranzo, con il tavolo in marmo e le vetrate sui terrazzi" loading="lazy"></a><figcaption>Il camino dal pranzo</figcaption></figure>
+          <figure><a href="render/vista-disimpegno.jpg"><img src="render/vista-disimpegno.jpg" alt="La zona giorno vista dal disimpegno: divano, tavolo da pranzo e camino in fondo" loading="lazy"></a><figcaption>La zona giorno dal disimpegno</figcaption></figure>
+          <figure><a href="render/vista-veranda.jpg"><img src="render/vista-veranda.jpg" alt="La veranda coperta davanti al soggiorno, con la parete che la separa dall'altra" loading="lazy"></a><figcaption>La veranda, con la parete nuova</figcaption></figure>
+          <figure><a href="render/vista-cucina.jpg"><img src="render/vista-cucina.jpg" alt="La cucina con le ante chiare a tutta altezza, la nicchia e il piano in marmo bianco, il bancone con gli sgabelli neri e la parete a listelli di legno" loading="lazy"></a><figcaption>La cucina, con il bancone in marmo</figcaption></figure>
+        </div>
+      </div>
+    <div class="case2">
+      <div class="casa">
+        <div class="chead"><h3 class="vtit">Le <em>camere</em> e lo studio</h3><span class="cmeta">4 render<span class="scorri"> · scorri</span></span></div>
+        <div class="rgal">
+          <figure><a href="render/vista-camera-letto.jpg"><img src="render/vista-camera-letto.jpg" alt="La camera matrimoniale con il letto, la parete in pannelli color cuoio, lo specchio e la porta finestra sul balcone" loading="lazy"></a><figcaption>La camera matrimoniale</figcaption></figure>
+          <figure><a href="render/vista-camera.jpg"><img src="render/vista-camera.jpg" alt="La camera vista dal letto: armadio bianco, specchio sopra la panca e camino acceso nella parete in marmo, con i mattoncini refrattari bianchi" loading="lazy"></a><figcaption>La camera, con il camino in marmo</figcaption></figure>
+          <figure><a href="render/vista-cameretta.jpg"><img src="render/vista-cameretta.jpg" alt="La cameretta con la scrivania lunga e le mensole verde salvia, la TV e la porta finestra" loading="lazy"></a><figcaption>La cameretta, con la scrivania</figcaption></figure>
+          <figure><a href="render/vista-studio.jpg"><img src="render/vista-studio.jpg" alt="Lo studio con la libreria bianca e antracite, la scrivania in vetro e la fascia in marmo" loading="lazy"></a><figcaption>Lo studio, con la libreria</figcaption></figure>
+        </div>
+      </div>
+      <div class="casa">
+        <div class="chead"><h3 class="vtit">I <em>bagni</em></h3><span class="cmeta">3 render<span class="scorri"> · scorri</span></span></div>
+        <div class="rgal">
+          <figure><a href="render/vista-bagno-lavabo.jpg"><img src="render/vista-bagno-lavabo.jpg" alt="Il bagno con il lavabo in appoggio sul piano in marmo, lo specchio a tutta altezza accanto alla porta e la finestra sul giardino interno" loading="lazy"></a><figcaption>Il bagno con la finestra sul giardino interno</figcaption></figure>
+          <figure><a href="render/vista-bagno-sanitari.jpg"><img src="render/vista-bagno-sanitari.jpg" alt="Lo stesso bagno dal lato dei sanitari: pannello in marmo, termoarredo nero e doccia in vetro" loading="lazy"></a><figcaption>Lo stesso bagno, sanitari e doccia</figcaption></figure>
+          <figure><a href="render/vista-bagno2.jpg"><img src="render/vista-bagno2.jpg" alt="Il secondo bagno con il mobile sospeso bianco, lo specchio e la doccia in marmo" loading="lazy"></a><figcaption>Il secondo bagno</figcaption></figure>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -252,11 +361,15 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Oggi e domani</p>
     <h2 class="st">Dalla casa di oggi <em>al progetto</em>.</h2>
-    <p class="sd">A sinistra il rilievo Polycam, la casa così com'è; a destra la versione definitiva del progetto, arredata. Toccate il rilievo per aprirlo nel modello 3D e girarlo come volete.</p>
-    <div class="pair">
-      <figure><a href="3d/?s=sr"><img src="img/rilievo-3d.jpg" alt="La scansione Polycam della casa com'è oggi, vista in 3D" loading="lazy"></a><figcaption>Oggi · rilievo Polycam</figcaption></figure>
-      <figure><a href="render/vista-assonometria.jpg"><img src="render/vista-assonometria.jpg" alt="Assonometria della casa arredata secondo il progetto definitivo" loading="lazy"></a><figcaption>Domani · progetto definitivo</figcaption></figure>
+    <p class="sd">La scansione Polycam della casa e il progetto, visti dallo stesso punto: trascinate la linea per passare dall'uno all'altra.</p>
+    <div id="ba">
+      <img src="img/progetto-alto.jpg" alt="Il progetto arredato visto dall’alto" loading="lazy">
+      <div id="ba-top"><img src="img/rilievo-alto.jpg" alt="La casa com’è oggi, dalla scansione Polycam, vista dallo stesso punto" loading="lazy"></div>
+      <span class="ba-l">Oggi</span><span class="ba-r">Progetto</span>
+      <input id="ba-r" type="range" min="0" max="100" step="0.5" value="50" aria-label="Confronto fra la casa di oggi e il progetto">
+      <div id="ba-line"></div>
     </div>
+    <p class="cnote">Il rilievo è allineato al progetto sui muri che restano; il confronto è indicativo.</p>
   </div>
 </section>
 
@@ -283,13 +396,59 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   const cta=box.querySelector('.m3cta');if(cta)cta.remove();
   const f=document.createElement('iframe');f.id='m3f';f.title='Modello 3D navigabile del progetto Mario';f.src='3d/?emb';f.allow='fullscreen';
   f.addEventListener('load',()=>{const im=box.querySelector('img');if(im)setTimeout(()=>im.remove(),1500);});box.append(f);
-  if(touch){const tap=document.createElement('button');tap.type='button';tap.id='m3tap';tap.innerHTML='<span>Tocca per esplorare il modello</span>';
-   const fine=document.createElement('button');fine.type='button';fine.id='m3fine';fine.textContent='Fine';fine.style.display='none';
-   tap.onclick=()=>{tap.style.display='none';fine.style.display='block';};fine.onclick=()=>{tap.style.display='';fine.style.display='none';};box.append(tap,fine);}}
+  if(touch){const tap=document.createElement('button');tap.type='button';tap.id='m3tap';tap.setAttribute('aria-label','Esplora il modello 3D');tap.innerHTML='<span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 7v8l-7 4-7-4V7Z"/><path d="M5 7l7 4 7-4M12 11v8"/><path d="M2.5 13.5c-.6 2.6 3.9 5 9.5 5.3m0 0-1.8-1.6m1.8 1.6-1.6 1.8M21.5 13.5c.4 1.8-1.5 3.5-4.6 4.5"/></svg></span><b>Esplora in <em>3D</em></b><small>Tocca per ruotare e ingrandire</small>';
+   const fine=document.createElement('button');fine.type='button';fine.id='m3fine';fine.setAttribute('aria-label','Fine: torna a scorrere la pagina');fine.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fine';fine.style.display='none';
+   tap.onclick=()=>{tap.style.display='none';fine.style.display='flex';};fine.onclick=()=>{tap.style.display='';fine.style.display='none';};box.append(tap,fine);}}
  function vicino(){if(box.getBoundingClientRect().top<innerHeight+300)avvia();}
  if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting||e.boundingClientRect.top<0))avvia();},{rootMargin:'300px 0px'});io.observe(box);}
  addEventListener('scroll',vicino,{passive:true});
  box.querySelector('.m3cta a').addEventListener('click',e=>{if(innerWidth>640){e.preventDefault();avvia();}});})();
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Immagine a schermo intero" hidden>
+  <p class="c" aria-live="polite"></p>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="p" aria-label="Immagine precedente">&#8592;</button>
+  <button type="button" class="n" aria-label="Immagine successiva">&#8594;</button>
+  <button type="button" class="x" aria-label="Chiudi">&#215;</button>
+</div>
+<script>
+// Render e piante si aprono qui sopra la pagina invece che come file a sé: si sfogliano con le frecce, col dito o
+// con la tastiera; Esc, la ×, un tocco sul fondo o il tasto Indietro del telefono chiudono e riportano dov'eri.
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cnt=lb.querySelector('.c');
+ const gruppi=[[...document.querySelectorAll('#render .rgal figure a')],[...document.querySelectorAll('#pianta .pfig a,#pianta .pfig3 a')]];
+ let g=null,i=0,da=null,storia=false;
+ function voce(a){const f=a.closest('figure'),sez=a.closest('.casa'),t=sez?sez.querySelector('.vtit'):null;
+  const tipo=t?t.textContent.trim():'';const did=f.querySelector('figcaption');return {src:a.getAttribute('href'),alt:a.querySelector('img').alt,tipo,testo:did?did.textContent:''};}
+ function mostra(k){i=(k+g.length)%g.length;const v=voce(g[i]);im.style.opacity=0;im.onload=()=>{im.style.opacity=1;};im.src=v.src;im.alt=v.alt;
+  cap.innerHTML='';if(v.tipo){const b=document.createElement('b');b.textContent=v.tipo;cap.append(b);}cap.append(v.testo);
+  cnt.textContent=(i+1)+' / '+g.length;lb.querySelectorAll('.p,.n').forEach(b=>b.hidden=g.length<2);
+  [1,-1].forEach(d=>{const n=new Image();n.src=g[(i+d+g.length)%g.length].getAttribute('href');});}
+ function apri(gr,k,a){g=gr;da=a;lb.classList.toggle('pianta',gr===gruppi[1]);lb.hidden=false;document.documentElement.style.overflow='hidden';mostra(k);
+  lb.querySelector('.x').focus();if(!storia){history.pushState({lb:1},'');storia=true;}}
+ function chiudi(daStoria){if(lb.hidden)return;lb.hidden=true;document.documentElement.style.overflow='';im.removeAttribute('src');
+  if(da)da.focus({preventScroll:true});if(storia){storia=false;if(!daStoria)history.back();}}
+ gruppi.forEach(gr=>gr.forEach((a,k)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();apri(gr,k,a);})));
+ lb.querySelector('.p').onclick=()=>mostra(i-1);lb.querySelector('.n').onclick=()=>mostra(i+1);lb.querySelector('.x').onclick=()=>chiudi(false);
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')chiudi(false);});
+ addEventListener('popstate',()=>{if(!lb.hidden)chiudi(true);else storia=false;});
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')chiudi(false);else if(e.key==='ArrowLeft')mostra(i-1);else if(e.key==='ArrowRight')mostra(i+1);
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden])')];const p=f.indexOf(document.activeElement);e.preventDefault();f[(p+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+ let x0=null,y0=0;lb.addEventListener('touchstart',e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}else x0=null;},{passive:true});
+ lb.addEventListener('touchend',e=>{if(x0===null||(visualViewport&&visualViewport.scale>1.05))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)mostra(i+(dx<0?1:-1));},{passive:true});})();
+</script>
+<script>
+// scorrimento: le sezioni compaiono quando arrivano, le gallerie sul telefono dicono a che immagine sei
+(function(){const d=document,E=[...d.querySelectorAll('section .slab,section h2.st,section p.sd,.casa,#m3box,.vgrid figure,.pfig,.pgrid figure,#ba')];
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){d.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('v');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  E.forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('entra');io.observe(e);}});
+  // chi salta con un link o col tasto Fine non deve trovare vuoti
+  addEventListener('beforeprint',()=>E.forEach(e=>e.classList.add('v')));}
+ d.querySelectorAll('.rgal').forEach(r=>{const f=[...r.children],p=d.createElement('div');p.className='rdots';p.setAttribute('aria-hidden','true');f.forEach(()=>p.append(d.createElement('i')));r.after(p);let t=0;
+  const qui=()=>{t=0;const x=r.scrollLeft,fine=x+r.clientWidth>=r.scrollWidth-4;let k=0;f.forEach((e,i)=>{if(e.offsetLeft-r.offsetLeft-30<=x)k=i;});if(fine)k=f.length-1;[...p.children].forEach((e,i)=>e.classList.toggle('qui',i===k));};
+  r.addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(qui);},{passive:true});qui();});
+ const b=d.getElementById('ba-r'),muovi=()=>{d.getElementById('ba-top').style.clipPath='inset(0 '+(100-b.value)+'% 0 0)';d.getElementById('ba-line').style.left=b.value+'%';};b.addEventListener('input',muovi);muovi();})();
 </script>
 </body>
 </html>

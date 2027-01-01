@@ -642,7 +642,20 @@ Luci del tour in `render360-mario.py`: LED nello stacco dei controsoffitti, fare
 pagina e la base per i render Gemini. Corretti i vetri con il cerchio nero e le facce gemelle che Cycles saltava.
 Render Gemini (1/1/2027): 14 viste `render/vista-*.jpg`, fatte una per una dalle viste Cycles dello stesso nome (chat «Realismo Interni
 Architettonici» dell'utente); tolti dalla pagina tutti i render di novembre e il confronto fra le ante della cucina. Il mare fuori dalle
-finestre viene dallo sfondo provvisorio, non dal progetto: da verificare con l'utente. Da fare: piante quotate.
+finestre era provvisorio e sbagliato: vedi sotto. Da fare: piante quotate.
+**Pagina, 3D, tour e render rifatti (1/1/2027, secondo giro)**, sul modello di Raggi26:
+- La casa è **all'ultimo piano di un palazzo a Latina**: fuori si vede la città, indicativa. `sfondo-citta.py` la disegna (con `NOTTE=1`
+  solo finestre accese e lampioni), Gemini ne fa quattro foto, `unisci-sfondo.py` le ricuce in `sfondo-latina.jpg` / `-notte.jpg`.
+- Catena del modello: finito.glb → `camera-mario.mjs` (pouf a terra, camino in mattoncini refrattari bianchi, fuoco) → `dettagli-mario.py`
+  (battiscopa, prese, interruttori, tende, piante, accessori: **indicativi, non un progetto elettrico**, scritto anche in pagina) → `unisci-glb.mjs`
+  → strip-uv, prune, ricodifica → `gltf-transform weld` e `simplify` (0.3, errore 0.0002) → `separa-piani.mjs` due volte → `optimize` senza
+  simplify né compressione → `meshopt --quantize-position 16`. Il file deve stare sotto i 25 MB di Cloudflare.
+- **Flash ruotando il modello**: erano 164 m² di facce di materiali diversi nello stesso piano, più il piano vicino della camera fisso a 5 cm.
+  `separa-piani.mjs` stacca gli strati di 1,5 mm e il visore lega il piano vicino alla distanza: da circa 1.700 punti instabili per immagine a 8.
+- Tour: `render360-mario.py --gruppi` scrive una passata EXR per gruppo di luci, `luci-mario.py` ne fa `tour/stati/*.webp` e `stati.json`; il
+  browser le somma in luce lineare e applica lo stesso filtro AgX dei render (`tour/agx.png`, da `lut-agx.py`). Da qui luci una per una e sera
+  senza panorami in più. Se si rifanno i panorami alzare `V` e i `?v=` in `tour.html`; per il modello `progetto.glb?v=` in `3d/index.html`.
+- LED: tolti i trattini verticali e quelli sul ribassamento; un LED continuo nella veletta della sala.
 
 **Progetto Gruppo Raggi** (4 dicembre 2026) → `/area-gr26`, codice **`raggi26`** (in `ACCESSI` c'è anche
 `raggi 26` con lo spazio: il controllo toglie gli spazi solo ai lati, così funzionano tutti e due). Due tipologie di appartamento, destra e

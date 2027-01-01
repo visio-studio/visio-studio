@@ -1,0 +1,487 @@
+{
+"pra": {
+"espo": 0.2,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "pra__led.webp",
+"s": 4.0,
+"m": 0.081,
+"p": [
+9200,
+12140,
+2300
+]
+},
+{
+"id": "profili",
+"n": "Profili fra le travi",
+"ico": "led",
+"f": "pra__profili.webp",
+"s": 4.0,
+"m": 0.186,
+"p": [
+10400,
+10700,
+2450
+]
+},
+{
+"id": "fuoco",
+"n": "Camino",
+"ico": "fuoco",
+"f": "pra__fuoco.webp",
+"s": 1.7567,
+"m": 0.006,
+"p": [
+7420,
+11900,
+950
+]
+},
+{
+"id": "lampada",
+"n": "Lampada da terra",
+"ico": "lampade",
+"f": "pra__lampada.webp",
+"s": 1.6198,
+"m": 0.003,
+"p": [
+5830,
+13100,
+1500
+]
+}
+],
+"base": {
+"f": "pra__giorno.webp",
+"s": 1.3074
+},
+"notte": {
+"f": "pra__notte.webp",
+"s": 0.1667
+},
+"eg": 1.64,
+"es": 1.91
+},
+"sog": {
+"espo": 0.2,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "sog__led.webp",
+"s": 4.0,
+"m": 0.14,
+"p": [
+10400,
+12140,
+2300
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "sog__faretti.webp",
+"s": 0.4191,
+"m": 0.011
+},
+{
+"id": "profili",
+"n": "Profili fra le travi",
+"ico": "led",
+"f": "sog__profili.webp",
+"s": 4.0,
+"m": 0.148,
+"p": [
+12100,
+10700,
+2450
+]
+}
+],
+"base": {
+"f": "sog__giorno.webp",
+"s": 1.1512
+},
+"notte": {
+"f": "sog__notte.webp",
+"s": 0.2304
+},
+"eg": 1.66,
+"es": 1.95
+},
+"cam": {
+"espo": 0.7,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "cam__led.webp",
+"s": 3.4664,
+"m": 0.082,
+"p": [
+12600,
+3350,
+2500
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "cam__faretti.webp",
+"s": 4.0,
+"m": 0.099,
+"p": [
+12200,
+4600,
+2500
+]
+},
+{
+"id": "fuoco",
+"n": "Camino",
+"ico": "fuoco",
+"f": "cam__fuoco.webp",
+"s": 2.0576,
+"m": 0.012,
+"p": [
+14700,
+5350,
+900
+]
+}
+],
+"base": {
+"f": "cam__giorno.webp",
+"s": 0.9016
+},
+"notte": {
+"f": "cam__notte.webp",
+"s": 0.0531
+},
+"eg": 1.41,
+"es": 1.29
+},
+"cuc": {
+"espo": 0.75,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "cuc__led.webp",
+"s": 4.0,
+"m": 0.102,
+"p": [
+5950,
+5200,
+2500
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "cuc__faretti.webp",
+"s": 4.0,
+"m": 0.145,
+"p": [
+5430,
+4600,
+2500
+]
+},
+{
+"id": "profili",
+"n": "Profili fra le travi",
+"ico": "led",
+"f": "cuc__profili.webp",
+"s": 0.2881,
+"m": 0.008
+}
+],
+"base": {
+"f": "cuc__giorno.webp",
+"s": 1.0199
+},
+"notte": {
+"f": "cuc__notte.webp",
+"s": 0.02
+},
+"eg": 1.36,
+"es": 1.02
+},
+"dis": {
+"espo": 0.3,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "dis__led.webp",
+"s": 4.0,
+"m": 0.083,
+"p": [
+14200,
+8750,
+2500
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "dis__faretti.webp",
+"s": 4.0,
+"m": 0.113,
+"p": [
+15600,
+8000,
+2500
+]
+},
+{
+"id": "profili",
+"n": "Profili fra le travi",
+"ico": "led",
+"f": "dis__profili.webp",
+"s": 4.0,
+"m": 0.053
+}
+],
+"base": {
+"f": "dis__giorno.webp",
+"s": 1.4689
+},
+"notte": {
+"f": "dis__notte.webp",
+"s": 0.02
+},
+"eg": 0.94,
+"es": 0.97,
+"ini": -0.68
+},
+"cmt": {
+"espo": 0.75,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "cmt__led.webp",
+"s": 4.0,
+"m": 0.055,
+"p": [
+8500,
+3350,
+2500
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "cmt__faretti.webp",
+"s": 4.0,
+"m": 0.177,
+"p": [
+8900,
+4600,
+2500
+]
+}
+],
+"base": {
+"f": "cmt__giorno.webp",
+"s": 0.8848
+},
+"notte": {
+"f": "cmt__notte.webp",
+"s": 0.0243
+},
+"eg": 1.07,
+"es": 0.91,
+"ini": -0.68
+},
+"stu": {
+"espo": 0.9,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "stu__led.webp",
+"s": 3.156,
+"m": 0.104,
+"p": [
+16400,
+3350,
+2500
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "stu__faretti.webp",
+"s": 4.0,
+"m": 0.108,
+"p": [
+16400,
+4600,
+2500
+]
+}
+],
+"base": {
+"f": "stu__giorno.webp",
+"s": 1.0038
+},
+"notte": {
+"f": "stu__notte.webp",
+"s": 0.02
+},
+"eg": 1.7,
+"es": 1.23
+},
+"b1": {
+"espo": 0.9,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "b1__led.webp",
+"s": 4.0,
+"m": 0.079,
+"p": [
+9000,
+8700,
+2500
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "b1__faretti.webp",
+"s": 4.0,
+"m": 0.176,
+"p": [
+8900,
+7400,
+2500
+]
+}
+],
+"base": {
+"f": "b1__giorno.webp",
+"s": 0.221
+},
+"notte": {
+"f": "b1__notte.webp",
+"s": 0.02
+},
+"eg": 1.47,
+"es": 0.92,
+"ini": -0.68
+},
+"b2": {
+"espo": 0.9,
+"sera": true,
+"luci": [
+{
+"id": "led",
+"n": "LED nascosti",
+"ico": "led",
+"f": "b2__led.webp",
+"s": 4.0,
+"m": 0.073,
+"p": [
+11600,
+8700,
+2500
+]
+},
+{
+"id": "faretti",
+"n": "Faretti",
+"ico": "faretti",
+"f": "b2__faretti.webp",
+"s": 4.0,
+"m": 0.199,
+"p": [
+12200,
+8100,
+2500
+]
+}
+],
+"base": {
+"f": "b2__giorno.webp",
+"s": 0.02
+},
+"notte": {
+"f": "b2__notte.webp",
+"s": 0.02
+},
+"eg": 1.23,
+"es": 0.75,
+"ini": 1.45
+},
+"ter": {
+"espo": -0.2,
+"sera": true,
+"luci": [],
+"base": {
+"f": "ter__giorno.webp",
+"s": 1.5075
+},
+"notte": {
+"f": "ter__notte.webp",
+"s": 0.5649
+},
+"eg": 1.45,
+"es": 5,
+"ini": -0.68
+},
+"ter2": {
+"espo": 0.0,
+"sera": true,
+"luci": [
+{
+"id": "profili",
+"n": "Profili fra le travi",
+"ico": "led",
+"f": "ter2__profili.webp",
+"s": 4.0,
+"m": 0.102
+}
+],
+"base": {
+"f": "ter2__giorno.webp",
+"s": 1.478
+},
+"notte": {
+"f": "ter2__notte.webp",
+"s": 0.5845
+},
+"eg": 1.59,
+"es": 2.6
+}
+}

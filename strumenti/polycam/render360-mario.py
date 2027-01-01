@@ -5,11 +5,14 @@
 #   stanze.json = [{"id":..,"n":..,"x":..,"z":..}, ...] in metri del modello (x, z come nella pianta); il punto di vista
 #   si sposta da solo nel punto libero più vicino (niente mobili sotto, almeno 45 cm dalle pareti), lo sguardo iniziale
 #   va verso la vista più lunga. Scrive punti.json, visibili.json e un JPEG per stanza.
+#   con --gruppi ogni stanza esce in più immagini, una per gruppo di luci (giorno, led, faretti, profili, fuoco, lampada),
+#   (la città fuori, gruppo «fuori», si calcola a parte e in fretta con --gruppi --fuori: così si può cambiare da sola)
+#   in luce lineare senza filtro colore (EXR): luci-mario.py ne ricava i file del tour con luci e sera.
 import sys,math,json,time,os,bpy
 from mathutils import Vector
 A=sys.argv[sys.argv.index('--')+1:]
 glb,STZ,OUT,LARG,CAMP=A[0],A[1],A[2],int(A[3]),int(A[4]);IDS=A[5].split(',') if len(A)>5 and not A[5].startswith('--') else ['tutti']
-CLAY='--clay' in A;VISTE=json.load(open(A[A.index('--viste')+1])) if '--viste' in A else None;OUT=os.path.abspath(OUT);os.makedirs(OUT,exist_ok=True)
+CLAY='--clay' in A;GRUPPI='--gruppi' in A;FUORI='--fuori' in A;VISTE=json.load(open(A[A.index('--viste')+1])) if '--viste' in A else None;OUT=os.path.abspath(OUT);os.makedirs(OUT,exist_ok=True)
 log=lambda *a:print(*a,flush=True)
 PAV=0.37;OC=1.55          # pavimento del modello (y) e altezza degli occhi
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -21,7 +24,7 @@ via=[o for o in sc.objects if 'v-ray' in o.name.lower() or 'definitivo' in o.nam
 for o in via:bpy.data.objects.remove(o,do_unlink=True)
 log('oggetti tolti (luci V-Ray, scritte)',len(via))
 for o in sc.objects:
-    if o.type=='MESH':
+    if o.type=='MESH' and not o.name.startswith('det '):   # i dettagli di dettagli-mario.py tengono le curve morbide
         for p_ in o.data.polygons:p_.use_smooth=False
 # --- materiali ---
 nb=0;nv=0
@@ -75,9 +78,9 @@ ms=[o for o in sc.objects if o.type=='MESH'];mn=Vector((1e9,)*3);mx=-mn
 for o in ms:
     for c in o.bound_box:w=o.matrix_world@Vector(c);mn=Vector(map(min,mn,w));mx=Vector(map(max,mx,w))
 log('ingombro',tuple(round(v,2) for v in mn),tuple(round(v,2) for v in mx))
-# terreno lontano sotto la casa (un piano alto: dalle finestre si vede un fondo chiaro, non il vuoto)
-bpy.ops.mesh.primitive_plane_add(size=1,location=((mn.x+mx.x)/2,(mn.y+mx.y)/2,PAV-9));p=bpy.context.object;p.scale=(400,400,1)
-mt=bpy.data.materials.new('terreno');mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.32,0.31,0.27,1);mt.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1;p.data.materials.append(mt)
+# suolo della città, 17 m sotto: rimanda la luce in casa ma non si vede (fuori dalle finestre c'è lo sfondo, più avanti)
+bpy.ops.mesh.primitive_plane_add(size=1,location=((mn.x+mx.x)/2,(mn.y+mx.y)/2,-17));p=bpy.context.object;p.scale=(800,800,1);p.visible_camera=p.visible_glossy=p.visible_transmission=False
+mt=bpy.data.materials.new('terreno');mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.30,0.29,0.26,1);mt.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1;p.data.materials.append(mt)
 CS=[o for o in sc.objects if o.name.startswith('controsoffitto')]   # non contano nel cercare dove manca il tetto
 for o in CS:o.hide_viewport=True
 bpy.context.view_layer.update()
@@ -158,6 +161,25 @@ EL,AZ=math.radians(float(os.environ.get('SOLE_EL',22))),math.radians(float(os.en
 try:sky.sun_elevation=EL;sky.sun_rotation=AZ;sky.sun_disc=False;sky.altitude=60
 except Exception:pass
 nt.links.new(sky.outputs[0],bg.inputs['Color']);bg.inputs['Strength'].default_value=float(os.environ.get('CIELO',0.35))
+# sfondo: la casa è all'ultimo piano di un palazzo in città (Latina). Il panorama indicativo di unisci-sfondo.py si vede
+# dalle finestre e nei riflessi; a fare luce resta il cielo
+SFO=os.environ.get('SFONDO') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfondo-latina.jpg')
+if GRUPPI:   # lo sfondo sta su una sfera sua: il cielo del mondo fa solo luce
+    N=nt.nodes.new;L=nt.links.new;lp=N('ShaderNodeLightPath');ma=N('ShaderNodeMath');ma.operation='MAXIMUM';L(lp.outputs['Is Camera Ray'],ma.inputs[0]);L(lp.outputs['Is Glossy Ray'],ma.inputs[1]);b2=N('ShaderNodeBackground');b2.inputs['Color'].default_value=(0,0,0,1);mw=N('ShaderNodeMixShader');L(ma.outputs[0],mw.inputs[0]);L(bg.outputs[0],mw.inputs[1]);L(b2.outputs[0],mw.inputs[2]);L(mw.outputs[0],next(x for x in nt.nodes if x.type=='OUTPUT_WORLD').inputs['Surface'])
+elif os.path.exists(SFO):
+    N=nt.nodes.new;L=nt.links.new;te=N('ShaderNodeTexEnvironment');te.image=bpy.data.images.load(os.path.abspath(SFO));tc=N('ShaderNodeTexCoord');mp=N('ShaderNodeMapping');mp.inputs['Rotation'].default_value[2]=math.radians(float(os.environ.get('SFONDO_GIRO',-90)))
+    L(tc.outputs['Generated'],mp.inputs[0]);L(mp.outputs[0],te.inputs[0]);b2=N('ShaderNodeBackground');ga=N('ShaderNodeGamma');ga.inputs[1].default_value=float(os.environ.get('SFONDO_GAMMA',1.0));L(te.outputs[0],ga.inputs[0]);L(ga.outputs[0],b2.inputs['Color']);b2.inputs['Strength'].default_value=float(os.environ.get('SFONDO_LUCE',1.0))
+    lp=N('ShaderNodeLightPath');ma=N('ShaderNodeMath');ma.operation='MAXIMUM';L(lp.outputs['Is Camera Ray'],ma.inputs[0]);L(lp.outputs['Is Glossy Ray'],ma.inputs[1]);mw=N('ShaderNodeMixShader');L(ma.outputs[0],mw.inputs[0]);L(bg.outputs[0],mw.inputs[1]);L(b2.outputs[0],mw.inputs[2]);L(mw.outputs[0],next(x for x in nt.nodes if x.type=='OUTPUT_WORLD').inputs['Surface'])
+else:log('manca lo sfondo',SFO)
+# di sera (solo per il tour, gruppo «notte»): finestre accese dei palazzi, su una sfera lontana che si somma allo sfondo
+SNO=os.path.join(os.path.dirname(os.path.abspath(__file__)),'sfondo-latina-notte.jpg')
+def sfera(nome,SNO,raggio,forza,gamma):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=48,radius=raggio);sn=bpy.context.object;sn.name=nome;sn.visible_diffuse=sn.visible_shadow=False;m_=bpy.data.materials.new(nome);sn.data.materials.append(m_);t_=m_.node_tree;N_=t_.nodes.new;K=t_.links.new
+    ge=N_('ShaderNodeNewGeometry');no_=N_('ShaderNodeVectorMath');no_.operation='NORMALIZE';mp_=N_('ShaderNodeMapping');mp_.inputs['Rotation'].default_value[2]=math.radians(float(os.environ.get('SFONDO_GIRO',-90)));ti=N_('ShaderNodeTexEnvironment');ti.image=bpy.data.images.load(os.path.abspath(SNO))
+    em=N_('ShaderNodeEmission');tr_=N_('ShaderNodeBsdfTransparent');ad_=N_('ShaderNodeAddShader');K(ge.outputs['Position'],no_.inputs[0]);K(no_.outputs[0],mp_.inputs[0]);K(mp_.outputs[0],ti.inputs[0]);gm=N_('ShaderNodeGamma');gm.inputs[1].default_value=gamma;K(ti.outputs[0],gm.inputs[0]);K(gm.outputs[0],em.inputs['Color']);em.inputs['Strength'].default_value=forza;K(em.outputs[0],ad_.inputs[0]);K(tr_.outputs[0],ad_.inputs[1]);K(ad_.outputs[0],next(x for x in t_.nodes if x.type=='OUTPUT_MATERIAL').inputs['Surface'])
+    m_.cycles.emission_sampling='NONE'
+if GRUPPI and os.path.exists(SNO) and not FUORI:sfera('notte',SNO,3000,1,1)
+if GRUPPI and FUORI:sfera('fuori',SFO,3000,float(os.environ.get('SFONDO_LUCE',1.0)),float(os.environ.get('SFONDO_GAMMA',1.0)))
 sole=bpy.data.lights.new('sole','SUN');sole.energy=float(os.environ.get('SOLE',4.0));sole.angle=math.radians(1.5);sole.color=(1,0.8,0.6)
 so=bpy.data.objects.new('sole',sole);sc.collection.objects.link(so)
 sd=Vector((math.cos(EL)*math.sin(AZ),-math.cos(EL)*math.cos(AZ),math.sin(EL)))   # verso il sole (z su)
@@ -204,7 +226,7 @@ lamine('led',cove,emette('led',LED));lamine('dischi',dischi,emette('faretto',12)
 def sotto(x,z):
     h,l_,_=ray(B(x,2.3,z),Vector((0,0,1)),1.2);return l_.z if h else None
 prof=[];np_=0
-for z0,z1 in ((-12.75,-9.25),(-14.35,-13.1)):
+for z0,z1 in ((-11.98,-9.36),(-14.3,-13.52)):   # solo il soffitto fra le travi: niente ribassamento, veletta e travi di bordo
     zc=(z0+z1)/2;xs=[5.5+i*.02 for i in range(496)];hh=[sotto(x,zc) for x in xs];alte=[];ini=None
     val=sorted(v for v in hh if v);tetto=val[int(len(val)*.7)] if val else 0
     for x,v in zip(xs+[99],hh+[None]):
@@ -218,16 +240,52 @@ for z0,z1 in ((-12.75,-9.25),(-14.35,-13.1)):
         for z in pz:
             a=sotto(x,z);ok=a is not None and a>2.5 and all(sotto(x+d,z) is not None and abs(sotto(x+d,z)-a)<.03 for d in (-.05,.05))
             seg.append((z,a-.008) if ok else None)
+        # un solo profilo diritto per campata: il tratto continuo più lungo, senza salti di quota
+        corse=[[]]
+        for p in seg:
+            if p and corse[-1] and abs(p[1]-corse[-1][-1][1])<.03:corse[-1].append(p)
+            elif p:corse.append([p])
+            elif corse[-1]:corse.append([])
+        seg=max(corse,key=len)
         for p,q in zip(seg,seg[1:]):
-            if p and q:prof.append([B(x-.0125,p[1],p[0]),B(x+.0125,p[1],p[0]),B(x+.0125,q[1],q[0]),B(x-.0125,q[1],q[0])])
+            prof.append([B(x-.0125,p[1],p[0]),B(x+.0125,p[1],p[0]),B(x+.0125,q[1],q[0]),B(x-.0125,q[1],q[0])])
         np_+=1
 if prof:lamine('profili',prof,emette('profilo',PROF))
+# LED continuo nascosto nella gola della veletta in cartongesso fra la sala e il ribassamento: il bordo sta a z -12,03 fino a
+# 2,61 m, dietro c'è un ripiano fino a z -12,21. La striscia guarda in su e illumina soffitto e travi
+lamine('veletta',[[B(x,2.625,-12.13),B(x,2.625,-12.15),B(x+.49,2.625,-12.15),B(x+.49,2.625,-12.13)] for x in [5.55+i*.5 for i in range(20)]],emette('veletta',float(os.environ.get('VELETTA',75))))
 log('luci: faretti',nf,'strisce',len(cove),'profili fra le travi',np_)
+# --- fuoco acceso nei camini: le fiamme (oggetti fire#1 e «fuoco camera») fanno luce ---
+for o in [o for o in sc.objects if o.type=='MESH' and (o.name.startswith('fire#1') or o.name.startswith('fuoco camera'))]:
+    for m in o.data.materials:
+        b_=m and m.node_tree.nodes.get('Principled BSDF')
+        if b_ and b_.inputs['Base Color'].is_linked and not b_.inputs['Emission Color'].is_linked:lk=b_.inputs['Base Color'].links[0];g_=m.node_tree.nodes.new('ShaderNodeGamma');g_.inputs[1].default_value=2.1;m.node_tree.links.new(lk.from_socket,g_.inputs[0]);m.node_tree.links.new(g_.outputs[0],b_.inputs['Emission Color']);m.node_tree.links.remove(lk);b_.inputs['Base Color'].default_value=(0,0,0,1);b_.inputs['Emission Strength'].default_value=1.5
+    v=[o.matrix_world@Vector(c) for c in o.bound_box];c_=sum(v,Vector())/8
+    if c_.x<5:continue
+    for dx in (-.1,.1):
+        l=bpy.data.lights.new('fuoco','POINT');l.energy=float(os.environ.get('FUOCO',2.5));l.color=(1,.5,.2);l.shadow_soft_size=.05;q=bpy.data.objects.new('fuoco',l);sc.collection.objects.link(q);q.location=c_+Vector((dx,0,.02));q.visible_camera=False;q.visible_glossy=False
+# lampada da terra accanto alle poltrone: una lampadina calda nel paralume
+L_=bpy.data.lights.new('lampada','POINT');L_.energy=float(os.environ.get('LAMPADA',14));L_.color=(1,.72,.45);L_.shadow_soft_size=.05;lq=bpy.data.objects.new('lampada',L_);sc.collection.objects.link(lq);lq.location=B(5.83,PAV+1.5,-13.1);lq.visible_camera=False;lq.visible_glossy=False
+for o in sc.objects:
+    if o.type=='MESH' and 'paralume' in o.name:   # il tessuto lascia passare la luce
+        for m in o.data.materials:
+            n_=m.node_tree;o_=next(x for x in n_.nodes if x.type=='OUTPUT_MATERIAL');t_=n_.nodes.new('ShaderNodeBsdfTranslucent');t_.inputs['Color'].default_value=(.9,.8,.66,1);x_=n_.nodes.new('ShaderNodeMixShader');x_.inputs[0].default_value=.55
+            n_.links.new(n_.nodes['Principled BSDF'].outputs[0],x_.inputs[1]);n_.links.new(t_.outputs[0],x_.inputs[2]);n_.links.new(x_.outputs[0],o_.inputs['Surface'])
+NG=['fuori'] if FUORI else ['giorno','notte','led','faretti','profili','fuoco','lampada']
+if GRUPPI:
+    vl=sc.view_layers[0]
+    for n in NG:vl.lightgroups.add(name=n)
+    if not FUORI:w.lightgroup='giorno';so.lightgroup='giorno'
+    for o in sc.objects:
+        n=o.name
+        g={'fuori':'fuori','notte':'notte','led':'led','veletta':'led','dischi':'faretti','far':'faretti','profili':'profili','fuoco':'fuoco','lampada':'lampada'}.get(n.split('.')[0])
+        if o.type=='MESH' and (n.startswith('fire#1') or n.startswith('fuoco camera')):g='fuoco'
+        if g in NG:o.lightgroup=g
 # --- camera e Cycles ---
 cd=bpy.data.cameras.new('pano');cd.type='PANO'
 try:cd.panorama_type='EQUIRECTANGULAR'
 except Exception:cd.cycles.panorama_type='EQUIRECTANGULAR'
-cd.clip_start=0.05
+cd.clip_start=0.05;cd.clip_end=12000
 cam=bpy.data.objects.new('pano',cd);sc.collection.objects.link(cam);sc.camera=cam
 sc.render.engine='CYCLES';cy=sc.cycles
 pr=bpy.context.preferences.addons['cycles'].preferences
@@ -253,8 +311,18 @@ if VISTE:
         cd.type='PERSP';cd.angle=math.radians(v.get('fov',75));cam.location=B(*v['e']);d=B(*v['t'])-B(*v['e']);cam.rotation_euler=(math.radians(90),0,math.atan2(-d.x,d.y));cd.shift_y=d.z/math.hypot(d.x,d.y)/(2*math.tan(cd.angle/2));sc.view_settings.exposure=ESP+v.get('espo',0)   # macchina in bolla: verticali dritte
         k=LARG/1600;sc.render.resolution_x=int(v.get('w',1600)*k);sc.render.resolution_y=int(v.get('h',1067)*k)
         sc.render.filepath=f"{OUT}/{v['id']}.jpg";t0=time.time();bpy.ops.render.render(write_still=True);log('FATTO',v['id'],round(time.time()-t0),'s')
+if GRUPPI:   # ogni gruppo ripulito dal rumore nel compositore e scritto in EXR
+    vl.cycles.denoising_store_passes=True;cy.use_denoising=False
+    ng=bpy.data.node_groups.new('luci','CompositorNodeTree');sc.compositing_node_group=ng;rl=ng.nodes.new('CompositorNodeRLayers')
+    sc.render.compositor_device='GPU'
+    fo=ng.nodes.new('CompositorNodeOutputFile');fo.directory=OUT;fo.format.media_type='IMAGE';fo.format.file_format='OPEN_EXR';fo.format.color_depth='16';fo.format.exr_codec='ZIP'
+    for n in NG:
+        fo.file_output_items.new('RGBA',n);dn=ng.nodes.new('CompositorNodeDenoise');ng.links.new(rl.outputs['Combined_'+n],dn.inputs['Image'])
+        for a_ in ('Albedo','Normal'):ng.links.new(rl.outputs['Denoising '+a_],dn.inputs[a_])
+        ng.links.new(dn.outputs[0],fo.inputs[n])
 for q in PUNTI:
     if IDS!=['tutti'] and q['id'] not in IDS:continue
+    if GRUPPI:fo.file_name=q['id']+'__'
     cd.shift_y=0;sc.view_settings.exposure=ESP+q.get('espo',0)   # le stanze chiuse hanno un'esposizione loro, come farebbe un fotografo
     cam.location=B(q['x'],PAV+OC,q['z'])
     d=B(q['tx'],0,q['tz'])-B(q['x'],0,q['z']);th=math.atan2(-d.x,d.y)
