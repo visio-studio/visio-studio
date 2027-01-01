@@ -630,7 +630,19 @@ scansione con `orto-mario.html?foto&mat4=…&riquadro=…` (stesso riquadro dell
 `impagina-ante-post.py` → `area-mr26/scarica/Progetto_Mario_piante_ante_post.pdf` (3 tavole A2 1:50) e anteprime
 `img/ante.jpg`, `post.jpg`, `confronto.jpg`. Oggi il pranzo è un terrazzo e cucina + cameretta sono un unico locale. Le
 campiture gialle (da demolire) sono indicative: possono essere armadi rilevati come ingombri.
-Da fare: render nuovi (il progetto è cambiato), rilievo sovrapposto anche nel visore 3D, piante quotate.
+**Aggiornamento del 1° gennaio 2027**: il file buono è di nuovo `Desktop/curigliano daniel.skp` (380 MB, tutte le varianti), con
+il bagno rifatto e una parete al posto del vetro fra le due verande. Giro completo: `esporta-mario.mjs` (variante definitiva, x < −150,
+riportata nelle coordinate del mario.skp di novembre: rilievo, punti e piante restano allineati) + `aggiunte-mario.mjs` (da `mario.skp`:
+soffitti della zona giorno e delle verande e porta in fondo al disimpegno, che nell'altro file mancano) + `finiture-mario.mjs` (ora
+riconosce i materiali per nome; travi in legno sbiancato come in SketchUp; aggiunge i controsoffitti di `soffitti-mario.json`).
+OpenSKP 1.11 non va più corretto a mano, ma dà i materiali a faccia singola: lo script li rimette doppi. Se `gltf-transform optimize` si
+ferma su «Invalid JPG», ricodificare quell'immagine in PNG con sharp.
+Luci del tour in `render360-mario.py`: LED nello stacco dei controsoffitti, faretti, profili fra le travi, esposizione per stanza
+(`stanze-mario.json`). Con `--viste viste-mario.json` lo stesso script fa le inquadrature normali: sono le `render/vista-*.jpg` della
+pagina e la base per i render Gemini. Corretti i vetri con il cerchio nero e le facce gemelle che Cycles saltava.
+Render Gemini (1/1/2027): 14 viste `render/vista-*.jpg`, fatte una per una dalle viste Cycles dello stesso nome (chat «Realismo Interni
+Architettonici» dell'utente); tolti dalla pagina tutti i render di novembre e il confronto fra le ante della cucina. Il mare fuori dalle
+finestre viene dallo sfondo provvisorio, non dal progetto: da verificare con l'utente. Da fare: piante quotate.
 
 **Progetto Gruppo Raggi** (4 dicembre 2026) → `/area-gr26`, codice **`raggi26`** (in `ACCESSI` c'è anche
 `raggi 26` con lo spazio: il controllo toglie gli spazi solo ai lati, così funzionano tutti e due). Due tipologie di appartamento, destra e

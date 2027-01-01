@@ -104,14 +104,6 @@ figcaption { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rg
 .rcol a:hover img { opacity:.88; }
 
 /* confronto ante scure / chiare */
-#ba { position:relative;margin:28px auto 0;overflow:hidden;aspect-ratio:1/1;max-width:680px; }
-#ba img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
-#ba-top { position:absolute;inset:0; }
-#ba-line { position:absolute;top:0;bottom:0;width:2px;background:var(--gold);transform:translateX(-1px);pointer-events:none; }
-#ba-r { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0; }
-.ba-l,.ba-r { position:absolute;top:14px;font-size:9px;letter-spacing:3px;text-transform:uppercase;background:rgba(10,10,10,.7);padding:7px 12px;pointer-events:none; }
-.ba-l { left:14px; } .ba-r { right:14px;color:var(--gold); }
-.cnote { font-size:12px;color:rgba(255,255,255,.55);line-height:1.8;margin:14px auto 0;max-width:680px; }
 
 /* chiusura */
 #fine { background:var(--dark2);text-align:center;border-top:.5px solid rgba(255,255,255,.08); }
@@ -152,7 +144,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
 <main>
 
 <header id="hero">
-  <img src="render/soggiorno.jpg" alt="Render del soggiorno visto dal corridoio: soffitto a doghe di legno con la luce fra le doghe, giardino interno con le piante e parquet a spina">
+  <img src="render/vista-soggiorno.jpg" alt="Il soggiorno del progetto: travi in legno chiaro con la luce fra una trave e l'altra, vetrate sulla veranda, parete TV e parquet a spina">
   <div class="hero-in">
     <p class="k">Proposta di progetto</p>
     <h1 class="serif">Progetto Mario</h1>
@@ -171,7 +163,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
     <img src="img/progetto-alto.jpg" alt="Il modello 3D del progetto visto dall'alto, tagliato sotto il soffitto: le stanze arredate e il terrazzo" loading="lazy">
     <div class="m3cta">
       <a class="btn" href="3d/">Apri il modello 3D</a>
-      <p>Il modello si carica qui quando arrivi a questa sezione (circa 18 MB).</p>
+      <p>Il modello si carica qui quando arrivi a questa sezione (circa 21 MB).</p>
     </div>
   </div>
   <div class="wrap">
@@ -188,7 +180,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Tour 360</p>
     <h2 class="st">Dentro la casa, <em>stanza per stanza</em>.</h2>
-    <p class="sd">Un panorama a 360° per stanza, renderizzato dal modello di progetto con la luce calda del pomeriggio: si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra. Forme, arredi e materiali sono quelli del progetto, con il parquet a spina di pesce; tessili e oggetti sono indicativi. Undici punti: soggiorno, pranzo, cucina, disimpegno, camera, cameretta, studio, i due bagni e i due terrazzi.</p>
+    <p class="sd">Un panorama a 360° per stanza, renderizzato dal modello di progetto con la luce del pomeriggio e le luci di casa accese, LED nei controsoffitti e fra le travi: si trascina per guardarsi intorno e si toccano i cerchi a terra per passare da una stanza all'altra. Forme, arredi e materiali sono quelli del progetto, con il parquet a spina di pesce; tessili e oggetti sono indicativi. Undici punti: soggiorno, pranzo, cucina, disimpegno, camera, cameretta, studio, i due bagni e i due terrazzi.</p>
     <div class="tgrid">
       <a href="3d/tour.html?p=pra"><img src="img/tour-pranzo.jpg" alt="Tour 360: il pranzo con il tavolo in marmo, il camino passante e il giardino interno, render del progetto" loading="lazy"><div class="play"><b>Entra nel tour 360</b></div></a>
       <a href="3d/tour.html?p=sog"><img src="img/tour-soggiorno.jpg" alt="Tour 360: il soggiorno con il soffitto a travi di legno, il divano e la parete TV, render del progetto" loading="lazy"><span>Soggiorno</span></a>
@@ -220,48 +212,38 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
   <div class="wrap">
     <p class="slab">Render</p>
     <h2 class="st">La casa, <em>stanza per stanza</em>.</h2>
-    <p class="sd">Le immagini del progetto: forme, arredi su misura, materiali e luci sono quelli proposti; tessili, quadri e oggetti sono indicativi. Toccate un'immagine per vederla grande.</p>
+    <p class="sd">Le immagini del progetto: forme, arredi su misura, materiali e luci sono quelli proposti; tessili, quadri, oggetti e il panorama fuori dalle finestre sono indicativi. Toccate un'immagine per vederla grande.</p>
 
     <h3 class="vtit">Zona <em>giorno</em></h3>
     <div class="rcol">
-      <figure><a href="render/soggiorno.jpg"><img src="render/soggiorno.jpg" alt="Il soggiorno visto dal corridoio: soffitto a doghe di legno illuminate, giardino interno con le piante e i ciottoli, divano e parete TV" loading="lazy"></a><figcaption>Il soggiorno dal corridoio, con il giardino interno</figcaption></figure>
-      <figure><a href="render/camino.jpg"><img src="render/camino.jpg" alt="Il camino passante rivestito in pietra chiara su fondo nero, con due poltrone in tessuto e legno" loading="lazy"></a><figcaption>Il camino passante in pietra</figcaption></figure>
-      <figure><a href="render/ingresso-camino.jpg"><img src="render/ingresso-camino.jpg" alt="Il camino visto dall'ingresso, con gli armadi a muro e le vetrate a telaio nero sulla destra" loading="lazy"></a><figcaption>Il camino dall'ingresso, con le vetrate a telaio nero</figcaption></figure>
-      <figure><a href="render/ingresso.jpg"><img src="render/ingresso.jpg" alt="L'ingresso con gli armadi bianchi a tutta altezza, la vetrata scorrevole a telaio nero sul soggiorno e la cucina sullo sfondo" loading="lazy"></a><figcaption>L'ingresso, con la vetrata sul soggiorno</figcaption></figure>
-      <figure><a href="render/cucina.jpg"><img src="render/cucina.jpg" alt="La cucina lineare con ante scure, schienale in pietra illuminato, cantinetta del vino e bancone con gli sgabelli" loading="lazy"></a><figcaption>La cucina, con la cantinetta e il bancone</figcaption></figure>
+      <figure><a href="render/vista-soggiorno.jpg"><img src="render/vista-soggiorno.jpg" alt="Il soggiorno con le travi in legno chiaro e la luce LED fra le travi, la parete TV, il divano grigio e le vetrate sulla veranda" loading="lazy"></a><figcaption>Il soggiorno, con la parete TV</figcaption></figure>
+      <figure><a href="render/vista-soggiorno-giardino.jpg"><img src="render/vista-soggiorno-giardino.jpg" alt="Dal divano verso il giardino interno dietro il vetro e la zona pranzo" loading="lazy"></a><figcaption>Dal soggiorno al pranzo, con il giardino interno</figcaption></figure>
+      <figure><a href="render/vista-camino.jpg"><img src="render/vista-camino.jpg" alt="Il camino passante bianco visto dalle poltrone, con il tavolo da pranzo dall'altra parte" loading="lazy"></a><figcaption>Il camino passante, dal lato delle poltrone</figcaption></figure>
+      <figure><a href="render/vista-camino-pranzo.jpg"><img src="render/vista-camino-pranzo.jpg" alt="Il camino passante visto dalla zona pranzo, con il tavolo in marmo e le vetrate sui terrazzi" loading="lazy"></a><figcaption>Il camino dal pranzo</figcaption></figure>
+      <figure><a href="render/vista-disimpegno.jpg"><img src="render/vista-disimpegno.jpg" alt="La zona giorno vista dal disimpegno: divano, tavolo da pranzo e camino in fondo" loading="lazy"></a><figcaption>La zona giorno dal disimpegno</figcaption></figure>
+      <figure><a href="render/vista-veranda.jpg"><img src="render/vista-veranda.jpg" alt="La veranda coperta davanti al soggiorno, con la parete che la separa dall'altra" loading="lazy"></a><figcaption>La veranda, con la parete nuova</figcaption></figure>
+      <figure><a href="render/vista-cucina.jpg"><img src="render/vista-cucina.jpg" alt="La cucina con le ante chiare a tutta altezza, la nicchia e il piano in marmo bianco, il bancone con gli sgabelli neri e la parete a listelli di legno" loading="lazy"></a><figcaption>La cucina, con il bancone in marmo</figcaption></figure>
     </div>
-
-    <div id="ba">
-      <img src="render/cucina-chiara.jpg" alt="La cucina con le ante chiare, stessa inquadratura" loading="lazy">
-      <div id="ba-top"><img src="render/cucina.jpg" alt="La cucina con le ante scure" loading="lazy"></div>
-      <div id="ba-line" aria-hidden="true"></div>
-      <span class="ba-l">Ante scure</span><span class="ba-r">Ante chiare</span>
-      <input id="ba-r" type="range" min="0" max="100" value="50" aria-label="Confronto tra la cucina con ante scure e con ante chiare">
-    </div>
-    <p class="cnote">Trascinate per confrontare la cucina con le ante scure e con le ante chiare: schienale in pietra, bancone e cantinetta restano gli stessi.</p>
 
     <h3 class="vtit">Le <em>camere</em> e lo studio</h3>
     <div class="rcol">
-      <figure><a href="render/camera.jpg"><img src="render/camera.jpg" alt="La camera matrimoniale con il camino nella lastra di marmo, lo specchio e la porta finestra sul balcone" loading="lazy"></a><figcaption>La camera, con il camino nel marmo</figcaption></figure>
-      <figure><a href="render/camera-alto.jpg"><img src="render/camera-alto.jpg" alt="La camera matrimoniale vista dall'alto: armadio, letto, camino e porta finestra" loading="lazy"></a><figcaption>La camera, dall'alto</figcaption></figure>
-      <figure><a href="render/cameretta.jpg"><img src="render/cameretta.jpg" alt="La cameretta con la testata a listelli di legno, l'armadio bianco e la scrivania" loading="lazy"></a><figcaption>La cameretta</figcaption></figure>
-      <figure><a href="render/cameretta-alto.jpg"><img src="render/cameretta-alto.jpg" alt="La cameretta vista dall'alto: letto, armadio, scrivania e TV" loading="lazy"></a><figcaption>La cameretta, dall'alto</figcaption></figure>
-      <figure><a href="render/studio.jpg"><img src="render/studio.jpg" alt="Lo studio con la libreria illuminata a tutta altezza, la scrivania in vetro e la poltrona in pelle" loading="lazy"></a><figcaption>Lo studio, con la libreria illuminata</figcaption></figure>
-      <figure><a href="render/studio-alto.jpg"><img src="render/studio-alto.jpg" alt="Lo studio visto dall'alto: pensili, scrivania, libreria e poltrona" loading="lazy"></a><figcaption>Lo studio, dall'alto</figcaption></figure>
+      <figure><a href="render/vista-camera-letto.jpg"><img src="render/vista-camera-letto.jpg" alt="La camera matrimoniale con il letto, la parete in pannelli color cuoio, lo specchio e la porta finestra sul balcone" loading="lazy"></a><figcaption>La camera matrimoniale</figcaption></figure>
+      <figure><a href="render/vista-camera.jpg"><img src="render/vista-camera.jpg" alt="La camera vista dal letto: armadio bianco, specchio sopra la panca, parete in marmo con la nicchia" loading="lazy"></a><figcaption>La camera, con la parete in marmo</figcaption></figure>
+      <figure><a href="render/vista-cameretta.jpg"><img src="render/vista-cameretta.jpg" alt="La cameretta con la scrivania lunga e le mensole verde salvia, la TV e la porta finestra" loading="lazy"></a><figcaption>La cameretta, con la scrivania</figcaption></figure>
+      <figure><a href="render/vista-studio.jpg"><img src="render/vista-studio.jpg" alt="Lo studio con la libreria bianca e antracite, la scrivania in vetro e la fascia in marmo" loading="lazy"></a><figcaption>Lo studio, con la libreria</figcaption></figure>
     </div>
 
     <h3 class="vtit">I <em>bagni</em></h3>
     <div class="rcol r2">
-      <figure><a href="render/bagno-marmo.jpg"><img src="render/bagno-marmo.jpg" alt="Il bagno in marmo bianco venato, con sanitari e lavabo neri, doccia in vetro e specchio illuminato" loading="lazy"></a><figcaption>Il bagno in marmo, con i sanitari neri</figcaption></figure>
-      <figure><a href="render/bagno-marmo-alto.jpg"><img src="render/bagno-marmo-alto.jpg" alt="Il bagno in marmo visto dall'alto, con la doccia e il lavabo" loading="lazy"></a><figcaption>Il bagno in marmo, dall'alto</figcaption></figure>
-      <figure><a href="render/bagno-legno.jpg"><img src="render/bagno-legno.jpg" alt="Il bagno con la finestra sul giardino, il mobile sospeso in legno e lo specchio ovale illuminato" loading="lazy"></a><figcaption>Il bagno con la finestra sul giardino</figcaption></figure>
-      <figure><a href="render/bagno-legno-alto.jpg"><img src="render/bagno-legno-alto.jpg" alt="Il bagno con la finestra sul giardino visto dall'alto, con la doccia e il mobile alto" loading="lazy"></a><figcaption>Lo stesso bagno, dall'alto</figcaption></figure>
+      <figure><a href="render/vista-bagno-lavabo.jpg"><img src="render/vista-bagno-lavabo.jpg" alt="Il bagno con il lavabo in appoggio sul piano in marmo, lo specchio a tutta altezza accanto alla porta e la finestra sul giardino interno" loading="lazy"></a><figcaption>Il bagno con la finestra sul giardino interno</figcaption></figure>
+      <figure><a href="render/vista-bagno-sanitari.jpg"><img src="render/vista-bagno-sanitari.jpg" alt="Lo stesso bagno dal lato dei sanitari: pannello in marmo, termoarredo nero e doccia in vetro" loading="lazy"></a><figcaption>Lo stesso bagno, sanitari e doccia</figcaption></figure>
+      <figure><a href="render/vista-bagno2.jpg"><img src="render/vista-bagno2.jpg" alt="Il secondo bagno con il mobile sospeso bianco, lo specchio e la doccia in marmo" loading="lazy"></a><figcaption>Il secondo bagno</figcaption></figure>
     </div>
 
     <h3 class="vtit">La casa <em>dall'alto</em></h3>
     <div class="rcol r2">
-      <figure><a href="render/assonometria.jpg"><img src="render/assonometria.jpg" alt="Assonometria della casa arredata, senza soffitti: zona giorno, cucina, camere, bagni e terrazzi" loading="lazy"></a><figcaption>Tutta la casa arredata</figcaption></figure>
-      <figure><a href="render/pianta-render.jpg"><img src="render/pianta-render.jpg" alt="Pianta arredata della casa vista dall'alto, con il soggiorno, il pranzo, le camere e i bagni" loading="lazy"></a><figcaption>La pianta arredata</figcaption></figure>
+      <figure><a href="render/vista-assonometria.jpg"><img src="render/vista-assonometria.jpg" alt="Assonometria della casa arredata, senza soffitti: zona giorno, cucina, camere, bagni e terrazzi" loading="lazy"></a><figcaption>Tutta la casa arredata</figcaption></figure>
+      <figure><a href="img/pianta-arredata.jpg"><img src="img/pianta-arredata.jpg" alt="Pianta arredata della casa, con il soggiorno, il pranzo, le camere, i bagni e i terrazzi" loading="lazy"></a><figcaption>La pianta arredata</figcaption></figure>
     </div>
   </div>
 </section>
@@ -273,7 +255,7 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
     <p class="sd">A sinistra il rilievo Polycam, la casa così com'è; a destra la versione definitiva del progetto, arredata. Toccate il rilievo per aprirlo nel modello 3D e girarlo come volete.</p>
     <div class="pair">
       <figure><a href="3d/?s=sr"><img src="img/rilievo-3d.jpg" alt="La scansione Polycam della casa com'è oggi, vista in 3D" loading="lazy"></a><figcaption>Oggi · rilievo Polycam</figcaption></figure>
-      <figure><a href="render/assonometria.jpg"><img src="render/assonometria.jpg" alt="Assonometria della casa arredata secondo il progetto definitivo" loading="lazy"></a><figcaption>Domani · progetto definitivo</figcaption></figure>
+      <figure><a href="render/vista-assonometria.jpg"><img src="render/vista-assonometria.jpg" alt="Assonometria della casa arredata secondo il progetto definitivo" loading="lazy"></a><figcaption>Domani · progetto definitivo</figcaption></figure>
     </div>
   </div>
 </section>
@@ -308,9 +290,6 @@ footer { padding:24px 40px;border-top:.5px solid rgba(255,255,255,.06);display:f
  if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting||e.boundingClientRect.top<0))avvia();},{rootMargin:'300px 0px'});io.observe(box);}
  addEventListener('scroll',vicino,{passive:true});
  box.querySelector('.m3cta a').addEventListener('click',e=>{if(innerWidth>640){e.preventDefault();avvia();}});})();
-// Confronto cucina: ante scure a sinistra del cursore, chiare a destra
-(function(){const r=document.getElementById('ba-r'),t=document.getElementById('ba-top'),l=document.getElementById('ba-line');
- function set(v){t.style.clipPath='inset(0 '+(100-v)+'% 0 0)';l.style.left=v+'%';}r.addEventListener('input',()=>set(r.value));set(r.value);})();
 </script>
 </body>
 </html>

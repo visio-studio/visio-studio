@@ -1,4 +1,5 @@
 # Progetto Mario: panorami 360 equirettangolari del modello con Cycles (GPU OptiX se c'è).
+# con --viste viste.json al posto delle stanze fa inquadrature normali: [{id,e:[x,y,z],t:[x,y,z],fov,w,h}] (base per i render)
 # uso: blender -b --factory-startup --python render360-mario.py -- modello.glb stanze.json uscita_dir larghezza campioni [id1,id2|tutti] [--clay]
 #   modello.glb = finito.glb (finiture-mario.mjs, senza compressione meshopt: Blender non la legge)
 #   stanze.json = [{"id":..,"n":..,"x":..,"z":..}, ...] in metri del modello (x, z come nella pianta); il punto di vista
@@ -8,7 +9,7 @@ import sys,math,json,time,os,bpy
 from mathutils import Vector
 A=sys.argv[sys.argv.index('--')+1:]
 glb,STZ,OUT,LARG,CAMP=A[0],A[1],A[2],int(A[3]),int(A[4]);IDS=A[5].split(',') if len(A)>5 and not A[5].startswith('--') else ['tutti']
-CLAY='--clay' in A;os.makedirs(OUT,exist_ok=True)
+CLAY='--clay' in A;VISTE=json.load(open(A[A.index('--viste')+1])) if '--viste' in A else None;OUT=os.path.abspath(OUT);os.makedirs(OUT,exist_ok=True)
 log=lambda *a:print(*a,flush=True)
 PAV=0.37;OC=1.55          # pavimento del modello (y) e altezza degli occhi
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -33,14 +34,18 @@ for mat in list(bpy.data.materials):
     # niente specchi perfetti dove non servono
     if not r.is_linked and r.default_value<0.2:r.default_value=0.2
     if not met.is_linked:met.default_value=min(met.default_value,0.3)
+    if mat.name.startswith('specchio'):   # specchi a parete
+        r.default_value=0.01;met.default_value=1;b.inputs['Base Color'].default_value=(0.9,0.92,0.92,1)
     # vetri (trasparenza forte): lastra sottile, trasparente colorata più un riflesso, niente rifrazione
     if not al.is_linked and al.default_value<0.6:   # anche le finestre «Janela» (grigio al 50 %)
         c=b.inputs['Base Color'].default_value
         for l_ in list(out.inputs['Surface'].links):nt.links.remove(l_)
         tr=nt.nodes.new('ShaderNodeBsdfTransparent');tr.inputs['Color'].default_value=(0.55+0.45*c[0],0.55+0.45*c[1],0.55+0.45*c[2],1)
         gl=nt.nodes.new('ShaderNodeBsdfGlossy');gl.inputs['Roughness'].default_value=0.03
-        fr=nt.nodes.new('ShaderNodeFresnel');fr.inputs['IOR'].default_value=1.5
-        mx=nt.nodes.new('ShaderNodeMixShader');nt.links.new(fr.outputs[0],mx.inputs[0]);nt.links.new(tr.outputs[0],mx.inputs[1]);nt.links.new(gl.outputs[0],mx.inputs[2])
+        # riflesso di Schlick sull'angolo: il nodo Fresnel visto dal retro dava riflessione totale (un cerchio nero sui vetri)
+        lw=nt.nodes.new('ShaderNodeLayerWeight');pw=nt.nodes.new('ShaderNodeMath');pw.operation='POWER';pw.inputs[1].default_value=5;ad=nt.nodes.new('ShaderNodeMath');ad.operation='MULTIPLY_ADD';ad.inputs[1].default_value=.6;ad.inputs[2].default_value=.05
+        nt.links.new(lw.outputs['Facing'],pw.inputs[0]);nt.links.new(pw.outputs[0],ad.inputs[0])
+        mx=nt.nodes.new('ShaderNodeMixShader');nt.links.new(ad.outputs[0],mx.inputs[0]);nt.links.new(tr.outputs[0],mx.inputs[1]);nt.links.new(gl.outputs[0],mx.inputs[2])
         nt.links.new(mx.outputs[0],out.inputs['Surface']);nv+=1
     # facce gemelle di SketchUp (fronte e retro nello stesso piano, versi opposti): finiture-mario.mjs le ha messe in
     # materiali a faccia singola. In Cycles il retro si rende trasparente: ogni lato mostra solo il suo materiale e le
@@ -52,6 +57,19 @@ for mat in list(bpy.data.materials):
         nt.links.new(g.outputs['Backfacing'],m.inputs[0]);nt.links.new(s,m.inputs[1]);nt.links.new(t.outputs[0],m.inputs[2]);nt.links.new(m.outputs[0],out.inputs['Surface'])
         nb+=1
 log('materiali: vetri',nv,'a faccia singola',nb)
+# le facce gemelle stanno nello stesso punto: Cycles ne colpisce una sola e, se è quella girata, passa oltre (pavimenti
+# spariti). Ognuna si sposta di mezzo millimetro verso il proprio lato
+import numpy as np
+bpy.context.view_layer.update();fatte=set()   # senza aggiornare, le scale degli oggetti importati non sono ancora giuste
+for o in [o for o in sc.objects if o.type=='MESH']:
+    me=o.data
+    if me.name in fatte:continue
+    fatte.add(me.name);cul=np.array([bool(m and m.use_backface_culling) for m in me.materials] or [False])
+    if not cul.any():continue
+    np_=len(me.polygons);mi=np.zeros(np_,np.int32);me.polygons.foreach_get('material_index',mi);no=np.zeros(np_*3,np.float32);me.polygons.foreach_get('normal',no);no=no.reshape(-1,3)
+    lt=np.zeros(np_,np.int32);me.polygons.foreach_get('loop_total',lt);vi=np.zeros(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',vi)
+    pl=np.repeat(np.arange(np_),lt);ok=cul[np.clip(mi,0,len(cul)-1)][pl];co=np.zeros(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',co);co=co.reshape(-1,3)
+    k=max(1e-6,sum(abs(c) for c in o.matrix_world.to_scale())/3);off=np.zeros_like(co);off[vi[ok]]=no[pl[ok]];me.vertices.foreach_set('co',(co+off*0.0005/k).ravel());me.update()
 # --- ingombri e terreno ---
 ms=[o for o in sc.objects if o.type=='MESH'];mn=Vector((1e9,)*3);mx=-mn
 for o in ms:
@@ -60,6 +78,9 @@ log('ingombro',tuple(round(v,2) for v in mn),tuple(round(v,2) for v in mx))
 # terreno lontano sotto la casa (un piano alto: dalle finestre si vede un fondo chiaro, non il vuoto)
 bpy.ops.mesh.primitive_plane_add(size=1,location=((mn.x+mx.x)/2,(mn.y+mx.y)/2,PAV-9));p=bpy.context.object;p.scale=(400,400,1)
 mt=bpy.data.materials.new('terreno');mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.32,0.31,0.27,1);mt.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1;p.data.materials.append(mt)
+CS=[o for o in sc.objects if o.name.startswith('controsoffitto')]   # non contano nel cercare dove manca il tetto
+for o in CS:o.hide_viewport=True
+bpy.context.view_layer.update()
 dg=bpy.context.evaluated_depsgraph_get()
 def ray(o,d,L=50):
     h,loc,nor,*_=sc.ray_cast(dg,o,d,distance=L);return (h,loc,nor)
@@ -85,6 +106,8 @@ if fs:
     ob=bpy.data.objects.new('soffitto',me);sc.collection.objects.link(ob)
     ms_=bpy.data.materials.new('soffitto');b_=ms_.node_tree.nodes['Principled BSDF'];b_.inputs['Base Color'].default_value=(0.87,0.83,0.77,1);b_.inputs['Roughness'].default_value=0.9;me.materials.append(ms_)
     bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
+for o in CS:o.hide_viewport=False
+bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
 log('soffitto aggiunto, m²',round(len(fs)*G*G,1))
 # --- punti di vista ---
 DIR=[Vector((math.cos(a),math.sin(a),0)) for a in [i*math.pi/12 for i in range(24)]]
@@ -113,9 +136,9 @@ for s in json.load(open(STZ)):
     # sguardo iniziale: la direzione con la vista più lunga
     lun=[(ray(e,d)[1]-e).length if ray(e,d)[0] else 50 for d in DIR];k=max(range(len(DIR)),key=lambda i:lun[i]);d=DIR[k]
     hs,ls,_=ray(e,Vector((0,0,1)),6);soff=round(ls.z,2) if hs else None
-    PUNTI.append(dict(id=s['id'],n=s['n'],p='casa',x=x,z=z,y=PAV,tx=round(x+d.x*3,2),tz=round(z-d.y*3,2),soffitto=soff,spost=round(b[0],2),esterno=bool(s.get('esterno'))))
+    PUNTI.append(dict(id=s['id'],n=s['n'],p='casa',x=x,z=z,y=PAV,tx=round(x+d.x*3,2),tz=round(z-d.y*3,2),soffitto=soff,spost=round(b[0],2),esterno=bool(s.get('esterno')),espo=s.get('espo',0)))
     log('punto',PUNTI[-1])
-json.dump(PUNTI,open(f'{OUT}/punti.json','w'),indent=1,ensure_ascii=False)
+if not VISTE:json.dump(PUNTI,open(f'{OUT}/punti.json','w'),indent=1,ensure_ascii=False)
 vis={}
 for q in PUNTI:
     vis[q['id']]=[]
@@ -123,7 +146,7 @@ for q in PUNTI:
         if r is q:continue
         a_=B(q['x'],PAV+OC,q['z']);b_=B(r['x'],PAV+1.0,r['z']);d_=b_-a_
         if not ray(a_,d_.normalized(),d_.length-0.05)[0]:vis[q['id']].append(r['id'])
-json.dump(vis,open(f'{OUT}/visibili.json','w'));log('visibili',vis)
+if not VISTE:json.dump(vis,open(f'{OUT}/visibili.json','w'));log('visibili',vis)
 # --- luce: cielo, sole, luce calda dal soffitto nelle stanze ---
 w=bpy.data.worlds.new('mondo');sc.world=w;nt=w.node_tree;bg=nt.nodes['Background']
 sky=nt.nodes.new('ShaderNodeTexSky')
@@ -139,12 +162,67 @@ sole=bpy.data.lights.new('sole','SUN');sole.energy=float(os.environ.get('SOLE',4
 so=bpy.data.objects.new('sole',sole);sc.collection.objects.link(so)
 sd=Vector((math.cos(EL)*math.sin(AZ),-math.cos(EL)*math.cos(AZ),math.sin(EL)))   # verso il sole (z su)
 so.rotation_euler=sd.to_track_quat('Z','Y').to_euler()
-LUCE=float(os.environ.get('LUCE',90))
-for q in PUNTI:
-    if q['esterno'] or not q['soffitto']:continue
-    l=bpy.data.lights.new('l_'+q['id'],'AREA');l.shape='DISK';l.size=1.2;l.energy=LUCE;l.color=(1.0,0.84,0.66)
-    o=bpy.data.objects.new('l_'+q['id'],l);sc.collection.objects.link(o);o.location=B(q['x'],q['soffitto']-0.03,q['z'])
-    l.cycles.is_caustics_light=False;o.visible_camera=False
+# --- luci della casa: LED nello stacco dei controsoffitti, faretti a incasso, profili LED fra le travi ---
+LED=float(os.environ.get('LED',48));FAR=float(os.environ.get('FARETTI',30));PROF=float(os.environ.get('PROFILI',9));CALDO=(1.0,0.79,0.58)
+def emette(n,f):
+    m=bpy.data.materials.new(n);nt_=m.node_tree;o_=next(x for x in nt_.nodes if x.type=='OUTPUT_MATERIAL');e_=nt_.nodes.new('ShaderNodeEmission')
+    e_.inputs['Color'].default_value=(*CALDO,1);e_.inputs['Strength'].default_value=f;nt_.links.new(e_.outputs[0],o_.inputs['Surface']);return m
+def lamine(n,quads,m):
+    vs=[];fs=[]
+    for q in quads:k=len(vs);vs+=[tuple(p) for p in q];fs.append(tuple(range(k,k+len(q))))
+    me=bpy.data.meshes.new(n);me.from_pydata(vs,[],fs);o=bpy.data.objects.new(n,me);sc.collection.objects.link(o);me.materials.append(m);return o
+SF=json.load(open(os.environ.get('SOFFITTI') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'soffitti-mario.json')))
+YC=SF['y'];cove=[];dischi=[];nf=0
+def dentro(x,z,P):
+    c=False
+    for i in range(len(P)):
+        (x1,z1),(x2,z2)=P[i],P[i-1]
+        if (z1>z)!=(z2>z) and x<(x2-x1)*(z-z1)/(z2-z1)+x1:c=not c
+    return c
+def bordo(x,z,P):
+    d=9
+    for i in range(len(P)):
+        (x1,z1),(x2,z2)=P[i],P[i-1];L=(x2-x1)**2+(z2-z1)**2;t=max(0,min(1,((x-x1)*(x2-x1)+(z-z1)*(z2-z1))/L));d=min(d,math.hypot(x-x1-t*(x2-x1),z-z1-t*(z2-z1)))
+    return d
+for n,P in SF['stanze'].items():
+    for i in range(len(P)):   # striscia LED sul pannello, 2 cm dentro il bordo, rivolta in alto: da sotto non si vede
+        (x1,z1),(x2,z2)=P[i],P[(i+1)%len(P)];L=math.hypot(x2-x1,z2-z1);ux,uz=(x2-x1)/L,(z2-z1)/L;nx,nz=-uz,ux
+        if not dentro((x1+x2)/2+nx*0.03,(z1+z2)/2+nz*0.03,P):nx,nz=-nx,-nz
+        y=YC+SF['sp']+0.012;q=[(x1+ux*.03+nx*a,z1+uz*.03+nz*a) for a in (.02,.035)]+[(x2-ux*.03+nx*a,z2-uz*.03+nz*a) for a in (.035,.02)]
+        cove.append([B(x,y,z) for x,z in q])
+    # faretti: griglia regolare, almeno 40 cm dal bordo
+    xs=[p[0] for p in P];zs=[p[1] for p in P];lx,lz=max(xs)-min(xs),max(zs)-min(zs);kx,kz=max(1,round(lx/1.3)),max(1,round(lz/1.3))
+    for i in range(kx):
+        for j in range(kz):
+            x,z=min(xs)+lx*(i+.5)/kx,min(zs)+lz*(j+.5)/kz
+            if not dentro(x,z,P) or bordo(x,z,P)<0.22:continue
+            dischi.append([B(x+.035*math.cos(a),YC-.002,z+.035*math.sin(a)) for a in [k*math.pi/8 for k in range(16)]]);nf+=1
+            l=bpy.data.lights.new('far','SPOT');l.energy=FAR;l.color=(1.0,0.85,0.68);l.spot_size=math.radians(95);l.spot_blend=.7;l.shadow_soft_size=.03
+            o=bpy.data.objects.new('far',l);sc.collection.objects.link(o);o.location=B(x,YC-.02,z);o.visible_camera=False;o.visible_glossy=False
+lamine('led',cove,emette('led',LED));lamine('dischi',dischi,emette('faretto',12))
+# zona giorno e veranda: profili sottili a filo del soffitto, a metà fra una trave e l'altra (le travi si trovano coi raggi)
+def sotto(x,z):
+    h,l_,_=ray(B(x,2.3,z),Vector((0,0,1)),1.2);return l_.z if h else None
+prof=[];np_=0
+for z0,z1 in ((-12.75,-9.25),(-14.35,-13.1)):
+    zc=(z0+z1)/2;xs=[5.5+i*.02 for i in range(496)];hh=[sotto(x,zc) for x in xs];alte=[];ini=None
+    val=sorted(v for v in hh if v);tetto=val[int(len(val)*.7)] if val else 0
+    for x,v in zip(xs+[99],hh+[None]):
+        su=v is not None and v>tetto-.05
+        if su and ini is None:ini=x
+        if not su and ini is not None:
+            if x-ini>.35:alte.append((ini+min(x,15.4))/2)
+            ini=None
+    for x in alte:
+        pz=[z0+i*.05 for i in range(int((z1-z0)/.05)+1)];seg=[]
+        for z in pz:
+            a=sotto(x,z);ok=a is not None and a>2.5 and all(sotto(x+d,z) is not None and abs(sotto(x+d,z)-a)<.03 for d in (-.05,.05))
+            seg.append((z,a-.008) if ok else None)
+        for p,q in zip(seg,seg[1:]):
+            if p and q:prof.append([B(x-.0125,p[1],p[0]),B(x+.0125,p[1],p[0]),B(x+.0125,q[1],q[0]),B(x-.0125,q[1],q[0])])
+        np_+=1
+if prof:lamine('profili',prof,emette('profilo',PROF))
+log('luci: faretti',nf,'strisce',len(cove),'profili fra le travi',np_)
 # --- camera e Cycles ---
 cd=bpy.data.cameras.new('pano');cd.type='PANO'
 try:cd.panorama_type='EQUIRECTANGULAR'
@@ -165,11 +243,19 @@ cy.max_bounces=12;cy.diffuse_bounces=5;cy.glossy_bounces=4;cy.transmission_bounc
 cy.sample_clamp_indirect=8
 sc.render.resolution_x=LARG;sc.render.resolution_y=LARG//2;sc.render.resolution_percentage=100
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast' if 'AgX - Medium High Contrast' in [i.identifier for i in sc.view_settings.bl_rna.properties['look'].enum_items] else 'None'
-sc.view_settings.exposure=float(os.environ.get('ESPO',0.0))
+ESP=float(os.environ.get('ESPO',0.1));sc.view_settings.exposure=ESP
 if CLAY:sc.view_layers[0].material_override=bpy.data.materials.new('clay')
 sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=90
+if VISTE:
+    PUNTI=[];cd.type='PERSP';sc.render.image_settings.quality=94
+    for v in VISTE:
+        if IDS!=['tutti'] and v['id'] not in IDS:continue
+        cd.type='PERSP';cd.angle=math.radians(v.get('fov',75));cam.location=B(*v['e']);d=B(*v['t'])-B(*v['e']);cam.rotation_euler=(math.radians(90),0,math.atan2(-d.x,d.y));cd.shift_y=d.z/math.hypot(d.x,d.y)/(2*math.tan(cd.angle/2));sc.view_settings.exposure=ESP+v.get('espo',0)   # macchina in bolla: verticali dritte
+        k=LARG/1600;sc.render.resolution_x=int(v.get('w',1600)*k);sc.render.resolution_y=int(v.get('h',1067)*k)
+        sc.render.filepath=f"{OUT}/{v['id']}.jpg";t0=time.time();bpy.ops.render.render(write_still=True);log('FATTO',v['id'],round(time.time()-t0),'s')
 for q in PUNTI:
     if IDS!=['tutti'] and q['id'] not in IDS:continue
+    cd.shift_y=0;sc.view_settings.exposure=ESP+q.get('espo',0)   # le stanze chiuse hanno un'esposizione loro, come farebbe un fotografo
     cam.location=B(q['x'],PAV+OC,q['z'])
     d=B(q['tx'],0,q['tz'])-B(q['x'],0,q['z']);th=math.atan2(-d.x,d.y)
     cam.rotation_euler=(math.radians(90),0,th)

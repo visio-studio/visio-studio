@@ -10,33 +10,36 @@
   "tz": -11.12,
   "soffitto": 2.78,
   "spost": 0.0,
-  "esterno": false
+  "esterno": false,
+  "espo": 0.1
  },
  {
   "id": "pra",
   "n": "Pranzo",
   "p": "casa",
-  "x": 8.65,
-  "z": -10.7,
+  "x": 8.55,
+  "z": -10.9,
   "y": 0.37,
-  "tx": 11.55,
-  "tz": -9.92,
-  "soffitto": 2.88,
-  "spost": 0.85,
-  "esterno": false
+  "tx": 11.45,
+  "tz": -10.12,
+  "soffitto": 2.87,
+  "spost": 0.72,
+  "esterno": false,
+  "espo": 0.1
  },
  {
   "id": "cuc",
   "n": "Cucina",
   "p": "casa",
-  "x": 5.25,
+  "x": 5.35,
   "z": -7.6,
   "y": 0.37,
-  "tx": 5.25,
+  "tx": 5.35,
   "tz": -4.6,
-  "soffitto": 3.08,
-  "spost": 0.2,
-  "esterno": false
+  "soffitto": 2.89,
+  "spost": 0.3,
+  "esterno": false,
+  "espo": 0.65
  },
  {
   "id": "dis",
@@ -47,9 +50,10 @@
   "y": 0.37,
   "tx": 12.4,
   "tz": -10.0,
-  "soffitto": 3.08,
+  "soffitto": 2.89,
   "spost": 0.0,
-  "esterno": false
+  "esterno": false,
+  "espo": 0.2
  },
  {
   "id": "cam",
@@ -60,9 +64,10 @@
   "y": 0.37,
   "tx": 11.38,
   "tz": -3.78,
-  "soffitto": 3.07,
+  "soffitto": 2.89,
   "spost": 0.58,
-  "esterno": false
+  "esterno": false,
+  "espo": 0.6
  },
  {
   "id": "cmt",
@@ -73,9 +78,10 @@
   "y": 0.37,
   "tx": 9.57,
   "tz": -4.18,
-  "soffitto": 3.08,
+  "soffitto": 2.89,
   "spost": 0.0,
-  "esterno": false
+  "esterno": false,
+  "espo": 0.65
  },
  {
   "id": "stu",
@@ -86,35 +92,38 @@
   "y": 0.37,
   "tx": 16.93,
   "tz": -3.9,
-  "soffitto": 3.07,
+  "soffitto": 2.89,
   "spost": 0.14,
-  "esterno": false
+  "esterno": false,
+  "espo": 0.8
  },
  {
   "id": "b1",
   "n": "Bagno",
   "p": "casa",
-  "x": 8.95,
-  "z": -7.84,
+  "x": 8.85,
+  "z": -7.75,
   "y": 0.37,
-  "tx": 10.45,
-  "tz": -5.24,
-  "soffitto": 3.07,
-  "spost": 0.5,
-  "esterno": false
+  "tx": 6.73,
+  "tz": -9.87,
+  "soffitto": 2.89,
+  "spost": 0.0,
+  "esterno": false,
+  "espo": 0.8
  },
  {
   "id": "b2",
   "n": "Bagno 2",
   "p": "casa",
-  "x": 12.25,
+  "x": 12.35,
   "z": -7.85,
   "y": 0.37,
-  "tx": 10.13,
-  "tz": -9.97,
-  "soffitto": 3.08,
-  "spost": 0.32,
-  "esterno": false
+  "tx": 9.75,
+  "tz": -9.35,
+  "soffitto": 2.89,
+  "spost": 0.3,
+  "esterno": false,
+  "espo": 0.8
  },
  {
   "id": "ter",
@@ -127,19 +136,21 @@
   "tz": -14.4,
   "soffitto": null,
   "spost": 0.6,
-  "esterno": true
+  "esterno": true,
+  "espo": -0.3
  },
  {
   "id": "ter2",
   "n": "Terrazzo sul soggiorno",
   "p": "casa",
-  "x": 10.4,
+  "x": 10.3,
   "z": -13.9,
   "y": 0.37,
-  "tx": 13.4,
+  "tx": 13.3,
   "tz": -13.9,
   "soffitto": 2.62,
-  "spost": 0.3,
-  "esterno": true
+  "spost": 0.32,
+  "esterno": true,
+  "espo": -0.1
  }
 ]

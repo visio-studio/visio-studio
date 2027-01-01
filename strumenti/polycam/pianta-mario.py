@@ -12,7 +12,7 @@ I = json.load(open(info)); X0, Z0, PX = I['X0'], I['Z0'], I['PX']
 S = json.load(open(sez))
 im = Image.open(vista).convert('RGB'); W, H = im.size
 def px(x, z): return ((x - X0) * PX, (z - Z0) * PX)
-muri = S.get('51:Gruppo#20', [])
+MURI = next(k for k in S if k.endswith(':Gruppo#20')); muri = S[MURI]   # il numero davanti cambia con il file
 lin = Image.new('L', (W, H), 0); d = ImageDraw.Draw(lin)
 for a, b, c, e in muri: d.line([px(a, b), px(c, e)], fill=255, width=3)
 L = np.asarray(lin) > 0
@@ -43,7 +43,7 @@ a = np.asarray(im).astype(float); a = 255 - (255 - a) * 0.92
 a[muro] = (24, 24, 24)
 out = Image.fromarray(a.astype(np.uint8)); d = ImageDraw.Draw(out)
 for k, ss in S.items():
-    if k == '51:Gruppo#20': continue
+    if k == MURI: continue
     for p, q, r, s in ss: d.line([px(p, q), px(r, s)], fill=(70, 70, 70), width=2)
 out.save(f'{OUT}/pianta.png', optimize=True)
 ys, xs = np.where(L); json.dump(dict(stanze=stanze, muri_bbox=[round(xs.min() / PX + X0, 3), round(xs.max() / PX + X0, 3), round(ys.min() / PX + Z0, 3), round(ys.max() / PX + Z0, 3)]), open(f'{OUT}/stanze.json', 'w'), indent=1)

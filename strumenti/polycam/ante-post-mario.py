@@ -40,7 +40,7 @@ cov = B(filtro(filtro(img(cov), ImageFilter.MaxFilter, 3), ImageFilter.MinFilter
 gap = riempi(cov, int(0.25 * PX)) & ~cov
 ante_pieno = B(filtro(filtro(img(gap), ImageFilter.MinFilter, 8), ImageFilter.MaxFilter, 8))   # via i filamenti sotto 8 cm
 bordo = cov & ~B(filtro(img(cov), ImageFilter.MinFilter, 2))
-S = json.load(open(sez)); post = riempi(B(raster(S['51:Gruppo#20'])), int(0.325 * PX))
+S = json.load(open(sez)); post = riempi(B(raster(next(v for k, v in S.items() if k.endswith(':Gruppo#20')))), int(0.325 * PX))
 # --- ante operam: vista dall'alto della scansione schiarita, bordo del rilievo e muri campiti ---
 v = Image.open(vsc).convert('RGB'); a = np.asarray(v).astype(float); a = 255 - (255 - a) * 0.45
 a[bordo] = (20, 20, 20); a[ante_pieno] = (24, 24, 24)

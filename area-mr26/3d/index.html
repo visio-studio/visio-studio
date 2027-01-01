@@ -75,7 +75,7 @@ function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect
 const CACHE={};let cur=null,M=null,top=false;
 // modello SketchUp: GLB compresso (meshopt); le normali si ricalcolano qui tenendo gli spigoli vivi
 async function caricaProgetto(){const [{GLTFLoader},{MeshoptDecoder},{toCreasedNormals}]=await Promise.all([import('./lib/loaders/GLTFLoader.js'),import('./lib/libs/meshopt_decoder.module.js'),import('./lib/utils/BufferGeometryUtils.js')]);
- const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('progetto.glb');const root=g.scene;
+ const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('progetto.glb?v=3');const root=g.scene;
  root.traverse(o=>{if(!o.isMesh)return;if(!o.geometry.attributes.normal)o.geometry=toCreasedNormals(o.geometry,Math.PI/6);
   (Array.isArray(o.material)?o.material:[o.material]).forEach(mt=>{mt.clippingPlanes=[clip];   // faccia singola o doppia come nel GLB (finiture-mario.mjs)
    // facce doppie di SketchUp nello stesso piano: senza una regola fisse si alternano ruotando (lampi). Vince la texture,
@@ -105,7 +105,7 @@ function inquadra(){const mn=M.min,mx=M.max,cx=(mn[0]+mx[0])/2,cz=(mn[2]+mx[2])/
   cam.position.set(cx+d*Math.cos(el)*Math.sin(az),ctl.target.y+d*Math.sin(el),cz+d*Math.cos(el)*Math.cos(az));}
  ctl.update();kick();}
 let curN='pg';async function mostra(n){curN=n;document.querySelectorAll('#sel button,#bPg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===n));
- $('msg').textContent=n==='pg'?'Caricamento del modello di progetto (18 MB)…':'Caricamento del rilievo…';
+ $('msg').textContent=n==='pg'?'Caricamento del modello di progetto (21 MB)…':'Caricamento del rilievo…';
  try{if(!CACHE[n])CACHE[n]=carica(n);const s=await CACHE[n];if(cur)sc.remove(cur);cur=s.g;M=s.m;sc.add(cur);
   const alto=M.max[1];$('cut').max=Math.ceil(alto*20)/20;$('cut').value=n==='pg'?(top?2.2:2.4):(top?2.2:2.3);taglia();piani();inquadra();$('msg').textContent=HINT;}
  catch(e){$('msg').textContent='Rilievo non disponibile';}}

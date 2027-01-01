@@ -37,7 +37,7 @@ c1, c2 = celle(S1), celle(S2)
 dil = lambda c: {(i + a, j + b) for i, j in c for a in (-1, 0, 1) for b in (-1, 0, 1)}
 muri_s = np.array(sorted(dil(c1) & dil(c2)), float) * R + R / 2
 print('segmenti scansione', len(S1), len(S2), 'celle muro', len(muri_s))
-M = json.load(open(sez)); mw = np.array(M['51:Gruppo#20'])
+M = json.load(open(sez)); mw = np.array(next(v for k, v in M.items() if k.endswith(':Gruppo#20')))
 muri_m = np.array(sorted(celle(mw)), float) * R + R / 2
 print('celle muro modello', len(muri_m))
 def immagine(p, o, sh):
