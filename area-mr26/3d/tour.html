@@ -201,13 +201,13 @@ const sfere=[0,1].map(i=>{const m=new THREE.Mesh(geo,materiale(i?0:1));m.renderO
 let davanti=0;
 const tl=new THREE.TextureLoader();const cache={};
 function texF(f){return cache[f]||(cache[f]=new Promise((res,rej)=>tl.load('tour/'+f,t=>{t.colorSpace=THREE.NoColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();res(t);},undefined,rej)));}
-const STATI=await fetch('tour/stati.json?v=3').then(r=>r.ok?r.json():{}).catch(()=>({}));
+const STATI=await fetch('tour/stati.json?v=4').then(r=>r.ok?r.json():{}).catch(()=>({}));
 // ogni stanza si apre con tutte le sue luci accese, come nei render. Le luci si ricordano stanza per stanza (mem) appena chi guarda le tocca;
 // luci= nell'indirizzo vale per la stanza dell'indirizzo, luci=0 = tutte spente
 const AT={ora:qs.get('ora')==='sera'?'sera':'giorno',luci:new Set(),k:{},mem:{}};
 SERA.value=AT.ora==='sera'?1:0;
 if(qs.has('luci'))AT.mem[qs.get('p')]=new Set(qs.get('luci').split(',').filter(x=>x&&x!=='0'));
-const V='?v=2';// da alzare se si rifanno i panorami
+const V='?v=3';// da alzare se si rifanno i panorami
 function tex(id){const S=STATI[id];return texF(S?'stati/'+S.base.f+V:id+'.jpg'+V);}
 function scala(m){const S=STATI[m.userData.q.id];const u=m.material.uniforms;u.sb.value=S?S.base.s:1;u.eg.value=S&&S.eg||1;u.es.value=S&&S.es||1;notteSfera(m);}
 // le finestre accese della città si scaricano solo quando si passa alla sera
@@ -237,10 +237,10 @@ let yaw=Math.PI/2,pitch=-0.08,cur=null,fade=null;
 function vista(){cam.rotation.set(pitch,yaw,0);kick();mCono();}
 // mappa: pianta arredata (mappe.json dà l'inquadratura in mm). yaw è anche la direzione di vista sulla pianta,
 // in radianti da +X verso +Y del modello: sullo schermo +Y è in alto, quindi il cono ruota di 90° - yaw
-const MAPPE=await fetch('tour/mappe.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const MAPPE=await fetch('tour/mappe.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null);
 const mp=$('mappa'),cono=mp.querySelector('.cono');let mCasa=null;
 function mPos(q){const M=MAPPE[q.p];return [(q.x*1000-(M.cx-M.w/2))/M.w*100,(M.cy+M.h/2+q.z*1000)/M.h*100];}
-function mDisegna(casa){if(!MAPPE||!MAPPE[casa])return;mCasa=casa;$('mimg').src='tour/'+MAPPE[casa].img;$('mimg').alt='Pianta arredata della casa';
+function mDisegna(casa){if(!MAPPE||!MAPPE[casa])return;mCasa=casa;$('mimg').src='tour/'+MAPPE[casa].img+V;$('mimg').alt='Pianta arredata della casa';
  $('mtit').textContent='Mappa';const pb=$('mpunti');pb.textContent='';
  for(const q of PUNTI.filter(p=>p.p===casa)){const [l,t]=mPos(q);const b=document.createElement('button');b.type='button';b.className='pt';
   b.style.left=l+'%';b.style.top=t+'%';b.dataset.id=q.id;b.title=q.n;b.setAttribute('aria-label','Vai a: '+q.n);

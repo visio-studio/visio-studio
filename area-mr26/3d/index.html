@@ -111,7 +111,7 @@ function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect
 const CACHE={};let cur=null,M=null,top=false;
 // modello SketchUp: GLB compresso (meshopt); le normali si ricalcolano qui tenendo gli spigoli vivi
 let vetri=0;async function caricaProgetto(){const [{GLTFLoader},{MeshoptDecoder},{toCreasedNormals}]=await Promise.all([import('./lib/loaders/GLTFLoader.js'),import('./lib/libs/meshopt_decoder.module.js'),import('./lib/utils/BufferGeometryUtils.js')]);
- const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('progetto.glb?v=5',e=>{if(e.total)avviso('Caricamento del progetto · '+Math.round(e.loaded/e.total*100)+' %',e.loaded/e.total);});const root=g.scene;
+ const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('progetto.glb?v=6',e=>{if(e.total)avviso('Caricamento del progetto · '+Math.round(e.loaded/e.total*100)+' %',e.loaded/e.total);});const root=g.scene;
  root.traverse(o=>{if(!o.isMesh)return;if(!o.geometry.attributes.normal)o.geometry=toCreasedNormals(o.geometry,Math.PI/6);
   (Array.isArray(o.material)?o.material:[o.material]).forEach(mt=>{mt.clippingPlanes=[clip];   // le facce nello stesso piano sono già separate nel GLB (separa-piani.mjs)
    // niente riflessi secchi del sole che lampeggiano ruotando; vetri sempre nello stesso ordine

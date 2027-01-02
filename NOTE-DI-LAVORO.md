@@ -656,6 +656,8 @@ finestre era provvisorio e sbagliato: vedi sotto. Da fare: piante quotate.
   browser le somma in luce lineare e applica lo stesso filtro AgX dei render (`tour/agx.png`, da `lut-agx.py`). Da qui luci una per una e sera
   senza panorami in più. Se si rifanno i panorami alzare `V` e i `?v=` in `tour.html`; per il modello `progetto.glb?v=` in `3d/index.html`.
 - LED: tolti i trattini verticali e quelli sul ribassamento; un LED continuo nella veletta della sala.
+- **Vaso dello studio** (2/1/2027): in SketchUp è in mezzo al passaggio, qui sta nell'angolo della finestra dietro la scrivania.
+  `sposta-arredo.mjs` lo sposta nei GLB (la riga da usare è in cima al file): se si riparte da un nuovo SKP va ripetuto.
 
 **Progetto Gruppo Raggi** (4 dicembre 2026) → `/area-gr26`, codice **`raggi26`** (in `ACCESSI` c'è anche
 `raggi 26` con lo spazio: il controllo toglie gli spazi solo ai lati, così funzionano tutti e due). Due tipologie di appartamento, destra e
